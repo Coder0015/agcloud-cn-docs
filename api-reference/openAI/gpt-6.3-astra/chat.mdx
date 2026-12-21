@@ -1,0 +1,41 @@
+---
+title: "Chat"
+api: "POST /v1/chat/completions"
+description: "Send a conversation to GPT-6.3 Astra with Chat Completions."
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
+import { OpenAIChatRequest } from "/snippets/openai/openAI-chat-request.jsx"
+
+<AuthorizationHeader />
+
+<OpenAIChatRequest model="gpt-6.3-astra" />
+
+<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+  "id": "chatcmpl_example",
+  "object": "chat.completion",
+  "model": "gpt-6.3-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Hello! How can I help you today?"
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}`} />
+
+## Request Parameters
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `model` | string | Yes | Use `gpt-6.3-astra`. |
+| `messages` | array | Yes | Provide the conversation in order. Each message has a `role` and `content`. |
+| `messages[].content` | string or array | Yes | Send plain text or an array of `text` parts. |
+| `reasoning_effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
+| `max_completion_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
+| `stream` | boolean | No | Set to `true` to receive server-sent events. |

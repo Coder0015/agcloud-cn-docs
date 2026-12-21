@@ -1,0 +1,50 @@
+---
+title: "Query Chat Result"
+api: "GET /v1/tasks/{id}"
+description: "Query the result of an asynchronous chat task using the task ID"
+mode: "wide"
+---
+
+import { ClaudeChatResult } from "/snippets/claude/claude-chat-result.jsx"
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { QueryResultRequest } from "/snippets/claude/query-result-request.jsx"
+import PathParameter from "/snippets/claude/path-parameter.mdx"
+
+
+<AuthorizationHeader/>
+
+<PathParameter />
+
+<QueryResultRequest/>
+
+<ClaudeChatResult  
+  successJson={`{
+    "id": "f8b30625-e38d-4950-8e13-76b72cfcb965",
+    "status": "success",
+    "result": {
+        "content": [
+            {
+                "text": "Hello! How can I help you today?",
+                "type": "text"
+            }
+        ],
+        "id": "msg_bdrk_01Dr1Hff6WvnpdjiYzkSd4SE",
+        "model": "claude-opus-4-8",
+        "role": "assistant",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+            "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 12,
+            "output_tokens": 32
+        }
+    },
+    "created_at": 1769094930
+  }`} 
+/>

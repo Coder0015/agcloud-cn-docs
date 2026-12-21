@@ -1,0 +1,31 @@
+---
+title: "Text to Video"
+api: "POST /v1/video-tasks"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { TextToVideoRequest } from "/snippets/byteDance/text-to-video.jsx"
+import { ByteDanceChatResponse } from '/snippets/byteDance/chat-response.jsx'
+import { TextToVideoParams } from '/snippets/byteDance/text-to-video-params.jsx'
+
+<AuthorizationHeader />
+
+<TextToVideoRequest model="kkcc"/>
+
+<ByteDanceChatResponse successJson={`{
+        "result":{
+            "task_id":"task-ipcwefcapyz60z2",
+            "message":"任务提交成功",
+            "status":"pending"
+        },
+        "requestId":"15e7251124db143307c0a93a48d17079-cWVlV",
+        "error":null
+}`}/>
+
+<Note>
+Task status will be: `queued`, `pending`(`running`), `success`(`succeeded`), `failed`, `expired`, `cancelled`
+</Note>
+
+<TextToVideoParams model="kkcc" />

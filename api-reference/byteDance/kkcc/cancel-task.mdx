@@ -1,0 +1,28 @@
+---
+title: "Cancel Task"
+api: "POST /v1/video-tasks/cancel"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { ByteDanceCancelTaskResponse } from '/snippets/byteDance/cancel-task-response.jsx'
+import { QueryAndCancelTask } from '/snippets/byteDance/query-cancel-task.jsx'
+
+<AuthorizationHeader />
+
+## Parameters
+
+<ParamField path="task_id" type="string" required>
+  The processing task ID.
+</ParamField>
+
+<QueryAndCancelTask taskId="<your-task-id-here>x" path="cancel"/>
+
+
+<ByteDanceCancelTaskResponse successJson={`{}`}/>
+
+<Warning>
+You can cancel a task only while its status is `queued`. Once the task enters a running state, cancellation is no longer possible.
+</Warning>
+

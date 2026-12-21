@@ -1,0 +1,74 @@
+---
+title: "Image to Text"
+api: "POST /v1/chat/completions"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { OpenAIImageToText } from "/snippets/openai/openAI-image-to-tex.jsx"
+import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
+import WebSearchBody from "/snippets/openai/web-search-body.mdx"
+
+<AuthorizationHeader />
+
+
+<OpenAIImageToText model="gpt-4o-2024-05-13"/>
+
+
+<OpenAIApiResponse successJson={`{
+        "id": "chatcmpl-DHn277SUYf3XHpo4m5jzujnOapJq7",
+        "object": "chat.completion",
+        "created": 1773132431,
+        "model": "gpt-4.1-2025-04-14",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "This image appears to be a cartoon drawing of a blue robot. The robot has a cylindrical head with a red button or light on top, a horizontal slit for a mouth, and a rectangular body with rounded shoulders. The style is whimsical and animated.",
+                    "refusal": null,
+                    "annotations": []
+                },
+                "logprobs": null,
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 268,
+            "completion_tokens": 51,
+            "total_tokens": 319,
+            "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+            }
+        },
+        "system_fingerprint": "fp_7a7fd0eb44"
+}`}/>
+
+
+## Parameters
+### Core Parameters
+
+| Field                   | Type   | Required | Range | Description                                                                                                                                                                                                  |
+| :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model`              | `string` | ✅        | -       | Model ID used to generate the response. |
+| `messages`        | `array<object>` | ✅        | -       | A list of messages comprising the conversation so far. Depending on the model you use, different message types (modalities) are supported, like text, images, and audio.                                                                                                                                                                            |
+| `>messages.role`        | `enum` | ✅        | `user` <br/> `assistant` <br/> `system` <br/> `developer`       | The role of the message sender. Can be `user` `model`.                                                                                                                                                                              |
+| `>messages.name`       | `string`  | -        | -       | An optional name for the participant. Provides the model information to differentiate between participants of the same role.                           |
+| `>messages.content`       | `string\|array<object>`  | ✅| -       | The contents of the developer message.                           |
+| `>messages.content.type`       | `string`  | -        | `text` <br/> `image_url`       | The type of the content part.                          |
+| `>messages.content.text`       | `string`  | -        | -       | The text content.                          |
+| `>messages.content.image_url`       | `object`  | -        | -       | The image URL content.                           |
+| `>messages.content.image_url.url`       | `string`  | -        | -       | The URL of the image.                           |
+| `max_tokens`        | `integer` | -        | -       | An upper bound for the number of tokens that can be generated for a completion, including visible output tokens and reasoning tokens.                                                                                                                                                                           |
+| `stream`        | `boolean` | -        | -       | Whether to stream the response back incrementally. Defaults to false.                                |
+
+
+

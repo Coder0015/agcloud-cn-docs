@@ -1,0 +1,92 @@
+---
+title: "File Analysis"
+api: "POST /v1/responses"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { OpenAIFileAnalysis } from "/snippets/openai/openAI-file-analysis.jsx"
+import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
+import WebSearchBody from "/snippets/openai/web-search-body.mdx"
+
+<AuthorizationHeader />
+
+
+<OpenAIFileAnalysis model="gpt-5"/>
+
+
+<OpenAIApiResponse successJson={`{
+    "id": "resp_0680da14486a5d6e0069afd22cf6d48196a785f177150e464b",
+    "object": "response",
+    "created_at": 1773130285,
+    "status": "completed",
+    "background": false,
+    "completed_at": 1773130288,
+    "content_filters": [],
+    "error": null,
+    "frequency_penalty": 0.0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-4.1-data",
+    "output": [
+        {
+            "id": "msg_0680da14486a5d6e0069afd22d575481969a906870591b958e",
+            "type": "message",
+            "status": "completed",
+            "content": [
+                {
+                    "type": "output_text",
+                    "annotations": [],
+                    "logprobs": [],
+                    "text": "Here is the text content of your file...."
+                }
+            ],
+            "role": "assistant"
+        }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+        "effort": null,
+        "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1.0,
+    "text": {
+        "format": {
+            "type": "text"
+        },
+        "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+        "input_tokens": 754,
+        "input_tokens_details": {
+            "cached_tokens": 0
+        },
+        "output_tokens": 771,
+        "output_tokens_details": {
+            "reasoning_tokens": 0
+        },
+        "total_tokens": 1525
+    },
+    "user": null,
+    "metadata": {}
+}`}/>
+
+
+<WebSearchBody />
+
+

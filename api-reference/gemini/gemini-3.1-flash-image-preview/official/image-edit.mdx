@@ -1,0 +1,64 @@
+---
+title: "Image Edit"
+api: "POST /v1beta/models/gemini-3.1-flash-image-preview:generateContent"
+description: "Edit images using text descriptions"
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { GeminiApiResponse } from "/snippets/gemini/gemini-api-response.jsx"
+import { GeminiImageEditRequest } from "/snippets/gemini/gemini-image-edit-request.jsx"
+import GeminiImageEditParameters from "/snippets/gemini/gemini-image-edit-parameters.mdx"
+
+<AuthorizationHeader />
+
+<GeminiImageEditRequest model="gemini-3.1-flash-image-preview"/>
+
+<GeminiApiResponse successJson={`{
+        "candidates": [
+            {
+                "content": {
+                    "role": "model",
+                    "parts": [
+                        {
+                            "inlineData": {
+                                "mimeType": "image/png",
+                                "data": "base64_encoded_image_data",
+                                "url": "your_finish_image_url"
+                            },
+                            "thoughtSignature": ""
+                        }
+                    ]
+                },
+                "finishReason": "STOP"
+            }
+        ],
+        "usageMetadata": {
+            "promptTokenCount": 1296,
+            "candidatesTokenCount": 1290,
+            "totalTokenCount": 2586,
+            "trafficType": "ON_DEMAND",
+            "promptTokensDetails": [
+                {
+                    "modality": "IMAGE",
+                    "tokenCount": 1290
+                },
+                {
+                    "modality": "TEXT",
+                    "tokenCount": 6
+                }
+            ],
+            "candidatesTokensDetails": [
+                {
+                    "modality": "IMAGE",
+                    "tokenCount": 1290
+                }
+            ]
+        },
+        "modelVersion": "gemini-3.1-flash-image-preview",
+        "createTime": "2026-03-04T05:37:58.575137Z",
+        "responseId": "NsWnaaGNI5zb88APw4jBqAg"
+}`} />
+
+<GeminiImageEditParameters />
+

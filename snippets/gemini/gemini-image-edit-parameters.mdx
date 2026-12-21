@@ -1,0 +1,159 @@
+## Parameters
+### Core Parameters
+
+| Field                    | Type            | Required | Description                                                                        |
+| :----------------------- | :-------------- | :------- | :--------------------------------------------------------------------------------- |
+|`contents`                | `array`         | ✅       | Content of the current conversation with the model. For single-turn queries, this contains one instance. For multi-turn queries (e.g., chat), this contains the conversation history and the latest request. |
+|`>contents.role`          | `string`        | ✅       | The role of the message sender. Can be `user` `model`. |
+|`>contents.parts`          | `array`        | ✅       | The content parts of the message, which can contain different types of content (text, inlineData, etc.). See [Multimodal](#multimodal-input) |
+|`>>contents.parts.text`          | `string`        | ✅      | The prompt for generating images. To include images or multiple images |
+|`generationConfig`          | `object`        | -        | Configuration options for content generation. |
+|`>generationConfig.imageConfig`          | `object`        | -        | Configuration for image generation. If set for models that don’t support these configuration options, the system will return an error. See [ImageConfiguration](#image-configuration)|
+|`>generationConfig.responseModalities`          | `array`        | -          | The modalities of the response. If set for models that don’t support these configuration options, the system will return an error. Can be `TEXT` `IMAGE`. |
+|`>generationConfig.temperature`          | `number`        | -      | Controls the randomness of the output. Range in `0.0-1.0`. |
+
+### Multimodal Input
+
+<CodeGroup>
+```json inlineData with image
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "inlineData": {
+            "mimeType": "image/jpeg",
+            "data": "base64-encoded-image-data"
+          }
+        },
+        {
+          "text": "a cat"
+        }
+      ]
+    }
+  ]
+}
+```
+```json inlineData with multiple images
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "inlineData": {
+            "mimeType": "image/jpeg",
+            "data": "base64-encoded-image-1-data"
+          }
+        },
+        {
+          "inlineData": {
+            "mimeType": "image/png",
+            "data": "base64-encoded-image-2-data"
+          }
+        },
+        {
+          "text": "Combine these two images into a seamless panorama with a mountain background."
+        }
+      ]
+    }
+  ]
+}
+```
+```json fileData with image
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "fileData": {
+            "mimeType": "image/jpeg",
+            "fileUri": "https://robohash.org/OYK.png"
+          }
+        },
+        {
+          "text": "a cat"
+        }
+      ]
+    }
+  ]
+}
+```
+```json fileData with multiple images
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "fileData": {
+            "mimeType": "image/jpeg",
+            "fileUri": "https://example.com/image1.jpg"
+          }
+        },
+        {
+          "fileData": {
+            "mimeType": "image/png",
+            "fileUri": "https://example.com/image2.png"
+          }
+        },
+        {
+          "text": "Remove the background from both images and blend them together with a sunset overlay."
+        }
+      ]
+    }
+  ]
+}
+```
+</CodeGroup>
+
+| Field                    | Type            | Required | Range/Example  | Description                                                                        |
+| :----------------------- | :-------------- | :-------  | :------| :--------------------------------------------------------------------------------- |
+|`parts`                | `array`         | ✅        | `text` `inlineData` `fileData`      | The content parts of the message, which can contain different types of content. |
+|`>parts.inlineData`    | `object`         | -         | -      | Inline media content. If used, data must be base64-encoded. |
+|`>>parts.inlineData.mimeType`    | `string`         | ✅ Yes (if inline_data is used)         | `image/jpeg` `image/png`      | The IANA-standard MIME type of the source data. If the provided MIME type is not supported, the system will return an error. |
+|`>>parts.inlineData.data`    | `string`         | ✅ Yes (if inline_data is used)        | -     | Base64-encoded media data. |
+|`>parts.fileData`    | `object`         | -        | -     | File media content. If used, fileUri must be provided. |
+|`>>parts.fileData.mimeType`    | `string`         | ✅ Yes (if file_data is used)        | `image/jpeg` `image/png`     | The IANA-standard MIME type of the source data. If the provided MIME type is not supported, the system will return an error. |
+|`>>parts.fileData.fileUri`    | `string`         | ✅ Yes (if file_data is used)      | -     | The URI of the file to be processed. |
+
+
+### Image Configuration
+``` json
+{
+  "generationConfig": {
+    "imageConfig": {
+      "aspectRatio": "1:1",
+      "imageSize": "1K"
+    }
+  }
+}
+```
+
+| Field                    | Type            | Required | Range/Example  | Description                                                                        |
+| :----------------------- | :-------------- | :-------  | :------| :--------------------------------------------------------------------------------- |
+|`imageConfig`                | `object`         | -        | -      | Configuration for image generation. |
+|`>imageConfig.aspectRatio`                | `string`         | -       | `1:1` <br/> `2:3` <br/>  `3:2` <br/>  `3:4` <br/>  `4:3` <br/>  `9:16` <br/>  `16:9` <br/>  `21:9` <br/>  `1:4` <br/>  `4:1` <br/>  `1:8` <br/>  `8:1`      | Configuration for image generation. |
+|`>imageConfig.imageSize`                | `string`         | -       | `0.5K` <br/>  `1K` <br/>  `2K` <br/>  `4K`      | Approximate size of the generated image. If not specified, the model will use the default value of 1K. 0.5K is only supported by Gemini 3.1 Flash Image Preview; 2K and 4K are only supported by Gemini 3.1 Flash Image Preview and Gemini 3 Pro Image Preview. |
+
+
+### Model Comparison
+
+| Feature | Gemini 2.5 Flash Image | Gemini 3.1 Flash Image Preview | Gemini 3 Pro Image Preview |
+| :--- | :--- | :--- | :--- |
+| Use case | Speed & efficiency | Speed & high-volume | Professional asset production |
+| Supported sizes | 1K | 0.5K, 1K, 2K, 4K | 1K, 2K, 4K |
+| Max reference images | 3 | 14 | 14 |
+| Max object images | — | 10 | 6 |
+| Max portrait images | — | 4 | 5 |
+| Extra aspect ratios | — | 1:4, 4:1, 1:8, 8:1 | — |
+
+**Note:**
+ - Gemini 3.1 Flash Image Preview: Optimized for speed and high-volume use cases. Supports 0.5K resolution and extra ultra-wide/tall aspect ratios (1:4, 4:1, 1:8, 8:1). Also supports Google Image Search Grounding.
+ - Gemini 3 Pro Image Preview: Optimized for professional asset production with advanced reasoning for complex creation tasks.
+ - Gemini 2.5 Flash Image: Supports a maximum of 3 reference images and 1K resolution only.
+
+**Aspect Ratio & Image Size:**
+ - By default, the model keeps the output image the same size as the input image; otherwise it produces a 1:1 square. You can control the aspect ratio of the generated image with the `aspect_ratio` field under `image_config` in your request, as shown below:

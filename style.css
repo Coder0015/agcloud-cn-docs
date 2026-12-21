@@ -1,0 +1,14 @@
+/* 注入 css 修改 sidebar 对齐 */
+.space-y-px>li>button {
+  align-items: center;
+}
+
+/* 有 2 个子 div 时 → 给第 1 个加样式 */
+.space-y-px>li>button div:nth-child(1):nth-last-child(2) {
+  width: 100%;
+}
+
+/* 有 3 个子 div 时 → 给第 2 个加样式 */
+.space-y-px>li>button div:nth-child(2):nth-last-child(2) {
+  width: 100%;
+}

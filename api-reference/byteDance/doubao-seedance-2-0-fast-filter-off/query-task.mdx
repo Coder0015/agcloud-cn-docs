@@ -1,0 +1,71 @@
+---
+title: "Query Task"
+api: "GET /api/v3/contents/generations/tasks/:id"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { ByteDanceChatResponse } from '/snippets/byteDance/chat-response.jsx'
+import { QueryTaskOfficial } from '/snippets/byteDance/query-task-official.jsx'
+
+<AuthorizationHeader />
+
+
+## Path Parameters 
+
+<ParamField path="id" type="string" required>
+  The processing task ID.
+</ParamField>
+
+<QueryTaskOfficial taskId="<your-task-id-here>"/>
+
+
+<ByteDanceChatResponse successJson={`{
+        "id": "xxxxx",
+        "model": "doubao-seedance-2-0-fast-filter-off",
+        "status": "succeeded",
+        "content": {
+            "video_url": "https://xxxxxx.mp4"
+        },
+        "usage": {
+            "completion_tokens": 324900,
+            "total_tokens": 324900
+        },
+        "created_at": 1774708030,
+        "updated_at": 1774708309,
+        "seed": 75036,
+        "resolution": "720p",
+        "ratio": "16:9",
+        "duration": 15,
+        "framespersecond": 24,
+        "service_tier": "default",
+        "execution_expires_after": 172800,
+        "generate_audio": true,
+        "draft": false
+    }
+    `}/>
+
+## Field Description
+
+| Field                             | Type            | Description |
+| :-------------------------------- | :-------------- | :---------- |
+| `id`                              | `string`        | Task identifier (same value as `result.id` from the create task response when present). |
+| `model`                           | `string`        | Model used for generation. |
+| `status`                          | `string`        | Task lifecycle status (e.g. `queued`, `pending`, `running`, `succeeded`, `failed`, `expired`, `cancelled`). |
+| `content`                         | `object`        | Result payload when the task completes; shape may vary by status. |
+| `content.video_url`               | `string`        | URL of the generated video when `status` indicates success. |
+| `usage`                           | `object`        | Token usage for this task. |
+| `usage.completion_tokens`         | `integer`       | Tokens attributed to completion / output. |
+| `usage.total_tokens`               | `integer`       | Total tokens counted for billing or reporting. |
+| `created_at`                      | `integer`       | Task creation time (Unix timestamp). |
+| `updated_at`                      | `integer`       | Last update time (Unix timestamp). |
+| `seed`                            | `integer`       | Random seed used for this generation when applicable. |
+| `resolution`                      | `string`        | Output resolution (e.g. `720p`). |
+| `ratio`                           | `string`        | Output aspect ratio. |
+| `duration`                        | `integer`       | Video duration in seconds. |
+| `framespersecond`                 | `integer`       | Frame rate used for encoding. |
+| `service_tier`                    | `string`        | Service tier applied to the task. |
+| `execution_expires_after`          | `integer`       | Task execution expiry window from creation (seconds), when returned. |
+| `generate_audio`                  | `boolean`       | Whether audio output was requested. |
+| `draft`                           | `boolean`       | Whether generation ran in draft mode. |

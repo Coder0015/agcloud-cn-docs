@@ -1,0 +1,67 @@
+---
+title: "Text To Image"
+api: "POST /v1beta/models/gemini-2.5-flash-image:generateContent"
+description: "Generate the desired image from the text description."
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { GeminiApiResponse } from "/snippets/gemini/gemini-api-response.jsx"
+import { GeminiTextToImage } from "/snippets/gemini/gemini-text-to-image.jsx"
+import GeminiImageEditParameters from "/snippets/gemini/gemini-image-edit-parameters.mdx"
+
+
+<AuthorizationHeader />
+
+<GeminiTextToImage />
+
+<GeminiApiResponse successJson={`{
+        "candidates": [
+            {
+                "content": {
+                    "role": "model",
+                    "parts": [
+                        {
+                            "text": "好的，这是一张小猫在草地上玩耍的图片："
+                        },
+                        {
+                            "inlineData": {
+                                "mimeType": "image/png",
+                                "data": "base64_encoded_image_data",
+                                "url": "your_finish_image_url"
+                            },
+                            "thoughtSignature": ""
+                        }
+                    ]
+                },
+                "finishReason": "STOP"
+            }
+        ],
+        "usageMetadata": {
+            "promptTokenCount": 13,
+            "candidatesTokenCount": 1306,
+            "totalTokenCount": 1319,
+            "trafficType": "ON_DEMAND",
+            "promptTokensDetails": [
+                {
+                    "modality": "TEXT",
+                    "tokenCount": 13
+                }
+            ],
+            "candidatesTokensDetails": [
+                {
+                    "modality": "TEXT",
+                    "tokenCount": 16
+                },
+                {
+                    "modality": "IMAGE",
+                    "tokenCount": 1290
+                }
+            ]
+        },
+        "modelVersion": "gemini-2.5-flash-image",
+        "createTime": "2026-03-04T06:31:28.809553Z",
+        "responseId": "wNGnadG0Mcf_48APrffd-Qw"
+}`} />
+
+<GeminiImageEditParameters />

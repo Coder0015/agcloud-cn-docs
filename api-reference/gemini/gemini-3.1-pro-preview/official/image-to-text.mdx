@@ -1,0 +1,60 @@
+---
+title: "Image to Text"
+api: "POST /v1beta/models/gemini-3.1-pro-preview:generateContent"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { PathParameters } from "/snippets/gemini/path-parameters.jsx"
+import { GeminiImageToText } from "/snippets/gemini/image-to-text.jsx"
+import { GeminiApiResponse } from "/snippets/gemini/gemini-api-response.jsx"
+import ImageToTextBody from "/snippets/gemini/image-to-text-body.mdx"
+
+<AuthorizationHeader />
+
+<PathParameters model="gemini-3.1-pro-preview"/>
+
+<GeminiImageToText model="gemini-3.1-pro-preview"/>
+
+<GeminiApiResponse successJson={`{
+    "candidates": [
+        {
+            "content": {
+                "parts": [
+                    {
+                        "text": "**My Analysis of the Robot Image**...",
+                        "thought": true
+                    },
+                    {
+                        "text": "The PNG image shows a cartoon illustration of the upper body of a blue robot..."
+                    }
+                ],
+                "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+        }
+    ],
+    "usageMetadata": {
+        "promptTokenCount": 267,
+        "candidatesTokenCount": 207,
+        "totalTokenCount": 1311,
+        "promptTokensDetails": [
+            {
+                "modality": "TEXT",
+                "tokenCount": 9
+            },
+            {
+                "modality": "IMAGE",
+                "tokenCount": 258
+            }
+        ],
+        "thoughtsTokenCount": 837
+    },
+    "modelVersion": "gemini-3.1-pro-preview",
+    "responseId": "CuWvaYW4Afu4-sAPjZLNmA0"
+}`} />
+
+
+<ImageToTextBody />

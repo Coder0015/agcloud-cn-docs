@@ -1,0 +1,104 @@
+---
+title: "Web Search"
+api: "POST /v1/responses"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { OpenAIWebSearch } from "/snippets/openai/openAI-web-search.jsx"
+import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
+import WebSearchBody from "/snippets/openai/web-search-body.mdx"
+
+<AuthorizationHeader />
+
+
+<OpenAIWebSearch model="gpt-4o"/>
+
+
+<OpenAIApiResponse successJson={`{
+    "id": "resp_04826d893205e1a30069afc682f8b081938da0673685c1b2e2",
+    "object": "response",
+    "created_at": 1773127298,
+    "status": "completed",
+    "background": false,
+    "completed_at": 1773127304,
+    "content_filters": [],
+    "error": null,
+    "frequency_penalty": 0.0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-4.1-global",
+    "output": [
+        {
+            "id": "msg_04826d893205e1a30069afc6842c6481939254cb63969bee01",
+            "type": "message",
+            "status": "completed",
+            "content": [
+                {
+                    "type": "output_text",
+                    "annotations": [],
+                    "logprobs": [],
+                    "text": "Starlink is a satellite internet constellation project developed by SpaceX, the aerospace company founded by Elon Musk. Starlink aims to provide high-speed, broadband internet access to underserved and remote areas around the world using a network of low Earth orbit (LEO) satellites. The main advantages of Starlink include:\n\n- **Global Coverage:** Starlink seeks to offer internet service in places where traditional fiber or cable connections are unavailable or unreliable.\n- **High Speed & Low Latency:** The constellation of LEO satellites enables faster data transmission and lower latency compared to traditional geostationary satellites.\n- **Rapid Deployment:** No ground-based infrastructure is needed, making it quick to roll out services to new areas.\n\nStarlink began its public beta in 2020 and has since expanded to cover millions of customers globally. It is especially beneficial for rural communities, remote offices, and locations affected by natural disasters, playing a role in bridging the global digital divide. Starlink also has applications for moving vehicles, such as ships and airplanes.\n\nAs of 2024, Starlink had launched over 5,000 satellites and continues its expansion, further solidifying SpaceX’s position as a leader in satellite internet technology [SpaceX: Starlink](https://www.spacex.com/updates/starlink-update-04-2022/)."
+                }
+            ],
+            "role": "assistant"
+        }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+        "effort": null,
+        "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1.0,
+    "text": {
+        "format": {
+            "type": "text"
+        },
+        "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [
+        {
+            "type": "web_search_preview",
+            "search_context_size": "medium",
+            "user_location": {
+                "type": "approximate",
+                "city": null,
+                "country": "US",
+                "region": null,
+                "timezone": null
+            }
+        }
+    ],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+        "input_tokens": 326,
+        "input_tokens_details": {
+            "cached_tokens": 0
+        },
+        "output_tokens": 267,
+        "output_tokens_details": {
+            "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+    },
+    "user": null,
+    "metadata": {}
+}`}/>
+
+
+<WebSearchBody />
+
+

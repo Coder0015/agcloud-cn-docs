@@ -1,0 +1,10 @@
+### Streaming Events
+
+| Event | Description |
+|-------|-------------|
+| `message_start` | Indicates the start of a new message |
+| `content_block_start` | Indicates the start of a content block |
+| `content_block_delta` | Contains incremental text content |
+| `content_block_stop` | Indicates the end of a content block |
+| `message_delta` | Contains final message metadata (stop_reason, usage) |
+| `message_stop` | Indicates the end of the message |

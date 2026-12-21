@@ -1,0 +1,47 @@
+---
+title: "Chat"
+api: "POST /v1/chat/completions"
+description: "Create an chat message"
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { ByteDanceChatRequest } from "/snippets/byteDance/chat-request.jsx"
+import { ByteDanceChatResponse } from '/snippets/byteDance/chat-response.jsx'
+import RequestBody from '/snippets/byteDance/chat-parameters.mdx'
+
+<AuthorizationHeader />
+
+<ByteDanceChatRequest model="doubao-seed-2-0-pro-260215"/>
+
+<ByteDanceChatResponse successJson={`{
+        "created": 1777448272,
+        "usage": {
+            "completion_tokens": 204,
+            "prompt_tokens": 50,
+            "completion_tokens_details": {
+                "reasoning_tokens": 134
+            },
+            "prompt_tokens_details": {
+                "cached_tokens": 0
+            },
+            "total_tokens": 254
+        },
+        "model": "doubao-seed-2-0-pro-260215",
+        "service_tier": "default",
+        "id": "021777448265511bed0a89926fd0a41e069ae485b296da1944ffd",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "The capital of France is Paris...",
+                    "reasoning_content": "Got it, let's answer this..."
+                }
+            }
+        ],
+        "object": "chat.completion"
+}`}/>
+
+<RequestBody />

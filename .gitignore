@@ -1,0 +1,10 @@
+endpoint.txt
+.claude
+.DS_Store
+.vscode
+SOLUTION-API-PATH-CONFLICT.md
+CLAUDE.md
+SP_IMAGE_API.md
+
+/api-reference/openAI/gpt-image-2.6-sunburst/query-task-sp.mdx
+/api-reference/openAI/gpt-image-2.6-sunburst/text-to-image-sp.mdx

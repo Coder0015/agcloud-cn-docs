@@ -1,0 +1,41 @@
+---
+title: "Image to Text"
+api: "POST /v1/chat/completions"
+description: "Ask GPT-6.3 Astra to describe an image with Chat Completions."
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { OpenAIImageToText } from "/snippets/openai/openAI-image-to-tex.jsx"
+import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
+
+<AuthorizationHeader />
+
+<OpenAIImageToText model="gpt-6.3-astra" tokenLimitField="max_completion_tokens" />
+
+<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+  "id": "chatcmpl_example",
+  "object": "chat.completion",
+  "model": "gpt-6.3-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The image shows a cartoon robot with a blue body and a red button on its head."
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}`} />
+
+## Request Parameters
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `model` | string | Yes | Use `gpt-6.3-astra`. |
+| `messages` | array | Yes | Include a user message with a `text` part and an `image_url` part in its `content` array. |
+| `messages[].content[].image_url.url` | string | Yes | Set the nested `url` field to the image URL. |
+| `reasoning_effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
+| `max_completion_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
+| `stream` | boolean | No | Set to `true` to receive server-sent events. |

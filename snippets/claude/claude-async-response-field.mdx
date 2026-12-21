@@ -1,0 +1,7 @@
+### Async Chat Response Field Description
+| Field | Type | Range | Description |
+| :--- | :--- | :---  | :--- |
+| `id` | `string` | -  | The current chat task id. |
+| `object` | `string` | -  | The type of object returned by the API. In this case it is always `task`. |
+| `status` | `string` | `pending` <br/> `processing` <br/> `success` <br/> `failed`  | Current status of the task. |
+| `created_at` | `number` |  - | Unix timestamp (in seconds) indicating when the task was created. |

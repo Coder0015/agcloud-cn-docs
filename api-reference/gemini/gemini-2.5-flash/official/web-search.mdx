@@ -1,0 +1,64 @@
+---
+title: "Web Search"
+api: "POST /v1beta/models/gemini-2.5-flash:generateContent"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/snippets/authorization-header.mdx"
+import { PathParameters } from "/snippets/gemini/path-parameters.jsx"
+import { GeminiWebSearch } from "/snippets/gemini/gemini-web-search.jsx"
+import { GeminiApiResponse } from "/snippets/gemini/gemini-api-response.jsx"
+import WebSearchBody from "/snippets/gemini/web-search-body.mdx"
+
+
+<AuthorizationHeader />
+
+<PathParameters model="gemini-2.5-flash"/>
+
+<Tip>
+Google Gemini API provides two actions for content generation, distinguished by whether they return responses incrementally (streaming) or all at once (non-streaming).
+</Tip>
+
+
+<GeminiWebSearch model="gemini-2.5-flash"/>
+
+
+<GeminiApiResponse successJson={`{
+    "candidates": [
+        {
+            "content": {
+                "parts": [
+                    {
+                        "text": "**Acknowledge The Unknown**\n\nI've established a clear starting point: the 2025 F1 season hasn't happened. Consequently, declaring a winner is impossible at this time. My response will be straightforward and avoid premature conclusions.\n\n\n",
+                        "thought": true
+                    },
+                    {
+                        "text": "The Formula 1 season for 2025 has not yet taken place. Therefore, there is no winner for the 2025 F1 championship."
+                    }
+                ],
+                "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "groundingMetadata": {}
+        }
+    ],
+    "usageMetadata": {
+        "promptTokenCount": 14,
+        "candidatesTokenCount": 33,
+        "totalTokenCount": 101,
+        "promptTokensDetails": [
+            {
+                "modality": "TEXT",
+                "tokenCount": 14
+            }
+        ],
+        "thoughtsTokenCount": 54
+    },
+    "modelVersion": "gemini-2.5-flash",
+    "responseId": "YbGvafCRAbLnz7IP_dCU6QE"
+}`}/>
+
+
+<WebSearchBody />
