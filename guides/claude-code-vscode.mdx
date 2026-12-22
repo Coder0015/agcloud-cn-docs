@@ -3,19 +3,19 @@ title: "VS Code - Claude Code"
 icon: "user-music"
 ---
 
-Use AGCloud models (Claude, OpenAI, Gemini, GLM, Kimi, MiniMax, DeepSeek and more) in the Claude Code Visual Studio Code Extension.
+在 Claude Code Visual Studio Code 扩展中使用 AGCloud 模型（Claude、OpenAI、Gemini、GLM、Kimi、MiniMax、DeepSeek 等）。
 
 <Tip>
-  For CLI usage, see the [**Claude Code CLI guide**](/guides/claude-code).
+  如需通过 CLI 使用，请参阅 [**Claude Code CLI 指南**](/guides/claude-code)。
 </Tip>
 
-## Step 1: Install Claude Code Extension
+## 第 1 步：安装 Claude Code 扩展 {#step-1-install-claude-code-extension}
 
-Launch Visual Studio Code and open the Extensions Marketplace. Search `Claude Code` and install.
+启动 Visual Studio Code，打开扩展市场。搜索 `Claude Code` 并安装。
 
-## Step 2: Configure AGCloud API
+## 第 2 步：配置 AGCloud API {#step-2-configure-agcloud-api}
 
-Press `ctrl`/`cmd` + `shift` + `p`, search **User Settings (JSON)**, open `settings.json`, and add the following:
+按 `ctrl`/`cmd` + `shift` + `p`，搜索 **用户设置 (JSON)**，打开 `settings.json`，然后添加以下内容：
 
 ```json
 {
@@ -53,16 +53,16 @@ Press `ctrl`/`cmd` + `shift` + `p`, search **User Settings (JSON)**, open `setti
 ```
 
 <Tip>
-It is recommended to set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS='1'` for **AWS Bedrock** protocol compatibility, otherwise your requests may be slower. For more environment variables, refer to: [**Claude Code Env Vars**](https://code.claude.com/docs/en/env-vars)
+  建议设置 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS='1'`，以兼容 **AWS Bedrock** 协议，否则请求可能会变慢。如需了解其他环境变量，请参阅：[**Claude Code 环境变量**](https://code.claude.com/docs/en/env-vars)
 </Tip>
 
-## Step 3: Restart Visual Studio Code
+## 第 3 步：重启 Visual Studio Code {#step-3-restart-visual-studio-code}
 
-Restart Visual Studio Code to make the configuration take effect.
+重启 Visual Studio Code，使配置生效。
 
-## Choose Your Model
+## 选择模型 {#choose-your-model}
 
-You can replace the model values above with any AGCloud-supported model. For example:
+你可以将上面的模型值替换为 AGCloud 支持的任何模型。例如：
 
 ```json
 {
@@ -95,8 +95,8 @@ You can replace the model values above with any AGCloud-supported model. For exa
 }
 ```
 
-## Resources Links
+## 相关资源链接 {#resources-links}
 
-- **AGCloud Dashboard**: [**developer.suanliwadi.com**](https://developer.suanliwadi.com)
-- **AGCloud API Docs**: [**API documentation**](/)
-- **VS Code Claude Code Docs**: [**code.claude.com/docs/en/vs-code**](https://code.claude.com/docs/en/vs-code#extension-settings)
+- **AGCloud 控制台**：[**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **AGCloud API 文档**：[**API 文档**](/)
+- **VS Code Claude Code 文档**：[**code.claude.com/docs/en/vs-code**](https://code.claude.com/docs/en/vs-code#extension-settings)

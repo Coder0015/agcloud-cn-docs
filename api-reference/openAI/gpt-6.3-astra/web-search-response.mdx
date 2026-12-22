@@ -1,7 +1,7 @@
 ---
-title: "Web Search"
+title: "联网搜索"
 api: "POST /v1/responses"
-description: "Give GPT-6.3 Astra access to web search and read the sources it cites."
+description: "为 GPT-6.3 Astra 启用联网搜索，并查看其引用的来源。"
 mode: "wide"
 ---
 
@@ -13,7 +13,7 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
 
 <OpenAIWebSearch model="gpt-6.3-astra" toolType="web_search" />
 
-<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+<OpenAIApiResponse successTitle="200 - 成功（节选）" successJson={`{
   "id": "resp_example",
   "object": "response",
   "status": "completed",
@@ -52,16 +52,16 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
   ]
 }`} />
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-| Field | Type | Required | Description |
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `model` | string | Yes | Use `gpt-6.3-astra`. |
-| `input` | string or array | Yes | Ask a question and specify what you want the model to look up. |
-| `tools` | array | Yes | Include a tool with `type` set to `web_search` to enable search. |
-| `tool_choice` | string | No | With `auto`, the model decides whether to search. Use `required` to require a tool call when web search is the only tool. |
-| `reasoning.effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
-| `max_output_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
-| `stream` | boolean | No | Set to `true` to receive server-sent events. |
+| `model` | string | 是 | 使用 `gpt-6.3-astra`。 |
+| `input` | string 或 array | 是 | 提出问题并指定希望模型查找的内容。 |
+| `tools` | array | 是 | 包含一个 `type` 设置为 `web_search` 的工具以启用搜索。 |
+| `tool_choice` | string | 否 | 为 `auto` 时，由模型决定是否搜索。当联网搜索是唯一工具时，可使用 `required` 强制发起工具调用。 |
+| `reasoning.effort` | string | 否 | 选择 `low`、`medium`、`high`、`xhigh` 或 `max` 以设置固定的推理强度。 |
+| `max_output_tokens` | integer | 否 | 限制推理 token 与可见输出 token 的总数。 |
+| `stream` | boolean | 否 | 设置为 `true` 以接收服务器发送事件。 |
 
-When the model searches, look for a `web_search_call` item in `output`. Read the `url_citation` annotations on the message text to display links to the sources.
+当模型执行搜索时，请查找 `web_search_call` 项（位于 `output` 中）。读取消息文本上的 `url_citation` 标注，以显示来源链接。

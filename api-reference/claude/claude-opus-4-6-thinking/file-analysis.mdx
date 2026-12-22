@@ -1,5 +1,5 @@
 ---
-title: "File Analysis"
+title: "文件分析"
 api: "POST /v1/messages"
 description: ""
 mode: "wide"
@@ -16,9 +16,9 @@ import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-fie
 
 <ClaudeFileAnalysis model="claude-opus-4-6-thinking" />
 
-## Response Examples
+## 响应示例 {#response-examples}
 
-<Expandable title="Sync Response Examples">
+<Expandable title="同步响应示例">
   <ClaudeChatResponse title="" successJson={`{
             "model": "claude-opus-4-6-thinking",
             "id": "msg_bdrk_01P8K5kQ7ZExgFzHmfc3Uj9b",
@@ -46,7 +46,7 @@ import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-fie
 </Expandable>
 
 
-<Expandable title="Sync Response Examples">
+<Expandable title="同步响应示例">
   <ClaudeChatResponse title="" successJson={`{
       "id": "9efa51cc-192e-458c-b6e2-65bac48917b2",
       "object": "task",
@@ -55,7 +55,7 @@ import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-fie
   }`} groupId="sync"/>
 </Expandable>
 
-<Expandable title="Streaming Response Examples">
+<Expandable title="流式响应示例">
   <ClaudeChatResponse title="" successJson={`
   event: content_block_start
   data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}          }

@@ -1,0 +1,92 @@
+---
+title: "Image to Text - Response"
+api: "POST /v1/responses"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { OpenAIImageToTextResponse } from "/en/snippets/openai/openAI-image-to-text.response.jsx"
+import { OpenAIApiResponse } from "/en/snippets/openai/openAI-api-response.jsx"
+import WebSearchBody from "/en/snippets/openai/web-search-body.mdx"
+
+<AuthorizationHeader />
+
+
+<OpenAIImageToTextResponse model="gpt-4.1-mini"/>
+
+
+<OpenAIApiResponse successJson={`{
+    "id": "resp_0be83d8ba0e03e690069afd3907dec8197ba1b6bc0a44b51c5",
+    "object": "response",
+    "created_at": 1773130640,
+    "status": "completed",
+    "background": false,
+    "completed_at": 1773130642,
+    "content_filters": null,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-4.1-mini",
+    "output": [
+        {
+            "id": "msg_0be83d8ba0e03e690069afd39183b48197b5ab7f46d64e5139",
+            "type": "message",
+            "status": "completed",
+            "content": [
+                {
+                    "type": "output_text",
+                    "annotations": [],
+                    "logprobs": [],
+                    "text": "This image is a cartoon illustration of a robot. The robot is blue, has a cylindrical head with a small dome and red dot on top, a rectangular mouth, and simple mechanical features. It is drawn in a playful, animated style."
+                }
+            ],
+            "role": "assistant"
+        }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": null,
+    "reasoning": {
+        "effort": null,
+        "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1.0,
+    "text": {
+        "format": {
+            "type": "text"
+        },
+        "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+        "input_tokens": 267,
+        "input_tokens_details": {
+            "cached_tokens": 0
+        },
+        "output_tokens": 49,
+        "output_tokens_details": {
+            "reasoning_tokens": 0
+        },
+        "total_tokens": 316
+    },
+    "user": null,
+    "metadata": {}
+}`}/>
+
+
+<WebSearchBody />
+
+

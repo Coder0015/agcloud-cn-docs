@@ -1,18 +1,18 @@
-## Request Parameters
-### Core Parameters
+## 请求参数 {#request-parameters}
+### 核心参数 {#core-parameters}
 
-| Field | Type | Required | Range | Description |
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :--- | :--- | :--- | :---- | :--- |
-| `model` | `string` | ✅ | - | The model ID |
-| `input` | `string \| array<object>` | ✅ | - | Input content for the model. |
-| `>input.role` | `string` | ✅ | `user` <br/> `assistant` <br/> `system` <br/> `developer` | The role of the message input. One of user, assistant, system, or developer. |
-| `>input.content` | `string \| array` | ✅ | - | A text input to the model when string; a list of one or many input items to the model, containing different content types when array. |
+| `model` | `string` | ✅ | - | 模型 ID |
+| `input` | `string \| array<object>` | ✅ | - | 模型的输入内容。 |
+| `>input.role` | `string` | ✅ | `user` <br/> `assistant` <br/> `system` <br/> `developer` | 消息输入的角色。为 user、assistant、system 或 developer 之一。 |
+| `>input.content` | `string \| array` | ✅ | - | 当为字符串时，表示发送给模型的文本输入；当为数组时，表示发送给模型的一个或多个输入项列表，其中可包含不同类型的内容。 |
 
 
-### Multimodal Input
+### 多模态输入 {#multimodal-input}
 
 <CodeGroup>
-```json Input text
+```json 文本输入
 {
   "role": "user",
   "content": [
@@ -23,7 +23,7 @@
   ]
 }
 ```
-```json Input image
+```json 图像输入
 {
   "role": "user",
   "content": [
@@ -34,7 +34,7 @@
   ]
 }
 ```
-```json Input file
+```json 文件输入
 {
   "role": "user",
   "content": [
@@ -48,26 +48,26 @@
 ```
 </CodeGroup>
 
-### Input Parameters
-| Field | Type | Required | Range | Description |
+### 输入参数 {#input-parameters}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :--- | :--- | :--- | :---- | :--- |
-| `type` | `string` | ✅ | - | The type of content block. Supported: `input_text`, `input_image`, `input_file`. |
-| `text` | `string` | - | `input_text` | The text content of the input. |
-| `image_url` | `string` | - | `input_image` | The URL of the image to send to the model. |
-| `filename` | `string` | - | `input_file` | The name of the file being uploaded. |
-| `file_url` | `string` | - | `input_file` | The URL of the file to send to the model. |
+| `type` | `string` | ✅ | - | 内容块的类型。支持：`input_text`、`input_image`、`input_file`。 |
+| `text` | `string` | - | `input_text` | 输入的文本内容。 |
+| `image_url` | `string` | - | `input_image` | 要发送给模型的图像的 URL。 |
+| `filename` | `string` | - | `input_file` | 正在上传的文件的名称。 |
+| `file_url` | `string` | - | `input_file` | 要发送给模型的文件的 URL。 |
 
 
-### Advanced Parameters
-| Field | Type | Required | Range | Description |
+### 高级参数 {#advanced-parameters}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :--- | :--- | :--- | :---- | :--- |
-| `instructions` | `string` | - | - | System instructions that the model should follow when generating a response. |
-| `max_output_tokens` | `integer` | - | - | The maximum number of tokens the model can generate in the response. |
-| `temperature` | `number` | - | `0.0` - `2.0` | Controls the randomness of the output. Lower values produce more focused responses, higher values produce more creative outputs. |
-| `top_p` | `number` | - | `0.0` - `1.0` | Nucleus sampling parameter. The model considers tokens with top_p cumulative probability mass. |
-| `stream` | `boolean` | - | - | If `true`, returns a stream of server-sent events (SSE) as the response is generated. |
-| `tools` | `array<object>` | - | - | A list of tools the model may call. Use this to provide functions the model can generate JSON inputs for. |
-| `tool_choice` | `string \| object` | - | - | Controls which tool is called. `none`: no tool, `auto`: model decides, `required`: must call a tool. |
-| `reasoning` | `object` | - | - | Configuration for reasoning effort. Controls how much reasoning the model performs before generating a response. |
-| `previous_response_id` | `string` | - | - | The ID of a previous response to use as context for multi-turn conversations. |
-| `truncation` | `string` | - | `auto` \| `disabled` | Truncation strategy. `auto`: automatically truncates input to fit context window; `disabled`: returns an error if input exceeds context window. |
+| `instructions` | `string` | - | - | 模型在生成响应时应遵循的系统指令。 |
+| `max_output_tokens` | `integer` | - | - | 模型在响应中可生成的最大 token 数。 |
+| `temperature` | `number` | - | `0.0` - `2.0` | 控制输出的随机性。取值越低，响应越集中；取值越高，输出越有创造性。 |
+| `top_p` | `number` | - | `0.0` - `1.0` | 核采样参数。模型会考虑累计概率质量为 top_p 的 token。 |
+| `stream` | `boolean` | - | - | 若为 `true`，则在生成响应时返回服务器发送事件（SSE）流。 |
+| `tools` | `array<object>` | - | - | 模型可以调用的工具列表。用于提供模型可为其生成 JSON 输入的函数。 |
+| `tool_choice` | `string \| object` | - | - | 控制调用哪个工具。`none`：不调用工具；`auto`：由模型决定；`required`：必须调用工具。 |
+| `reasoning` | `object` | - | - | 推理力度的配置。控制模型在生成响应前执行的推理量。 |
+| `previous_response_id` | `string` | - | - | 用作多轮对话上下文的先前响应 ID。 |
+| `truncation` | `string` | - | `auto` \| `disabled` | 截断策略。`auto`：自动截断输入以适应上下文窗口；`disabled`：如果输入超出上下文窗口，则返回错误。 |

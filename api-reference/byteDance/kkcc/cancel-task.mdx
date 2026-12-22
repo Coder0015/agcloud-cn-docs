@@ -1,5 +1,5 @@
 ---
-title: "Cancel Task"
+title: "取消任务"
 api: "POST /v1/video-tasks/cancel"
 description: ""
 mode: "wide"
@@ -11,10 +11,10 @@ import { QueryAndCancelTask } from '/snippets/byteDance/query-cancel-task.jsx'
 
 <AuthorizationHeader />
 
-## Parameters
+## 参数 {#parameters}
 
 <ParamField path="task_id" type="string" required>
-  The processing task ID.
+  待处理的任务 ID。
 </ParamField>
 
 <QueryAndCancelTask taskId="<your-task-id-here>x" path="cancel"/>
@@ -23,6 +23,6 @@ import { QueryAndCancelTask } from '/snippets/byteDance/query-cancel-task.jsx'
 <ByteDanceCancelTaskResponse successJson={`{}`}/>
 
 <Warning>
-You can cancel a task only while its status is `queued`. Once the task enters a running state, cancellation is no longer possible.
+任务仅在状态为 `queued` 时可以取消。一旦任务进入运行状态，就无法再取消。
 </Warning>
 

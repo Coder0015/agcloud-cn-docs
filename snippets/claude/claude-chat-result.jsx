@@ -26,19 +26,19 @@ export const ClaudeChatResult = ({ successJson }) => {
 
   return (
     <>
-      <h2>Response Examples</h2>
+      <h2>响应示例</h2>
 
       <CodeGroup>
-        <CodeBlock language="json" filename={"200 - Success"}>
+        <CodeBlock language="json" filename={"200 - 成功"}>
           {successJson}
         </CodeBlock>
-        <CodeBlock language="json" filename="400 - Bad Request">
+        <CodeBlock language="json" filename="400 - 请求错误">
           {error400}
         </CodeBlock>
-        <CodeBlock language="json" filename="401 - Unauthorized">
+        <CodeBlock language="json" filename="401 - 未授权">
           {error401}
         </CodeBlock>
-        <CodeBlock language="json" filename="404 - Task Not Found">
+        <CodeBlock language="json" filename="404 - 任务未找到">
           {error404}
         </CodeBlock>
       </CodeGroup>

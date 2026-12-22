@@ -1,93 +1,93 @@
-## Parameters
+## 参数 {#parameters}
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :------ | :--- |
-| `model` | `string` | ✅ | - | The model ID to use for this request. |
-| `messages` | `array<object>` | ✅ | - | An array of message objects representing the conversation history. See [Messages](#messages-array-structure) |
-| `max_tokens` | `integer` | ✅ | `4096` | The maximum number of tokens the model can generate in the response. Range `1-32000` |
-| `async` | `boolean` | - | `false` | Whether to return an asynchronous response. Only supported for non-streaming requests. |
-| `stream` | `boolean` | - | `false` | If `true`, returns a stream of server-sent events (SSE) as the response is generated. |
-| `system` | `string \| array<object>` | - | - | System prompt that sets the behavior and context for the assistant. See [System](#system-array-structure) |
-| `temperature` | `number` | - | `1.0` | Controls the randomness of the output. Lower values produce more focused responses, higher values produce more creative outputs. Range `0.0-1.0` |
-| `top_p` | `number` | - | `1.0` | Nucleus sampling parameter. The model considers tokens with top_p cumulative probability mass. Range `0.0-1.0`|
-| `top_k` | `integer` | - | - | Limits token selection to the K most probable tokens at each step. |
-| `stop_sequences` | `array<string>` | - | - | An array of strings that will stop generation when encountered. |
-| `tools` | `array<object>` | - | - | A list of tools the model may call to generate the response. See [Tools](#tools-array-structure) |
-| `tool_choice` | `object` | - | `auto`  | Controls how the model selects which tool(s) to use. Can be `auto` `any` `tool`. See [Tool Choices](#tool-choices-structure)|
-| `thinking` | `object` | - | - | Configuration for extended thinking (chain-of-thought) mode. See [Thinking](#thinking-structure) |
-| `metadata` | `object` | - | - | Optional metadata to associate with the request. See [Metadata](#metadata-structure) |
+| `model` | `string` | ✅ | - | 用于此请求的模型 ID。 |
+| `messages` | `array<object>` | ✅ | - | 表示对话历史的消息对象数组。请参阅 [消息](#messages-array-structure) |
+| `max_tokens` | `integer` | ✅ | `4096` | 模型在响应中可生成的最大 token 数。范围 `1-32000` |
+| `async` | `boolean` | - | `false` | 是否返回异步响应。仅支持非流式请求。 |
+| `stream` | `boolean` | - | `false` | 若为 `true`，则在生成响应时返回服务器发送事件（SSE）流。 |
+| `system` | `string \| array<object>` | - | - | 用于设定助手行为和上下文的系统提示词。请参阅 [系统](#system-array-structure) |
+| `temperature` | `number` | - | `1.0` | 控制输出的随机性。取值越低，响应越集中；取值越高，输出越有创造性。范围 `0.0-1.0` |
+| `top_p` | `number` | - | `1.0` | 核采样参数。模型会考虑累计概率质量为 top_p 的 token。范围 `0.0-1.0` |
+| `top_k` | `integer` | - | - | 将每一步的 token 选择限制为概率最高的 K 个 token。 |
+| `stop_sequences` | `array<string>` | - | - | 一个字符串数组，遇到其中的字符串时将停止生成。 |
+| `tools` | `array<object>` | - | - | 模型可调用以生成响应的工具列表。请参阅 [工具](#tools-array-structure) |
+| `tool_choice` | `object` | - | `auto` | 控制模型如何选择要使用的工具。可为 `auto`、`any`、`tool`。请参阅 [工具选择](#tool-choices-structure) |
+| `thinking` | `object` | - | - | 扩展思考（思维链）模式的配置。请参阅 [思考](#thinking-structure) |
+| `metadata` | `object` | - | - | 要与请求关联的可选元数据。请参阅 [元数据](#metadata-structure) |
 
 <Warning>
-  If both `stream` and `async` are true, `stream` takes precedence.
+  如果 `stream` 和 `async` 同时为 true，则以 `stream` 为准。
 </Warning>
 
-### Messages Array Structure
-| Field | Type | Required | Default | Description |
+### 消息数组结构 {#messages-array-structure}
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :------ | :--- |
-| `role` | `string` | ✅ | - | The role of the message. Can be: `user` or `assistant` |
-| `content` | `string` \| `array` | ✅ | - | The content of the message. Can be a simple string for text-only messages, or an array of content blocks for multimodal content |
-| `>content.type` | `string` | ✅ if `content` is array | - | Must be text |
-| `>content.text` | `string` | ✅ if `content` is array | - | The text content |
+| `role` | `string` | ✅ | - | 消息的角色。可为：`user` 或 `assistant` |
+| `content` | `string` \| `array` | ✅ | - | 消息的内容。可以是用于纯文本消息的简单字符串，也可以是用于多模态内容的内容块数组。 |
+| `>content.type` | `string` | ✅ 若 `content` 为数组则必填 | - | 必须为 text |
+| `>content.text` | `string` | ✅ 若 `content` 为数组则必填 | - | 文本内容。 |
 
-### System Array Structure
-| Field | Type | Required | Default | Description |
+### 系统数组结构 {#system-array-structure}
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :------ | :--- |
-| `type` | `string` | ✅ | - | The system tips, default `text` |
-| `text` | `string` | ✅ | - | Describe the role the model plays. |
+| `type` | `string` | ✅ | - | 系统提示的类型，默认为 `text` |
+| `text` | `string` | ✅ | - | 描述模型扮演的角色。 |
 
-### Tools Array Structure
-| Field | Type | Required | Default | Description |
+### 工具数组结构 {#tools-array-structure}
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :------ | :--- |
-| `type` | `string` | ✅ | - | The type of tool. Must be web_search_20250305 for web search |
-| `name` | `string` | ✅ | - | The name of the tool. Use web_search |
-| `max_uses` | `integer` | - | - | Maximum number of times the web search tool can be used in a single request, range in `1-10` |
-| `allowed_domains` | `array` | - | - | Only include search results from these domains. Cannot be used with blocked_domains |
-| `blocked_domains` | `array` | - | - | Never include search results from these domains. Cannot be used with allowed_domains |
-| `user_location` | `object` | - | - | Localize search results based on user’s location. See [User Location](#user-location-structure) |
+| `type` | `string` | ✅ | - | 工具的类型。用于网络搜索时必须为 web_search_20250305 |
+| `name` | `string` | ✅ | - | 工具的名称。请使用 web_search |
+| `max_uses` | `integer` | - | - | 在单个请求中可以使用网络搜索工具的最大次数，范围为 `1-10` |
+| `allowed_domains` | `array` | - | - | 仅包含来自这些域名的搜索结果。不能与 blocked_domains 一起使用 |
+| `blocked_domains` | `array` | - | - | 绝不包含来自这些域名的搜索结果。不能与 allowed_domains 一起使用 |
+| `user_location` | `object` | - | - | 根据用户所在位置本地化搜索结果。请参阅 [用户位置](#user-location-structure) |
 
 
-**Max Uses Structure** 
+**最大使用次数结构**
 
- The `max_uses` parameter limits the number of searches performed. If Claude attempts more searches than allowed, the `web_search_tool_result` will be an error with the `max_uses_exceeded` error code.
+ `max_uses` 参数用于限制执行的搜索次数。如果 Claude 尝试搜索的次数超过允许值，`web_search_tool_result` 将返回一个错误，错误代码为 `max_uses_exceeded`。
 
-**Domain Filtering**
+**域名过滤**
 
-When using domain filters:
- - Domains should not include the HTTP/HTTPS scheme (use example.com instead of https://example.com)
- - Subdomains are automatically included (example.com covers docs.example.com)
- - Specific subdomains restrict results to only that subdomain (docs.example.com returns only results from that subdomain, not from example.com or api.example.com)
- - Subpaths are supported (example.com/blog)
- - You can use either allowed_domains or blocked_domains, but not both in the same request
- - Request-level domain restrictions must be compatible with organization-level domain restrictions configured in the Console
+使用域名过滤时：
+ - 域名不应包含 HTTP/HTTPS 协议（应使用 example.com，而不是 https://example.com）
+ - 自动包含子域名（example.com 涵盖 docs.example.com）
+ - 指定具体子域名时，结果将仅限于该子域名（docs.example.com 只返回来自该子域名的结果，而不包括 example.com 或 api.example.com）
+ - 支持子路径（example.com/blog）
+ - 可以使用 allowed_domains 或 blocked_domains，但不能在同一请求中同时使用两者
+ - 请求级别的域名限制必须与在控制台中配置的组织级域名限制兼容
 
 
-### User Location Structure
-The `user_location` object allows you to localize search results based on user's location:
+### 用户位置结构 {#user-location-structure}
+`user_location` 对象允许根据用户所在位置本地化搜索结果：
 
-| Field | Type | Required  | Description |
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `type` | `string` | ✅ | The type of location. Must be `approximate` |
-| `city` | `string` | - | The city name (e.g., `San Francisco`) |
-| `region` | `string` | -  | The region or state (e.g., `California`) |
-| `country` | `string` | -  | The country code in ISO 3166-1 alpha-2 format (e.g., `US`) |
-| `timezone` | `string` | -  | The IANA timezone ID (e.g., `America/Los_Angeles`) |
+| `type` | `string` | ✅ | 位置的类型。必须为 `approximate` |
+| `city` | `string` | - | 城市名称（例如 `San Francisco`） |
+| `region` | `string` | - | 地区或州（例如 `California`） |
+| `country` | `string` | - | 采用 ISO 3166-1 alpha-2 格式的国家/地区代码（例如 `US`） |
+| `timezone` | `string` | - | IANA 时区 ID（例如 `America/Los_Angeles`） |
 
 
-### Tool Choices Structure
-| Field | Type | Required | Description |
+### 工具选择结构 {#tool-choices-structure}
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :---  | :--- |
-| `type` | `string` | ✅  | Tool selection mode. `auto`: model decides whether to use a tool, `any`: model must use one of the available tools, `tool`: model must use the specific tool specified by `name`. |
-| `name` | `string` | - | The name of the specific tool to use. Required only when `type` is `tool`. |
+| `type` | `string` | ✅ | 工具选择模式。`auto`：由模型决定是否使用工具；`any`：模型必须使用一个可用工具；`tool`：模型必须使用由 `name` 指定的特定工具。 |
+| `name` | `string` | - | 要使用的特定工具的名称。仅当 `type` 为 `tool` 时必填。 |
 
 
-### Thinking Structure
-| Field | Type | Required | Description |
+### 思考结构 {#thinking-structure}
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- |  :--- |
-| `type` | `string` | ✅  | Thinking mode. `enabled`: model uses extended thinking for internal reasoning before generating the response, `disabled`: standard response mode. |
-| `budget_tokens` | `integer` | - | Maximum tokens allocated for thinking. Required when `type` is `enabled`. The model uses these tokens for internal reasoning before producing the final output. |
+| `type` | `string` | ✅ | 思考模式。`enabled`：模型在生成响应前使用扩展思考进行内部推理；`disabled`：标准响应模式。 |
+| `budget_tokens` | `integer` | - | 分配给思考的最大 token 数。当 `type` 为 `enabled` 时必填。模型在生成最终输出前使用这些 token 进行内部推理。 |
 
 
-### Metadata Structure
-| Field | Type | Required | Description |
+### 元数据结构 {#metadata-structure}
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- |  :--- |
-| `user_id` | `string` | - | An external identifier for the user making the request. Useful for analytics, abuse detection, and logging. |
+| `user_id` | `string` | - | 发出请求的用户的外部标识符。可用于分析、滥用检测和日志记录。 |

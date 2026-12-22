@@ -1,5 +1,5 @@
 ---
-title: "Query Task"
+title: "查询任务"
 api: "POST /v1/video-tasks/query"
 description: ""
 mode: "wide"
@@ -12,10 +12,10 @@ import { QueryAndCancelTask } from '/snippets/byteDance/query-cancel-task.jsx'
 <AuthorizationHeader />
 
 
-## Parameters 
+## 参数 {#parameters}
 
 <ParamField path="task_id" type="string" required>
-  The processing task ID.
+  待处理的任务 ID。
 </ParamField>
 
 <QueryAndCancelTask taskId="<your-task-id-here>" path="query"/>
@@ -54,16 +54,16 @@ import { QueryAndCancelTask } from '/snippets/byteDance/query-cancel-task.jsx'
         ]
 }`}/>
 
-## Field Description
+## 字段说明 {#field-description}
 
-| Field                    | Type            | Description                                                                        |
+| 字段 | 类型 | 说明 |
 | :----------------------- | :-------------- | :--------------------------------------------------------------------------------- |
-|  `task_status`          | `enum`          | The current task status. |
-|  `task_id`          | `string`          | Task identifier |
-|  `usage`          | `object`          | Token usage for the generation |
-|  `error`          | `object`          | Error payload |
-|  `parameters`          | `object`          | Request parameters used when the task was created |
-|  `content`          | `array`          | Generation results for the task |
-|  `>content.id`          | `string`          | Identifier for each result item |
-|  `>content.video_url`          | `object`          | Video object |
-|  `>>content.video_url.url`          | `string`          | URL of the generated video |
+| `task_status` | `enum` | 当前任务状态。 |
+| `task_id` | `string` | 任务标识符 |
+| `usage` | `object` | 本次生成的 token 用量 |
+| `error` | `object` | 错误载荷 |
+| `parameters` | `object` | 创建任务时使用的请求参数 |
+| `content` | `array` | 任务的生成结果 |
+| `>content.id` | `string` | 每个结果项的标识符 |
+| `>content.video_url` | `object` | 视频对象 |
+| `>>content.video_url.url` | `string` | 生成视频的 URL |

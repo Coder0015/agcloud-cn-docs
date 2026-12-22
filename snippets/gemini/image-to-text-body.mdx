@@ -1,73 +1,73 @@
-## Request Body
+## 请求体 {#request-body}
 
-### Core Parameters
+### 核心参数 {#core-parameters}
 
-| Field                   | Type   | Required | Default | Description                                                                                                                                                                                                  |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `contents`              | array  | ✅        | -       | Content of the current conversation with the model. For single-turn queries, this contains one instance. For multi-turn queries (e.g., chat), this contains the conversation history and the latest request. |
-| `>contents.role`        | string | ✅        | -       | The role of the message sender. Can be `user` `model`.                                                                                                                                                                              |
-| `>contents.parts`       | array  | ✅        | -       | The content parts of the message, which can contain different types of content (text, inlineData, etc.).                                                                                                     |
-| `>>contents.parts.text` | string | ✅        | -       | Text content of the part. For multimodal input details                                                                                                                                                       |
+| `contents` | array | ✅ | - | 与模型当前对话的内容。对于单轮查询，包含一个实例。对于多轮查询（例如聊天），包含对话历史以及最新请求。 |
+| `>contents.role` | string | ✅ | - | 消息发送者的角色。可为 `user`、`model`。 |
+| `>contents.parts` | array | ✅ | - | 消息的内容部分，可包含不同类型的内容（文本、inlineData 等）。 |
+| `>>contents.parts.text` | string | ✅ | - | 该部分的文本内容。有关多模态输入的详细信息，请参阅下文。 |
 
-### Advanced Parameters
+### 高级参数 {#advanced-parameters}
 
-| Field               | Type            | Required | Description                                                                                                              |
+| 字段 | 类型 | 必填 | 说明 |
 | :------------------ | :-------------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `tools`             | `array<object>` | -        | List of tools the model may use to generate the next response. Supported tools include Function and codeExecution.       |
-| `toolConfig`        |   `object`    | -        | Configuration for any tools specified in the request. See [Tool Config](#tool-config-structure)      |
-| `generationConfig`  | `object`        | -        | Configuration options for content generation. See [Generation Config](#generation-config-structure)                                                                           |
-| `safetySettings`    | `array<object>` | -        | List of unique SafetySetting instances for filtering unsafe content. Each SafetyCategory should have at most one setting. See [Safety Settings](#safety-settings-structure) |
+| `tools` | `array<object>` | - | 模型可用于生成下一个响应的工具列表。支持的工具包括 Function 和 codeExecution。 |
+| `toolConfig` | `object` | - | 请求中指定的任何工具的配置。请参阅 [工具配置](#tool-config-structure) |
+| `generationConfig` | `object` | - | 内容生成的配置选项。请参阅 [生成配置](#generation-config-structure) |
+| `safetySettings` | `array<object>` | - | 由不重复的 SafetySetting 实例组成的列表，用于过滤不安全内容。每个 SafetyCategory 最多应有一个设置。请参阅 [安全设置](#safety-settings-structure) |
 
 
-### Tools Structure
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 工具结构 {#tools-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `googleSearch`  | `object`        | -     | -   | Array of tools to use for the request.           |
-| `>googleSearch.timeRangeFilter`  | `object`        | -     | -   | Optional time range filter for the search.           |
-| `>>googleSearch.timeRangeFilter.startTime`  | `string`        | -     |  `2024-01-01T00:00:00Z` or timestamp   | Optional start time for the search in ISO 8601 format or timestamp.           |
-| `>>googleSearch.timeRangeFilter.endTime`  | `string`        | -     |  `2024-01-01T00:00:00Z` or timestamp   | Optional end time for the search in ISO 8601 format or timestamp. Note: For Gemini 3 models, the time span cannot exceed 24 hours.          |
+| `googleSearch` | `object` | - | - | 请求中要使用的工具数组。 |
+| `>googleSearch.timeRangeFilter` | `object` | - | - | 用于搜索的可选时间范围过滤器。 |
+| `>>googleSearch.timeRangeFilter.startTime` | `string` | - | `2024-01-01T00:00:00Z` 或时间戳 | 可选的搜索开始时间，采用 ISO 8601 格式或时间戳。 |
+| `>>googleSearch.timeRangeFilter.endTime` | `string` | - | `2024-01-01T00:00:00Z` 或时间戳 | 可选的搜索结束时间，采用 ISO 8601 格式或时间戳。注意：对于 Gemini 3 模型，时间跨度不能超过 24 小时。 |
 
 
-### Tool Config Structure
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 工具配置结构 {#tool-config-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `functionCallingConfig`  | `object`        | -     | -   | Control tool/function call behavior           |
-| `>functionCallingConfig.mode`  | `enum`        | -     | `MODE_UNSPECIFIED` <br/> `AUTO` <br/> `ANY` <br/> `NONE`   | Control model whether to call tools. |
-| `>functionCallingConfig.allowedFunctionNames`  | `array<string>`        | -     | `google_search`   | Restricting the functions that can be called. Must be `google_search`          |
+| `functionCallingConfig` | `object` | - | - | 控制工具/函数调用的行为 |
+| `>functionCallingConfig.mode` | `enum` | - | `MODE_UNSPECIFIED` <br/> `AUTO` <br/> `ANY` <br/> `NONE` | 控制模型是否调用工具。 |
+| `>functionCallingConfig.allowedFunctionNames` | `array<string>` | - | `google_search` | 限制可以调用的函数。必须为 `google_search` |
 
 
-### Generation Config Structure
-| Field               | Type            | Range  | Description                                                                                                              |
+### 生成配置结构 {#generation-config-structure}
+| 字段 | 类型 | 范围 | 说明 |
 | :------------------ | :-------------- | :-------  | :----------------------------------------------------------------------------------------------------------------------- |
-| `temperature`  | `number`        | `0.0 - 1.0`      | Controls the randomness of the output.                                                                        |
-| `topP`  | `number`        | `0.0 - 1.0`       | Nucleus sampling probability threshold.                                                                            |
-| `topK`  | `integer`        | -     | Top-k sampling parameter.                                                                            |
-| `maxOutputTokens`  | `integer`        | -     | Maximum number of tokens to generate.                                                                            |
-| `thinkingConfig`  | `object`        | -    | Indicates whether to include thoughts in the response. If true, thoughts are only returned when thinking is enabled.                                                                      |
-| `>thinkingConfig.includeThoughts`  | `boolean`        | -    | Sequences at which to stop generation.                                                                      |
-| `>thinkingConfig.thinkingBudget`  | `integer`        | `0` - `24576`    | For Gemini 2.x models. Specifies the maximum number of tokens for generated thoughts.                                                                      |
-| `>thinkingConfig.thinkingLevel`  | `enum`        | `low` <br/> `medium` <br/> `high` <br/> `minimal`    | Recommended for Gemini 3 or newer models. Using it with older models may cause errors. Default `high`                                                                     |
-| `imageConfig`  | `object`        | -      | Configuration for image generation. If set for models that don’t support these configuration options, the system will return an error.                                                                          |
-| `>imageConfig.aspectRatio`  | `string`        | `1:1` <br/> `2:3` <br/> `3:2` <br/> `3:4` <br/> `4:3` <br/> `9:16` <br/> `16:9` <br/> `21:9`      | Aspect ratio of the generated image. If not specified, the model will select the appropriate aspect ratio based on the specified content.                                                                         |
-| `>imageConfig.imageSize`  | `string`        | `1k` <br/> `2k` <br/> `4k`      | Approximate size of the generated image. If not specified, default `1k`.                                                                        |
-| `mediaResolution`  | `enum`        | `MEDIA_RESOLUTION_UNSPECIFIED` <br/> `MEDIA_RESOLUTION_LOW` <br/> `MEDIA_RESOLUTION_MEDIUM` <br/> `MEDIA_RESOLUTION_HIGH`      | If specified, uses the specified media resolution.                                                                        |
+| `temperature` | `number` | `0.0 - 1.0` | 控制输出的随机性。 |
+| `topP` | `number` | `0.0 - 1.0` | 核采样概率阈值。 |
+| `topK` | `integer` | - | Top-k 采样参数。 |
+| `maxOutputTokens` | `integer` | - | 要生成的最大 token 数。 |
+| `thinkingConfig` | `object` | - | 指示是否在响应中包含思考内容。如果为 true，仅当启用思考时才返回思考内容。 |
+| `>thinkingConfig.includeThoughts` | `boolean` | - | 停止生成所依据的序列。 |
+| `>thinkingConfig.thinkingBudget` | `integer` | `0` - `24576` | 适用于 Gemini 2.x 模型。指定生成的思考内容可使用的最大 token 数。 |
+| `>thinkingConfig.thinkingLevel` | `enum` | `low` <br/> `medium` <br/> `high` <br/> `minimal` | 推荐用于 Gemini 3 或更新版本的模型。在较旧模型上使用可能会导致错误。默认值 `high` |
+| `imageConfig` | `object` | - | 图像生成的配置。如果为不支持这些配置选项的模型设置此项，系统将返回错误。 |
+| `>imageConfig.aspectRatio` | `string` | `1:1` <br/> `2:3` <br/> `3:2` <br/> `3:4` <br/> `4:3` <br/> `9:16` <br/> `16:9` <br/> `21:9` | 生成图像的宽高比。如果未指定，模型将根据指定的内容选择合适的宽高比。 |
+| `>imageConfig.imageSize` | `string` | `1k` <br/> `2k` <br/> `4k` | 生成图像的近似大小。如果未指定，默认为 `1k`。 |
+| `mediaResolution` | `enum` | `MEDIA_RESOLUTION_UNSPECIFIED` <br/> `MEDIA_RESOLUTION_LOW` <br/> `MEDIA_RESOLUTION_MEDIUM` <br/> `MEDIA_RESOLUTION_HIGH` | 如果指定，则使用指定的媒体分辨率。 |
 
 
 <Note>
-Note: `thinkingConfig.thinking_level` is only supported on `Gemini 3.0` and above. It cannot be used together with thinking_budget; doing so will return an error.
+注意：`thinkingConfig.thinking_level` 仅在 `Gemini 3.0` 及更高版本上受支持。它不能与 thinking_budget 同时使用；否则将返回错误。
 </Note>
 
-### Safety Settings Structure
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 安全设置结构 {#safety-settings-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `category`  | `string`        | ✅     | `HARM_CATEGORY_HATE_SPEECH` `HARM_CATEGORY_SEXUALLY_EXPLICIT` `HARM_CATEGORY_DANGEROUS_CONTENT` `HARM_CATEGORY_HARASSMENT` `HARM_CATEGORY_CIVIC_INTEGRITY`   | The harm category to apply the safety setting to.            |
-| `threshold`  | `string`        | ✅     | `BLOCK_ONLY_HIGH` `BLOCK_MEDIUM_AND_ABOVE` `BLOCK_LOW_AND_ABOVE` `BLOCK_NONE`    | The threshold for blocking content.           |
+| `category` | `string` | ✅ | `HARM_CATEGORY_HATE_SPEECH` `HARM_CATEGORY_SEXUALLY_EXPLICIT` `HARM_CATEGORY_DANGEROUS_CONTENT` `HARM_CATEGORY_HARASSMENT` `HARM_CATEGORY_CIVIC_INTEGRITY` | 应用安全设置的有害内容类别。 |
+| `threshold` | `string` | ✅ | `BLOCK_ONLY_HIGH` `BLOCK_MEDIUM_AND_ABOVE` `BLOCK_LOW_AND_ABOVE` `BLOCK_NONE` | 屏蔽内容的阈值。 |
 
 
-### Multimodal input
+### 多模态输入 {#multimodal-input}
 
 <CodeGroup>
-``` json inlineData with image
+``` json 图像（inlineData）
 {
   "contents": [
     {
@@ -88,7 +88,7 @@ Note: `thinkingConfig.thinking_level` is only supported on `Gemini 3.0` and abov
 }
 ```
 
-``` json inlineData with PDF
+``` json PDF（inlineData）
 {
   "contents": [
     {
@@ -109,7 +109,7 @@ Note: `thinkingConfig.thinking_level` is only supported on `Gemini 3.0` and abov
 }
 ```
 
-``` json fileData with image
+``` json 图像（fileData）
 {
   "contents": [
     {
@@ -130,7 +130,7 @@ Note: `thinkingConfig.thinking_level` is only supported on `Gemini 3.0` and abov
 }
 ```
 
-```json fileData with PDF
+```json PDF（fileData）
 {
   "contents": [
     {
@@ -152,23 +152,23 @@ Note: `thinkingConfig.thinking_level` is only supported on `Gemini 3.0` and abov
 ```
 </CodeGroup>
 
-### Input Parameters
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 输入参数 {#input-parameters}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `parts`  | `array<object>`        | ✅     |  `text` <br/> `inlineData` <br/> `fileData`   | The content parts of the message, which can contain different types of content .            |
-| `>parts.inlineData`  | `object`        | ✅     |  -  | Inline media content. If used, data must be base64-encoded.           |
-| `>>parts.inlineData.mimeType`  | `string`        | ✅ If inlineData is used    |  `application/pdf` <br/> `image/jpeg`  | The IANA-standard MIME type of the source data. If the provided MIME type is not supported, the system will return an error.         |
-| `>>parts.inlineData.data`  | `string`        | ✅ If inlineData is used    |  -  | Base64 encoded data.        |
-| `>parts.fileData`  | `object`        | -    |  -  | File media content. If used, fileUri must be provided.       |
-| `>>parts.fileData.mimeType`  | `string`        | -    |  `application/pdf` <br/> `image/jpeg`   | The IANA-standard MIME type of the source data.       |
-| `>>parts.fileData.fileUri`  | `string`        | ✅ If fileData is used    |  -   | The URI of the file to be processed.     |
+| `parts` | `array<object>` | ✅ | `text` <br/> `inlineData` <br/> `fileData` | 消息的内容部分，可包含不同类型的内容。 |
+| `>parts.inlineData` | `object` | ✅ | - | 内联媒体内容。如果使用，data 必须采用 Base64 编码。 |
+| `>>parts.inlineData.mimeType` | `string` | ✅ 如果使用 inlineData 则必填 | `application/pdf` <br/> `image/jpeg` | 源数据的 IANA 标准 MIME 类型。如果提供的 MIME 类型不受支持，系统将返回错误。 |
+| `>>parts.inlineData.data` | `string` | ✅ 如果使用 inlineData 则必填 | - | 经过 Base64 编码的数据。 |
+| `>parts.fileData` | `object` | - | - | 文件媒体内容。如果使用，必须提供 fileUri。 |
+| `>>parts.fileData.mimeType` | `string` | - | `application/pdf` <br/> `image/jpeg` | 源数据的 IANA 标准 MIME 类型。 |
+| `>>parts.fileData.fileUri` | `string` | ✅ 如果使用 fileData 则必填 | - | 要处理的文件的 URI。 |
 
 
-### Web Search
-Web Search Grounding allows Gemini models to connect with real-time web content, providing more accurate answers with verifiable sources.
+### 网络搜索 {#web-search}
+网络搜索增强（Web Search Grounding）使 Gemini 模型能够连接实时网络内容，从而提供更准确的答案和可验证的来源。
 
 <CodeGroup>
-```json Web Search
+```json 联网搜索
 {
   "tools": [
     {
@@ -177,7 +177,7 @@ Web Search Grounding allows Gemini models to connect with real-time web content,
   ]
 }
 ```
-```json Web Search with time range filter
+```json 带时间范围过滤的联网搜索
 {
   "tools": [
     {
@@ -194,9 +194,9 @@ Web Search Grounding allows Gemini models to connect with real-time web content,
 </CodeGroup>
 
 
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `googleSearch`  | `object`        | -     |  -   | Configuration for Google Search Grounding.          |
-| `>googleSearch.timeRangeFilter`  | `object`        | -     |  -   | Optional time range filter for the search.         |
-| `>>googleSearch.timeRangeFilter.startTime`  | `string`        | -     |  `2026-01-01T00:00:00Z` or `timestamp`   | Optional start time for the search in ISO 8601 format or timestamp.        |
-| `>>googleSearch.timeRangeFilter.endTime`  | `string`        | -     |  `2026-01-01T00:00:00Z` or `timestamp`   | Optional start time for the search in ISO 8601 format or timestamp.        |
+| `googleSearch` | `object` | - | - | Google 搜索增强的配置。 |
+| `>googleSearch.timeRangeFilter` | `object` | - | - | 用于搜索的可选时间范围过滤器。 |
+| `>>googleSearch.timeRangeFilter.startTime` | `string` | - | `2026-01-01T00:00:00Z` 或 `timestamp` | 可选的搜索开始时间，采用 ISO 8601 格式或时间戳。 |
+| `>>googleSearch.timeRangeFilter.endTime` | `string` | - | `2026-01-01T00:00:00Z` 或 `timestamp` | 可选的搜索开始时间，采用 ISO 8601 格式或时间戳。 |

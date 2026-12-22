@@ -1,5 +1,5 @@
 ---
-title: "Image Generation - Query Task"
+title: "图像生成 - 查询任务"
 api: "GET /sp/v1/images/generations/{id}"
 mode: "wide"
 ---
@@ -8,15 +8,15 @@ import AuthorizationHeader from "/snippets/authorization-header.mdx"
 
 <AuthorizationHeader />
 
-Query an image generation task created by `POST /sp/v1/images/generations`. Poll this endpoint every few seconds until `status` reaches a terminal value.
+查询由 `POST /sp/v1/images/generations` 创建的图像生成任务。每隔几秒轮询此端点，直到 `status` 达到终态值。
 
-## Path Parameters
+## 路径参数 {#path-parameters}
 
-| Field | Type | Required | Description |
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `id` | string | ✅ | Task ID returned by the create endpoint. Must match `^gen_[A-Za-z0-9_-]{1,128}$`. |
+| `id` | string | ✅ | 由创建端点返回的任务 ID。必须匹配 `^gen_[A-Za-z0-9_-]{1,128}$`。 |
 
-## Request Example
+## 请求示例 {#request-example}
 
 <CodeGroup>
 ```shellscript cURL
@@ -138,12 +138,12 @@ Console.WriteLine(content);
 ```
 </CodeGroup>
 
-## Response Examples
+## 响应示例 {#response-examples}
 
-Query requests return `200 OK` when the task is found. Use `status` to determine whether generation is still running, succeeded, or failed.
+找到任务时，查询请求返回 `200 OK`。使用 `status` 判断生成仍在进行、已成功还是已失败。
 
 <CodeGroup>
-```json 200 - Running
+```json 200 - 运行中
 {
   "id": "gen_5a1b2c3d4e5f60718293a4b5c6d7e8f9",
   "object": "image.generation",
@@ -153,7 +153,7 @@ Query requests return `200 OK` when the task is found. Use `status` to determine
 }
 ```
 
-```json 200 - Succeeded
+```json 200 - 成功
 {
   "id": "gen_5a1b2c3d4e5f60718293a4b5c6d7e8f9",
   "object": "image.generation",
@@ -173,7 +173,7 @@ Query requests return `200 OK` when the task is found. Use `status` to determine
 }
 ```
 
-```json 200 - Failed
+```json 200 - 失败
 {
   "id": "gen_5a1b2c3d4e5f60718293a4b5c6d7e8f9",
   "object": "image.generation",
@@ -189,38 +189,38 @@ Query requests return `200 OK` when the task is found. Use `status` to determine
 ```
 </CodeGroup>
 
-## Response Fields
+## 响应字段 {#response-fields}
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| `id` | string | Task ID. |
-| `object` | string | Always `image.generation`. |
-| `status` | string | Task lifecycle status. See [Task Status](#task-status). |
-| `model` | string | Model ID used for the task. |
-| `created` | integer | Creation time as Unix seconds. |
-| `data[].url` | string | Generated image URL. Returned only when `status` is `succeeded`. |
-| `data[].b64_json` | string | Base64 image content. Returned only when the image is delivered as base64. |
-| `data[].revised_prompt` | string | Revised prompt, when available. |
-| `usage.prompt_tokens` | integer | Input token usage, when available. |
-| `usage.completion_tokens` | integer | Output token usage, when available. |
-| `usage.total_tokens` | integer | Total token usage, when available. |
-| `error.type` | string | Error type, usually `api_error`. |
-| `error.code` | string | Error code. |
-| `error.message` | string | Error message. |
+| `id` | string | 任务 ID。 |
+| `object` | string | 始终为 `image.generation`。 |
+| `status` | string | 任务生命周期状态。请参阅[任务状态](#task-status)。 |
+| `model` | string | 用于任务的模型 ID。 |
+| `created` | integer | 创建时间，以 Unix 秒表示。 |
+| `data[].url` | string | 生成的图像 URL。仅在 `status` 为 `succeeded` 时返回。 |
+| `data[].b64_json` | string | Base64 图像内容。仅在图像以 base64 形式交付时返回。 |
+| `data[].revised_prompt` | string | 修订后的提示词（如有）。 |
+| `usage.prompt_tokens` | integer | 输入 token 用量（如有）。 |
+| `usage.completion_tokens` | integer | 输出 token 用量（如有）。 |
+| `usage.total_tokens` | integer | 总 token 用量（如有）。 |
+| `error.type` | string | 错误类型，通常为 `api_error`。 |
+| `error.code` | string | 错误码。 |
+| `error.message` | string | 错误消息。 |
 
-## Task Status
+## 任务状态 {#task-status}
 
-| Status | Description | Terminal |
+| 状态 | 说明 | 是否终态 |
 | :--- | :--- | :--- |
-| `queued` | Task has been created and is waiting to run. | - |
-| `running` | Task is generating. | - |
-| `succeeded` | Task completed successfully; read `data`. | ✅ |
-| `failed` | Task failed; read `error`. | ✅ |
-| `timeout` | Task timed out. | ✅ |
+| `queued` | 任务已创建，正在等待运行。 | - |
+| `running` | 任务正在生成。 | - |
+| `succeeded` | 任务已成功完成；请读取 `data`。 | ✅ |
+| `failed` | 任务失败；请读取 `error`。 | ✅ |
+| `timeout` | 任务已超时。 | ✅ |
 
-## Error Responses
+## 错误响应 {#error-responses}
 
-Non-2xx responses use a unified error format:
+非 2xx 响应使用统一的错误格式：
 
 ```json
 {
@@ -232,26 +232,26 @@ Non-2xx responses use a unified error format:
 }
 ```
 
-| HTTP Status | Code | Description |
+| HTTP 状态码 | 错误码 | 说明 |
 | :--- | :--- | :--- |
-| `400` | `invalid_generation_id` | Invalid task ID format in the query path. |
-| `401` | `invalid_api_key` | API key is missing or invalid. |
-| `402` | `insufficient_balance` | Account balance or quota is insufficient. |
-| `404` | `generation_not_found` | The task does not exist or does not belong to the current API key. |
-| `503` | `billing_unavailable` | Result processing is temporarily unavailable. Retry the query later. |
-| `503` | `service_unavailable` | Service is temporarily unavailable. Retry later. |
+| `400` | `invalid_generation_id` | 查询路径中的任务 ID 格式无效。 |
+| `401` | `invalid_api_key` | API 密钥缺失或无效。 |
+| `402` | `insufficient_balance` | 账户余额或配额不足。 |
+| `404` | `generation_not_found` | 任务不存在，或不属于当前 API 密钥。 |
+| `503` | `billing_unavailable` | 结果处理暂时不可用。请稍后重试查询。 |
+| `503` | `service_unavailable` | 服务暂时不可用。请稍后重试。 |
 
-Terminal task failures may also include these `error.code` values:
+进入终态的任务失败还可能包含以下 `error.code` 值：
 
-| Code | Description |
+| 错误码 | 说明 |
 | :--- | :--- |
-| `invalid_parameter` | Parameter validation failed. |
-| `generation_failed` | Image generation failed. |
+| `invalid_parameter` | 参数验证失败。 |
+| `generation_failed` | 图像生成失败。 |
 
-## Recommended Flow
+## 推荐流程 {#recommended-flow}
 
-1. Call `POST /sp/v1/images/generations` to create a task.
-2. Store the returned `id`.
-3. Poll `GET /sp/v1/images/generations/{id}` every few seconds.
-4. When `status` is `succeeded`, read `data[].url` or `data[].b64_json`.
-5. When `status` is `failed` or `timeout`, treat the task as failed and read `error`.
+1. 调用 `POST /sp/v1/images/generations` 创建任务。
+2. 保存返回的 `id`。
+3. 每隔几秒轮询一次 `GET /sp/v1/images/generations/{id}`。
+4. 当 `status` 为 `succeeded` 时，读取 `data[].url` 或 `data[].b64_json`。
+5. 当 `status` 为 `failed` 或 `timeout` 时，将任务视为失败，并读取 `error`。

@@ -1,5 +1,5 @@
 ---
-title: "Image Generations"
+title: "图像生成"
 api: "POST /sp/v1/images/generations"
 mode: "wide"
 ---
@@ -9,76 +9,76 @@ import { OpenAIImageGeneration } from "/snippets/openai/openAI-image-generation.
 
 <AuthorizationHeader />
 
-Create an image generation task with `POST /sp/v1/images/generations`. The response returns a task ID that you can use with the [query task](/api-reference/openAI/gpt-image-2/query-task-sp) endpoint.
+使用 `POST /sp/v1/images/generations` 创建图像生成任务。响应会返回一个任务 ID，可用于[查询任务](/api-reference/openAI/gpt-image-2/query-task-sp)端点。
 
-The same create endpoint supports both text-to-image and image-to-image flows:
+同一个创建端点同时支持文生图和图生图流程：
 
-- Omit `image_urls` to generate an image from `prompt`.
-- Provide one or more `image_urls` to generate or edit images from references.
+- 省略 `image_urls` 即可根据 `prompt` 生成图像。
+- 提供一个或多个 `image_urls`，基于参考图像生成或编辑图像。
 
 <OpenAIImageGeneration model="sp-gpt-image-2"/>
 
-## Headers
+## 请求头 {#headers}
 
-| Header | Required | Description |
+| 请求头 | 必填 | 说明 |
 | :--- | :--- | :--- |
 | `Authorization` | ✅ | `Bearer <API_KEY>` |
-| `Content-Type` | ✅ | Must be `application/json`. |
-| `Idempotency-Key` | - | Idempotency key for safe retries. If omitted, the server generates one and returns it in the response header. |
+| `Content-Type` | ✅ | 必须为 `application/json`。 |
+| `Idempotency-Key` | - | 用于安全重试的幂等键。如果省略，服务器会生成一个，并在响应头中返回。 |
 
-`Idempotency-Key` must match `^[A-Za-z0-9._:-]{1,128}$`.
+`Idempotency-Key` 必须匹配 `^[A-Za-z0-9._:-]{1,128}$`。
 
-Use a new idempotency key for each new task. If a request times out and you retry the same task, reuse the same key with the exact same request body. Reusing a key with a different body returns `409 idempotency_conflict`.
+为每个新任务使用新的幂等键。如果请求超时并重试同一任务，请使用完全相同的请求体复用同一个键。使用不同的请求体复用同一个键会返回 `409 idempotency_conflict`。
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-Only `model` and `prompt` are strictly required. Other fields are handled according to model capability; unsupported combinations may create a task that later reaches `failed` with details in `error`.
+只有 `model` 和 `prompt` 是严格必填的。其他字段会根据模型能力进行处理；不受支持的组合可能会创建一个稍后进入 `failed` 状态的任务，详细信息见 `error`。
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `model` | string | ✅ | - | Model ID enabled for your account, for example `sp-gpt-image-2`. |
-| `prompt` | string | ✅ | - | Image generation or editing prompt. Cannot be empty. |
-| `image_urls` | string[] | - | - | Reference images. Each item supports a public HTTPS URL or a base64 image Data URL. Non-empty values enable image-to-image or image editing behavior. |
-| `mask_url` | string | - | - | Mask image for inpainting. Usually used together with `image_urls`; supports the same URL formats. |
-| `n` | integer | - | `1` | Number of images to generate. Usually `1` to `4`. |
-| `size` | string | - | - | Output size, for example `1024x1024` or `2048x2048`. Supported values depend on the model. |
-| `quality` | string | - | - | Quality tier. Supported values depend on the model. |
-| `response_format` | string | - | - | Response format option. Supported values depend on the model. |
-| `background` | string | - | - | Background option. Supported values depend on the model. |
-| `input_fidelity` | string | - | - | Reference image fidelity tier. Supported values depend on the model. |
-| `output_format` | string | - | - | Output image format. Supported values depend on the model. |
-| `output_compression` | integer | - | - | Output compression level, usually `0` to `100`. Only applies when supported by the selected output format and model. |
-| `user` | string | - | - | Your application-side end-user identifier. |
-| `extra` | object | - | - | Extension parameters. |
-| `copy` | object | - | - | Reserved marketing-copy object. May include `headline`, `subheadline`, `selling_points`, `activity_time`, and `cta`. |
-| `brand` | object | - | - | Reserved brand object. May include `logo_url`, `primary_color`, and `secondary_color`. |
+| `model` | string | ✅ | - | 账户已启用的模型 ID，例如 `sp-gpt-image-2`。 |
+| `prompt` | string | ✅ | - | 图像生成或编辑提示词。不能为空。 |
+| `image_urls` | string[] | - | - | 参考图像。每一项支持公开的 HTTPS URL 或 base64 图像 Data URL。非空值将启用图生图或图像编辑行为。 |
+| `mask_url` | string | - | - | 用于图像修补（inpainting）的蒙版图像。通常与 `image_urls` 一起使用；支持相同的 URL 格式。 |
+| `n` | integer | - | `1` | 要生成的图像数量。通常为 `1` 到 `4`。 |
+| `size` | string | - | - | 输出尺寸，例如 `1024x1024` 或 `2048x2048`。支持的取值取决于模型。 |
+| `quality` | string | - | - | 质量层级。支持的取值取决于模型。 |
+| `response_format` | string | - | - | 响应格式选项。支持的取值取决于模型。 |
+| `background` | string | - | - | 背景选项。支持的取值取决于模型。 |
+| `input_fidelity` | string | - | - | 参考图像保真度层级。支持的取值取决于模型。 |
+| `output_format` | string | - | - | 输出图像格式。支持的取值取决于模型。 |
+| `output_compression` | integer | - | - | 输出压缩级别，通常为 `0` 到 `100`。仅当所选输出格式和模型支持时适用。 |
+| `user` | string | - | - | 应用侧的最终用户标识符。 |
+| `extra` | object | - | - | 扩展参数。 |
+| `copy` | object | - | - | 预留的营销文案对象。可包含 `headline`、`subheadline`、`selling_points`、`activity_time` 和 `cta`。 |
+| `brand` | object | - | - | 预留的品牌对象。可包含 `logo_url`、`primary_color` 和 `secondary_color`。 |
 
-## Base64 Reference Images
+## Base64 参考图像 {#base64-reference-images}
 
-`image_urls` and `mask_url` can contain base64 image Data URLs in this format:
+`image_urls` 和 `mask_url` 可以包含以下格式的 base64 图像 Data URL：
 
 ```text
 data:image/<subtype>;base64,<base64 data>
 ```
 
-| Item | Rule |
+| 项目 | 规则 |
 | :--- | :--- |
-| Image subtype | Supports `png`, `jpeg`, `jpg`, `webp`, and `gif`; case-insensitive. |
-| Separator | Must use `;base64,`. |
-| Encoding | Must use standard base64 with `+`, `/`, and `=`. URL-safe base64 is not supported. |
-| Whitespace | Line breaks and spaces in the base64 payload are ignored. |
-| Size limit | Each decoded image must be no larger than `180 MB`; the whole HTTP request body must be no larger than `256 MB`. |
+| 图像子类型 | 支持 `png`、`jpeg`、`jpg`、`webp` 和 `gif`；不区分大小写。 |
+| 分隔符 | 必须使用 `;base64,`。 |
+| 编码 | 必须使用包含 `+`、`/` 和 `=` 的标准 base64。不支持 URL-safe base64。 |
+| 空白字符 | base64 载荷中的换行符和空格会被忽略。 |
+| 大小限制 | 每张解码后的图像不得超过 `180 MB`；整个 HTTP 请求体不得超过 `256 MB`。 |
 
-## Create Response
+## 创建响应 {#create-response}
 
-Creation succeeds with `202 Accepted`. The response header contains the idempotency key used for this request.
+创建成功时返回 `202 Accepted`。响应头包含本次请求所用的幂等键。
 
 ```http
 Idempotency-Key: img-20260922-001
 ```
 
 <CodeGroup>
-```json 202 - Accepted
+```json 202 - 已接受
 {
   "id": "gen_5a1b2c3d4e5f60718293a4b5c6d7e8f9",
   "object": "image.generation",
@@ -89,17 +89,17 @@ Idempotency-Key: img-20260922-001
 ```
 </CodeGroup>
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| `id` | string | Task ID used to query the result. |
-| `object` | string | Always `image.generation`. |
-| `status` | string | Usually `queued` immediately after creation. |
-| `model` | string | Model ID used for the task. |
-| `created` | integer | Creation time as Unix seconds. |
+| `id` | string | 用于查询结果的任务 ID。 |
+| `object` | string | 始终为 `image.generation`。 |
+| `status` | string | 创建后通常立即为 `queued`。 |
+| `model` | string | 用于任务的模型 ID。 |
+| `created` | integer | 创建时间，以 Unix 秒表示。 |
 
-## Error Responses
+## 错误响应 {#error-responses}
 
-Non-2xx responses use a unified error format:
+非 2xx 响应使用统一的错误格式：
 
 ```json
 {
@@ -111,22 +111,22 @@ Non-2xx responses use a unified error format:
 }
 ```
 
-| HTTP Status | Code | Description |
+| HTTP 状态码 | 错误码 | 说明 |
 | :--- | :--- | :--- |
-| `400` | `invalid_parameter` | Invalid request parameters, such as missing `model` or `prompt`, or an invalid JSON body. |
-| `400` | `invalid_idempotency_key` | Invalid `Idempotency-Key` format. |
-| `401` | `invalid_api_key` | API key is missing or invalid. |
-| `402` | `insufficient_balance` | Account balance or quota is insufficient. |
-| `403` | `model_access_denied` | Current API key cannot access the requested model. |
-| `403` | `model_disabled` | The model is currently disabled. |
-| `404` | `model_not_found` | The model does not exist or is not enabled for the account. |
-| `409` | `idempotency_conflict` | The same `Idempotency-Key` was used with a different request body. |
-| `500` | `task_store_error` | Internal task storage error. |
-| `503` | `service_unavailable` | Service is temporarily unavailable. Retry later. |
+| `400` | `invalid_parameter` | 请求参数无效，例如缺少 `model` 或 `prompt`，或 JSON 请求体无效。 |
+| `400` | `invalid_idempotency_key` | `Idempotency-Key` 格式无效。 |
+| `401` | `invalid_api_key` | API 密钥缺失或无效。 |
+| `402` | `insufficient_balance` | 账户余额或配额不足。 |
+| `403` | `model_access_denied` | 当前 API 密钥无法访问所请求的模型。 |
+| `403` | `model_disabled` | 该模型当前已禁用。 |
+| `404` | `model_not_found` | 模型不存在或未对账户启用。 |
+| `409` | `idempotency_conflict` | 相同的 `Idempotency-Key` 被用于不同的请求体。 |
+| `500` | `task_store_error` | 内部任务存储错误。 |
+| `503` | `service_unavailable` | 服务暂时不可用。请稍后重试。 |
 
-## Recommended Flow
+## 推荐流程 {#recommended-flow}
 
-1. Generate a new `Idempotency-Key` on the client.
-2. Call `POST /sp/v1/images/generations` to create a task.
-3. Store the returned `id`.
-4. Poll `GET /sp/v1/images/generations/{id}` on the [query task](/api-reference/openAI/gpt-image-2/query-task-sp) page until `status` is terminal.
+1. 在客户端生成新的 `Idempotency-Key`。
+2. 调用 `POST /sp/v1/images/generations` 创建任务。
+3. 保存返回的 `id`。
+4. 在[查询任务](/api-reference/openAI/gpt-image-2/query-task-sp)页面轮询 `GET /sp/v1/images/generations/{id}`，直到 `status` 进入终态。

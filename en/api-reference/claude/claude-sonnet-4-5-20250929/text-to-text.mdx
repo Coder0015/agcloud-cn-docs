@@ -1,0 +1,111 @@
+---
+title: "Text To Text"
+api: "POST /v1/messages"
+description: "Create an chat message"
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { ClaudeChat } from "/en/snippets/claude/claude-chat.jsx"
+import { ClaudeChatResponse } from "/en/snippets/claude/claude-chat-response.jsx"
+import ClaudeOfficialParameters from "/en/snippets/claude/claude-official-parameters.mdx"
+import ClaudeAsyncResponseField from "/en/snippets/claude/claude-async-response-field.mdx"
+import StreamEvent from "/en/snippets/claude/stream-event.mdx"
+
+
+<AuthorizationHeader />
+
+<ClaudeChat model="claude-sonnet-4-5-20250929"/>
+
+
+## Response Examples
+
+<Expandable title="Sync Responses">
+<ClaudeChatResponse groupId="sync" successJson={`{
+    "model": "claude-opus-4-6-v1",
+    "id": "msg_01CStyGUyAva65uTfcD1vVi5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+        {
+            "type": "text",
+            "text": "你好！我是Claude，一个由Anthropic公司开发的AI助手。\n\n我可以帮助你：\n- 回答各种问题\n- 进行写作和编辑\n- 分析和解决问题\n- 进行创意头脑风暴\n- 提供学习和研究帮助\n- 进行日常对话\n\n有什么我可以帮助你的吗？"
+        }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+        "input_tokens": 13,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 115,
+        "service_tier": "standard",
+        "inference_geo": "not_available"
+    }
+}`}/>
+</Expandable>
+
+<Expandable title="Async Responses">
+<ClaudeChatResponse groupId="async" successJson={`{
+    "id": "6e3d4989-9ea4-44d7-bce6-2f53916ea29c",
+    "object": "task",
+    "status": "pending",
+    "created_at": 1773041803
+}`} title="Async Chat Responses"/>
+</Expandable>
+
+<Expandable title="Streaming Responses">
+<ClaudeChatResponse groupId="stream" successJson={`
+data: {"type":"message_start","message":{"model":"claude-sonnet-4-5-20250929","id":"msg_01AYiJR1dKUNjjaCwuR3YoSN","type":"message","role":"assistant","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":13,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":2,"service_tier":"standard","inference_geo":"not_available"}}               }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}          }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"好！"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"👋 "} }
+
+...
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"有"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"什么我可以帮助"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你的吗？"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"😊"}        }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":13,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":169}        }
+
+event: message_stop
+data: {"type":"message_stop"}
+`} title="Streaming Chat Responses" streaming="true"/>
+</Expandable>
+
+
+<ClaudeAsyncResponseField />
+
+<StreamEvent />
+
+<ClaudeOfficialParameters />
+
+

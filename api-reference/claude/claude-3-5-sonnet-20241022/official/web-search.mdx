@@ -1,5 +1,5 @@
 ---
-title: "Web Search"
+title: "联网搜索"
 api: "POST /v1/messages"
 description: ""
 mode: "wide"
@@ -10,13 +10,14 @@ import { ClaudeWebSearch } from "/snippets/claude/web-search.jsx"
 import { ClaudeChatResponse } from "/snippets/claude/claude-chat-response.jsx"
 import WebSearchBody from "/snippets/claude/web-search-body.mdx"
 import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-field.mdx"
+import StreamEvent from "/snippets/claude/stream-event.mdx"
 
 <AuthorizationHeader />
 
 <ClaudeWebSearch model="claude-3-5-sonnet-20241022"/>
 
 
-<Expandable title="Sync Responses">
+<Expandable title="同步响应">
   <ClaudeChatResponse successJson={`{
       "model": "claude-3-5-sonnet-20241022",
       "id": "msg_bdrk_01LQUV5bYD9xZbYC46bLhzub",
@@ -52,7 +53,7 @@ import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-fie
 </Expandable>
 
 
-<Expandable title="Async Responses">
+<Expandable title="异步响应">
   <ClaudeChatResponse successJson={`{
       "id": "6e06be0e-de35-4a68-83dd-5caf4cd639fe",
       "object": "task",
@@ -62,7 +63,7 @@ import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-fie
 </Expandable>
 
 
-<Expandable title="Streaming Responses">
+<Expandable title="流式响应">
   <ClaudeChatResponse groupId="stream" successJson={`
   event: content_block_start
   data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}          }
@@ -100,7 +101,7 @@ import ClaudeAsyncResponseField from "/snippets/claude/claude-async-response-fie
 
   event: message_stop
   data: {"type":"message_stop"}
-  `} title="Streaming Responses" streaming="true"/>
+  `} title="流式响应" streaming="true"/>
 </Expandable>
 
 

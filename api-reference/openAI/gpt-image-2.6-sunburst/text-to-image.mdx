@@ -1,5 +1,5 @@
 ---
-title: "Text to Image"
+title: "图像生成"
 api: "POST /v1/images/generations"
 mode: "wide"
 ---
@@ -9,9 +9,9 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
 
 <AuthorizationHeader />
 
-Generate images from a text prompt using `gpt-image-2.6-sunburst`. Send a JSON request to `https://api.suanliwadi.com/v1/images/generations`.
+使用 `gpt-image-2.6-sunburst` 根据文本提示词生成图像。向 `https://api.suanliwadi.com/v1/images/generations` 发送 JSON 请求。
 
-## Request Examples
+## 请求示例 {#request-examples}
 
 <CodeGroup>
 
@@ -217,41 +217,41 @@ Console.WriteLine(await response.Content.ReadAsStringAsync());
         }
 }`}/>
 
-The success response is illustrative; replace the Base64 placeholder with actual image data before decoding. OpenAI GPT Image responses use `data[].b64_json`, not image URLs. Do not send `response_format` or `style`; describe the desired style in `prompt`.
+成功响应仅为示例；解码前请将 Base64 占位符替换为实际图像数据。OpenAI GPT Image 响应使用 `data[].b64_json`，而不是图像 URL。请勿发送 `response_format` 或 `style`；请在 `prompt` 中描述所需的样式。
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-Checked against the [OpenAI generation reference](https://developers.openai.com/api/reference/resources/images/methods/generate) and [image guide](https://developers.openai.com/api/docs/guides/image-generation) on November 12, 2026. These are upstream parameters; gateway availability depends on the enabled route.
+已于 2026 年 11 月 12 日对照 [OpenAI 生成参考文档](https://developers.openai.com/api/reference/resources/images/methods/generate)和[图像指南](https://developers.openai.com/api/docs/guides/image-generation)进行核对。这些是上游参数；网关是否可用取决于启用的路由。
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | `model` | string | ✅ | - | `gpt-image-2.6-sunburst`. |
-| `prompt` | string | ✅ | - | up to 32,000 characters. |
-| `n` | integer | - | `1` | 1–10; default `1`. |
-| `size` | string | - | `auto` | default `auto`; standard sizes include `1024x1024`, `1536x1024`, `1024x1536`. |
-| `quality` | string | - | `auto` | `auto` (default), `low`, `medium`, `high`. |
-| `background` | string | - | `auto` | `auto` (default), `opaque`, `transparent`; transparency requires PNG/WebP. |
-| `output_format` | string | - | `png` | `png` (default), `jpeg`, `webp`, `gif`, `svg`; see format restrictions below. |
-| `output_compression` | integer | - | `100` | 0–100, JPEG/WebP only; generation default `100`. |
-| `moderation` | string | - | `auto` | `auto` (default) or `low`. |
-| `stream` | boolean | - | `false` | default `false`; consume SSE rather than a single JSON document when enabled. |
-| `partial_images` | integer | - | `0` | 0–3, default `0`; streaming previews may be fewer than requested. |
-| `safety_identifier` | string | - | - | privacy-preserving end-user identifier, at most 128 characters. |
-| `user` | string | - | - | deprecated fallback; prefer `safety_identifier`. |
+| `prompt` | string | ✅ | - | 最多 32,000 个字符。 |
+| `n` | integer | - | `1` | 1–10；默认值为 `1`。 |
+| `size` | string | - | `auto` | 默认值为 `auto`；标准尺寸包括 `1024x1024`、`1536x1024`、`1024x1536`。 |
+| `quality` | string | - | `auto` | `auto`（默认）、`low`、`medium`、`high`。 |
+| `background` | string | - | `auto` | `auto`（默认）、`opaque` 或 `transparent`；透明背景要求 PNG/WebP。 |
+| `output_format` | string | - | `png` | `png`（默认）、`jpeg`、`webp`、`gif`、`svg`；请参阅下方的格式限制。 |
+| `output_compression` | integer | - | `100` | 0–100，仅限 JPEG/WebP；生成默认值为 `100`。 |
+| `moderation` | string | - | `auto` | `auto`（默认）或 `low`。 |
+| `stream` | boolean | - | `false` | 默认值为 `false`；启用时应消费 SSE，而不是单个 JSON 文档。 |
+| `partial_images` | integer | - | `0` | 0–3，默认值为 `0`；流式传输返回的预览图像可能少于请求的数量。 |
+| `safety_identifier` | string | - | - | 保护隐私的最终用户标识符，最多 128 个字符。 |
+| `user` | string | - | - | 已弃用的回退字段；请优先使用 `safety_identifier`。 |
 
-### GPT Image 2.6 controls
+### GPT Image 2.6 控制项 {#gpt-image-26-controls}
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `complexity` | string | - | `high` | `low`, `medium`, `high`; default `high`. Planning effort is separate from rendering `quality`. |
-| `frame_count` | integer | - | `9` | GIF only, integer 2–16, default `9`. |
-| `frame_duration_ms` | integer | - | `200` | GIF only, integer, default `200`. The guide specifies 20–2000 ms and 10 ms rounding; the reference specifies a minimum of 20 and an encoded delay cap, which is not a confirmed request maximum. Use the guide range. |
-| `svg` | object | - | - | optional author-selection object. Send only when SVG model selection is enabled; then supply `svg.model`. Optional `svg.reasoning.effort` uses the author's supported subset of `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Otherwise omit `svg`. |
+| `complexity` | string | - | `high` | `low`、`medium`、`high`；默认值为 `high`。规划强度与渲染 `quality` 相互独立。 |
+| `frame_count` | integer | - | `9` | 仅限 GIF，2–16 的整数，默认值为 `9`。 |
+| `frame_duration_ms` | integer | - | `200` | 仅限 GIF，整数，默认值为 `200`。指南规定为 20–2000 毫秒并以 10 毫秒取整；参考文档规定最小值为 20 并设有编码延迟上限，但该上限并非已确认的请求最大值。请使用指南中的范围。 |
+| `svg` | object | - | - | 可选的作者选择对象。仅在启用 SVG 模型选择时发送；届时需提供 `svg.model`。可选的 `svg.reasoning.effort` 使用作者支持的取值子集，可选值为 `none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。否则请省略 `svg`。 |
 
-GIF requires preview access and cannot use streaming, partial images, masks, or custom compression. Use `size: "auto"` unless the model's GIF pixel limits are known. SVG generation requires `n: 1` and cannot use streaming, partial images, custom compression, or `prompt_rewriter`.
+GIF 需要预览权限，且不能使用流式传输、部分图像、蒙版或自定义压缩。除非已知该模型的 GIF 像素限制，否则请使用 `size: "auto"`。SVG 生成要求 `n: 1`，且不能使用流式传输、部分图像、自定义压缩或 `prompt_rewriter`。
 
-### Official documentation boundaries
+### 官方文档边界 {#official-documentation-boundaries}
 
-The reference explicitly associates `xhigh`/`max` quality and custom static-image dimensions with earlier named models, without clearly listing 2.6. Do not infer 2.6 support from a cross-model enum. Examples use standard sizes and `medium` quality.
+参考文档明确将 `xhigh`/`max` 质量和自定义静态图像尺寸与较早命名的模型相关联，并未明确列出 2.6。请勿根据跨模型枚举推断 2.6 对这些选项的支持。示例使用标准尺寸和 `medium` 质量。
 
-The edit reference lists SVG fields, but the guide says SVG output is not supported by the edit endpoint. Use the generation endpoint for SVG until this discrepancy is resolved. Do not send `response_format`, `style`, or unconfirmed `input_fidelity` settings for this model.
+编辑参考文档列出了 SVG 字段，但指南称编辑端点不支持 SVG 输出。在此矛盾解决之前，请使用生成端点处理 SVG。请勿为此模型发送 `response_format`、`style` 或未经确认的 `input_fidelity` 设置。

@@ -1,21 +1,21 @@
-## Parameters
-### Core Parameters
+## 参数 {#parameters}
+### 核心参数 {#core-parameters}
 
-| Field                    | Type            | Required | Description                                                                        |
+| 字段 | 类型 | 必填 | 说明 |
 | :----------------------- | :-------------- | :------- | :--------------------------------------------------------------------------------- |
-|`contents`                | `array`         | ✅       | Content of the current conversation with the model. For single-turn queries, this contains one instance. For multi-turn queries (e.g., chat), this contains the conversation history and the latest request. |
-|`>contents.role`          | `string`        | ✅       | The role of the message sender. Can be `user` `model`. |
-|`>contents.parts`          | `array`        | ✅       | The content parts of the message, which can contain different types of content (text, inlineData, etc.). See [Multimodal](#multimodal-input) |
-|`>>contents.parts.text`          | `string`        | ✅      | The prompt for generating images. To include images or multiple images |
-|`generationConfig`          | `object`        | -        | Configuration options for content generation. |
-|`>generationConfig.imageConfig`          | `object`        | -        | Configuration for image generation. If set for models that don’t support these configuration options, the system will return an error. See [ImageConfiguration](#image-configuration)|
-|`>generationConfig.responseModalities`          | `array`        | -          | The modalities of the response. If set for models that don’t support these configuration options, the system will return an error. Can be `TEXT` `IMAGE`. |
-|`>generationConfig.temperature`          | `number`        | -      | Controls the randomness of the output. Range in `0.0-1.0`. |
+| `contents` | `array` | ✅ | 与模型当前对话的内容。对于单轮查询，包含一个实例。对于多轮查询（例如聊天），包含对话历史以及最新请求。 |
+| `>contents.role` | `string` | ✅ | 消息发送者的角色。可为 `user`、`model`。 |
+| `>contents.parts` | `array` | ✅ | 消息的内容部分，可包含不同类型的内容（文本、inlineData 等）。请参阅 [多模态](#multimodal-input) |
+| `>>contents.parts.text` | `string` | ✅ | 用于生成图像的提示词。可包含图像或多张图像。 |
+| `generationConfig` | `object` | - | 内容生成的配置选项。 |
+| `>generationConfig.imageConfig` | `object` | - | 图像生成的配置。如果为不支持这些配置选项的模型设置此项，系统将返回错误。请参阅 [图像配置](#image-configuration) |
+| `>generationConfig.responseModalities` | `array` | - | 响应的模态。如果为不支持这些配置选项的模型设置此项，系统将返回错误。可为 `TEXT`、`IMAGE`。 |
+| `>generationConfig.temperature` | `number` | - | 控制输出的随机性。范围 `0.0-1.0`。 |
 
-### Multimodal Input
+### 多模态输入 {#multimodal-input}
 
 <CodeGroup>
-```json inlineData with image
+```json 图像（inlineData）
 {
   "contents": [
     {
@@ -35,7 +35,7 @@
   ]
 }
 ```
-```json inlineData with multiple images
+```json 多张图像（inlineData）
 {
   "contents": [
     {
@@ -61,7 +61,7 @@
   ]
 }
 ```
-```json fileData with image
+```json 图像（fileData）
 {
   "contents": [
     {
@@ -81,7 +81,7 @@
   ]
 }
 ```
-```json fileData with multiple images
+```json 多张图像（fileData）
 {
   "contents": [
     {
@@ -109,18 +109,18 @@
 ```
 </CodeGroup>
 
-| Field                    | Type            | Required | Range/Example  | Description                                                                        |
+| 字段 | 类型 | 必填 | 范围/示例 | 说明 |
 | :----------------------- | :-------------- | :-------  | :------| :--------------------------------------------------------------------------------- |
-|`parts`                | `array`         | ✅        | `text` `inlineData` `fileData`      | The content parts of the message, which can contain different types of content. |
-|`>parts.inlineData`    | `object`         | -         | -      | Inline media content. If used, data must be base64-encoded. |
-|`>>parts.inlineData.mimeType`    | `string`         | ✅ Yes (if inline_data is used)         | `image/jpeg` `image/png`      | The IANA-standard MIME type of the source data. If the provided MIME type is not supported, the system will return an error. |
-|`>>parts.inlineData.data`    | `string`         | ✅ Yes (if inline_data is used)        | -     | Base64-encoded media data. |
-|`>parts.fileData`    | `object`         | -        | -     | File media content. If used, fileUri must be provided. |
-|`>>parts.fileData.mimeType`    | `string`         | ✅ Yes (if file_data is used)        | `image/jpeg` `image/png`     | The IANA-standard MIME type of the source data. If the provided MIME type is not supported, the system will return an error. |
-|`>>parts.fileData.fileUri`    | `string`         | ✅ Yes (if file_data is used)      | -     | The URI of the file to be processed. |
+| `parts` | `array` | ✅ | `text` `inlineData` `fileData` | 消息的内容部分，可包含不同类型的内容。 |
+| `>parts.inlineData` | `object` | - | - | 内联媒体内容。如果使用，data 必须采用 Base64 编码。 |
+| `>>parts.inlineData.mimeType` | `string` | ✅ 是（使用 inline_data 时） | `image/jpeg` `image/png` | 源数据的 IANA 标准 MIME 类型。如果提供的 MIME 类型不受支持，系统将返回错误。 |
+| `>>parts.inlineData.data` | `string` | ✅ 是（使用 inline_data 时） | - | 经过 Base64 编码的媒体数据。 |
+| `>parts.fileData` | `object` | - | - | 文件媒体内容。如果使用，必须提供 fileUri。 |
+| `>>parts.fileData.mimeType` | `string` | ✅ 是（使用 file_data 时） | `image/jpeg` `image/png` | 源数据的 IANA 标准 MIME 类型。如果提供的 MIME 类型不受支持，系统将返回错误。 |
+| `>>parts.fileData.fileUri` | `string` | ✅ 是（使用 file_data 时） | - | 要处理的文件的 URI。 |
 
 
-### Image Configuration
+### 图像配置 {#image-configuration}
 ``` json
 {
   "generationConfig": {
@@ -132,28 +132,28 @@
 }
 ```
 
-| Field                    | Type            | Required | Range/Example  | Description                                                                        |
+| 字段 | 类型 | 必填 | 范围/示例 | 说明 |
 | :----------------------- | :-------------- | :-------  | :------| :--------------------------------------------------------------------------------- |
-|`imageConfig`                | `object`         | -        | -      | Configuration for image generation. |
-|`>imageConfig.aspectRatio`                | `string`         | -       | `1:1` <br/> `2:3` <br/>  `3:2` <br/>  `3:4` <br/>  `4:3` <br/>  `9:16` <br/>  `16:9` <br/>  `21:9` <br/>  `1:4` <br/>  `4:1` <br/>  `1:8` <br/>  `8:1`      | Configuration for image generation. |
-|`>imageConfig.imageSize`                | `string`         | -       | `0.5K` <br/>  `1K` <br/>  `2K` <br/>  `4K`      | Approximate size of the generated image. If not specified, the model will use the default value of 1K. 0.5K is only supported by Gemini 3.1 Flash Image Preview; 2K and 4K are only supported by Gemini 3.1 Flash Image Preview and Gemini 3 Pro Image Preview. |
+| `imageConfig` | `object` | - | - | 图像生成的配置。 |
+| `>imageConfig.aspectRatio` | `string` | - | `1:1` <br/> `2:3` <br/>  `3:2` <br/>  `3:4` <br/>  `4:3` <br/>  `9:16` <br/>  `16:9` <br/>  `21:9` <br/>  `1:4` <br/>  `4:1` <br/>  `1:8` <br/>  `8:1` | 图像生成的配置。 |
+| `>imageConfig.imageSize` | `string` | - | `0.5K` <br/>  `1K` <br/>  `2K` <br/>  `4K` | 生成图像的近似大小。如果未指定，模型将使用默认值 1K。0.5K 仅受 Gemini 3.1 Flash Image Preview 支持；2K 和 4K 仅受 Gemini 3.1 Flash Image Preview 和 Gemini 3 Pro Image Preview 支持。 |
 
 
-### Model Comparison
+### 模型对比 {#model-comparison}
 
-| Feature | Gemini 2.5 Flash Image | Gemini 3.1 Flash Image Preview | Gemini 3 Pro Image Preview |
+| 特性 | Gemini 2.5 Flash Image | Gemini 3.1 Flash Image Preview | Gemini 3 Pro Image Preview |
 | :--- | :--- | :--- | :--- |
-| Use case | Speed & efficiency | Speed & high-volume | Professional asset production |
-| Supported sizes | 1K | 0.5K, 1K, 2K, 4K | 1K, 2K, 4K |
-| Max reference images | 3 | 14 | 14 |
-| Max object images | — | 10 | 6 |
-| Max portrait images | — | 4 | 5 |
-| Extra aspect ratios | — | 1:4, 4:1, 1:8, 8:1 | — |
+| 使用场景 | 速度与效率 | 速度与大批量处理 | 专业素材制作 |
+| 支持的尺寸 | 1K | 0.5K, 1K, 2K, 4K | 1K, 2K, 4K |
+| 最大参考图像数 | 3 | 14 | 14 |
+| 最大物体图像数 | — | 10 | 6 |
+| 最大人像图像数 | — | 4 | 5 |
+| 额外宽高比 | — | 1:4, 4:1, 1:8, 8:1 | — |
 
-**Note:**
- - Gemini 3.1 Flash Image Preview: Optimized for speed and high-volume use cases. Supports 0.5K resolution and extra ultra-wide/tall aspect ratios (1:4, 4:1, 1:8, 8:1). Also supports Google Image Search Grounding.
- - Gemini 3 Pro Image Preview: Optimized for professional asset production with advanced reasoning for complex creation tasks.
- - Gemini 2.5 Flash Image: Supports a maximum of 3 reference images and 1K resolution only.
+**注意：**
+ - Gemini 3.1 Flash Image Preview：针对速度和批量使用场景进行了优化。支持 0.5K 分辨率以及额外的超宽/超高宽高比（1:4、4:1、1:8、8:1）。还支持 Google 图像搜索增强（Google Image Search Grounding）。
+ - Gemini 3 Pro Image Preview：针对专业素材制作进行了优化，具备面向复杂创作任务的高级推理能力。
+ - Gemini 2.5 Flash Image：最多支持 3 张参考图像，且仅支持 1K 分辨率。
 
-**Aspect Ratio & Image Size:**
- - By default, the model keeps the output image the same size as the input image; otherwise it produces a 1:1 square. You can control the aspect ratio of the generated image with the `aspect_ratio` field under `image_config` in your request, as shown below:
+**宽高比与图像尺寸：**
+ - 默认情况下，模型会使输出图像与输入图像尺寸相同；否则会生成 1:1 的正方形图像。您可以使用请求中的 `aspect_ratio` 字段（位于 `image_config` 下）来控制生成图像的宽高比，如下所示：

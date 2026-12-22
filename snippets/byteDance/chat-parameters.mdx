@@ -1,22 +1,22 @@
-## Parameters
-### Core Parameters
+## 参数 {#parameters}
+### 核心参数 {#core-parameters}
 
-| Field                    | Type            | Required | Description                                                                        |
+| 字段 | 类型 | 必填 | 说明 |
 | :----------------------- | :-------------- | :------- | :--------------------------------------------------------------------------------- |
-|`model`                | `string`         | ✅       | The model ID to use for the request. |
-|`messages`                | `array`         | ✅       | Content of the current conversation with the model. For single-turn queries, this contains one instance. For multi-turn queries (e.g., chat), this contains the conversation history and the latest request. |
+| `model` | `string` | ✅ | 用于请求的模型 ID。 |
+| `messages` | `array` | ✅ | 与模型当前对话的内容。对于单轮查询，包含一个实例。对于多轮查询（例如聊天），包含对话历史以及最新请求。 |
 
-### Message Structure
-| Field                    | Type            | Required | Description                                                                        |
+### 消息结构 {#message-structure}
+| 字段 | 类型 | 必填 | 说明 |
 | :----------------------- | :-------------- | :------- | :--------------------------------------------------------------------------------- |
-|`role`                | `string`         | ✅       | The role of the message author. Possible values: `system`, `user`, `assistant`. |
-|`content`                | `string \| array`         | ✅       | The content of the message. Can be a plain string for text-only messages, or an array of content parts for multimodal input (text and images). |
-|`>content.type`                | `enum`         | ✅       | The type of the content part. Possible values: `text`, `image_url`. |
-|`>content.text`                | `string`         | -       | The text content of the part. Required when `type` is `text`. |
-|`>content.image_url`                | `object`         | -       | The image content of the part. Required when `type` is `image_url`. |
-|`>>content.image_url.url`                | `string`         | -       | The URL of the image. Supports HTTP/HTTPS URLs or base64-encoded data URIs (e.g., `data:image/jpeg;base64,...`). |
+| `role` | `string` | ✅ | 消息作者的角色。可能值：`system`、`user`、`assistant`。 |
+| `content` | `string \| array` | ✅ | 消息的内容。可以是用于纯文本消息的纯字符串，也可以是用于多模态输入（文本和图像）的内容部分数组。 |
+| `>content.type` | `enum` | ✅ | 内容部分的类型。可能值：`text`、`image_url`。 |
+| `>content.text` | `string` | - | 该部分的文本内容。当 `type` 为 `text` 时必填。 |
+| `>content.image_url` | `object` | - | 该部分的图像内容。当 `type` 为 `image_url` 时必填。 |
+| `>>content.image_url.url` | `string` | - | 图像的 URL。支持 HTTP/HTTPS URL 或 Base64 编码的数据 URI（例如 `data:image/jpeg;base64,...`）。 |
 
-### Multimodal Input
+### 多模态输入 {#multimodal-input}
 ```json
 {
     "model": "doubao-seed-2-0-pro-260215",
@@ -41,16 +41,16 @@
 }'
 ```
 
-### Advanced Parameters
-| Field                    | Type            | Required | Description                                                                        |
+### 高级参数 {#advanced-parameters}
+| 字段 | 类型 | 必填 | 说明 |
 | :----------------------- | :-------------- | :------- | :--------------------------------------------------------------------------------- |
-|`max_tokens`                | `integer`         | -       | The maximum number of tokens to generate in the response. Defaults to the model's maximum output length. |
-|`temperature`                | `number`         | -       | Sampling temperature between `0` and `2`. Higher values produce more random output; lower values produce more deterministic output. Defaults to `1`. |
-|`top_p`                | `number`         | -       | Nucleus sampling threshold. The model considers only the tokens comprising the top `top_p` probability mass. Range: `(0, 1]`. Defaults to `1`. |
-|`stream`                | `boolean`         | -       | If `true`, the response is streamed back as Server-Sent Events (SSE). Defaults to `false`. |
-|`stop`                | `string \| array`         | -       | Up to 4 sequences where the API will stop generating further tokens. The returned text will not contain the stop sequence. |
-|`reasoning_effort`                | `enum`         | -       | Controls the thinking depth for reasoning models. Possible values: `minimal`, `low`, `medium`, `high`. |
-|`seed`                | `integer`         | -       | If specified, the system will make a best effort to sample deterministically for the same seed and parameters. |
-|`frequency_penalty`                | `number`         | -       | Penalizes new tokens based on their existing frequency in the text so far. Range: `[-2.0, 2.0]`. Positive values reduce repetition. |
-|`presence_penalty`                | `number`         | -       | Penalizes new tokens based on whether they appear in the text so far. Range: `[-2.0, 2.0]`. Positive values encourage the model to talk about new topics. |
-|`tools`                | `array`         | -       | A list of tools (functions) the model may call. Use this to enable function calling / tool use. |
+| `max_tokens` | `integer` | - | 响应中可生成的最大 token 数。默认为模型的最大输出长度。 |
+| `temperature` | `number` | - | 采样温度，介于 `0` 和 `2` 之间。取值越高，输出越随机；取值越低，输出越确定。默认为 `1`。 |
+| `top_p` | `number` | - | 核采样阈值。模型仅考虑累计概率质量排名前 `top_p` 的 token。范围：`(0, 1]`。默认为 `1`。 |
+| `stream` | `boolean` | - | 若为 `true`，响应将以服务器发送事件（Server-Sent Events，SSE）的形式流式返回。默认为 `false`。 |
+| `stop` | `string \| array` | - | 最多 4 个序列，API 遇到这些序列时将停止生成后续 token。返回的文本不会包含停止序列。 |
+| `reasoning_effort` | `enum` | - | 控制推理模型的思考深度。可能值：`minimal`、`low`、`medium`、`high`。 |
+| `seed` | `integer` | - | 如果指定，系统将尽最大努力针对相同的随机种子和参数进行确定性采样。 |
+| `frequency_penalty` | `number` | - | 根据新 token 在目前文本中的出现频率对其进行惩罚。范围：`[-2.0, 2.0]`。正值可减少重复。 |
+| `presence_penalty` | `number` | - | 根据新 token 是否已在目前文本中出现对其进行惩罚。范围：`[-2.0, 2.0]`。正值会鼓励模型谈论新话题。 |
+| `tools` | `array` | - | 模型可以调用的工具（函数）列表。使用此项可启用函数调用/工具使用。 |

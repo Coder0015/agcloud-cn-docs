@@ -1,7 +1,7 @@
 ---
-title: "Image to Text - Response"
+title: "图像理解 - 响应"
 api: "POST /v1/responses"
-description: "Ask GPT-6.3 Astra to describe an image with the Responses API."
+description: "使用 Responses API 让 GPT-6.3 Astra 描述图像。"
 mode: "wide"
 ---
 
@@ -13,7 +13,7 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
 
 <OpenAIImageToTextResponse model="gpt-6.3-astra" />
 
-<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+<OpenAIApiResponse successTitle="200 - 成功（节选）" successJson={`{
   "id": "resp_example",
   "object": "response",
   "status": "completed",
@@ -35,13 +35,13 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
   ]
 }`} />
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-| Field | Type | Required | Description |
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `model` | string | Yes | Use `gpt-6.3-astra`. |
-| `input` | array | Yes | Include an `input_text` question and an `input_image` part in the same user message. |
-| `input[].content[].image_url` | string | Yes | Set `image_url` directly to the image URL in the `input_image` part. |
-| `reasoning.effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
-| `max_output_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
-| `stream` | boolean | No | Set to `true` to receive server-sent events. |
+| `model` | string | 是 | 使用 `gpt-6.3-astra`。 |
+| `input` | array | 是 | 在同一用户消息中包含 `input_text` 问题和 `input_image` 部分。 |
+| `input[].content[].image_url` | string | 是 | 将 `image_url` 直接设置为 `input_image` 部分中的图像 URL。 |
+| `reasoning.effort` | string | 否 | 选择 `low`、`medium`、`high`、`xhigh` 或 `max` 以设置固定的推理强度。 |
+| `max_output_tokens` | integer | 否 | 限制推理 token 与可见输出 token 的总数。 |
+| `stream` | boolean | 否 | 设置为 `true` 以接收服务器发送事件。 |

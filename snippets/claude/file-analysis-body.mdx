@@ -1,39 +1,39 @@
-## Parameters
+## 参数 {#parameters}
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :------ | :--- |
-| `model` | `string` | ✅ | - | The model ID to use for this request. |
-| `messages` | `array<object>` | ✅ | - | An array of message objects representing the conversation history. See [Messages Structure](#messages-array-structure). |
-| `max_tokens` | `integer` | ✅ | `4096` | The maximum number of tokens the model can generate in the response. Range `1-32000` |
-| `async` | `boolean` | - | `false` | Whether to return an asynchronous response. Only supported for non-streaming requests. |
-| `stream` | `boolean` | - | `false` | If `true`, returns a stream of server-sent events (SSE) as the response is generated. |
-| `system` | `string \| array<object>` | - | - | System prompt that sets the behavior and context for the assistant. |
-| `temperature` | `number` | - | `1.0` | Controls the randomness of the output. Lower values produce more focused responses, higher values produce more creative outputs. Range `0.0-1.0` |
-| `top_p` | `number` | - | `1.0` | Nucleus sampling parameter. The model considers tokens with top_p cumulative probability mass. Range `0.0-1.0` |
-| `top_k` | `integer` | - | - | Limits token selection to the K most probable tokens at each step. |
-| `stop_sequences` | `array<string>` | - | - | An array of strings that will stop generation when encountered. |
+| `model` | `string` | ✅ | - | 用于此请求的模型 ID。 |
+| `messages` | `array<object>` | ✅ | - | 表示对话历史的消息对象数组。请参阅 [消息结构](#messages-array-structure)。 |
+| `max_tokens` | `integer` | ✅ | `4096` | 模型在响应中可生成的最大 token 数。范围 `1-32000` |
+| `async` | `boolean` | - | `false` | 是否返回异步响应。仅支持非流式请求。 |
+| `stream` | `boolean` | - | `false` | 若为 `true`，则在生成响应时返回服务器发送事件（SSE）流。 |
+| `system` | `string \| array<object>` | - | - | 用于设定助手行为和上下文的系统提示词。 |
+| `temperature` | `number` | - | `1.0` | 控制输出的随机性。取值越低，响应越集中；取值越高，输出越有创造性。范围 `0.0-1.0` |
+| `top_p` | `number` | - | `1.0` | 核采样参数。模型会考虑累计概率质量为 top_p 的 token。范围 `0.0-1.0` |
+| `top_k` | `integer` | - | - | 将每一步的 token 选择限制为概率最高的 K 个 token。 |
+| `stop_sequences` | `array<string>` | - | - | 一个字符串数组，遇到其中的字符串时将停止生成。 |
 
 <Warning>
-  If both `stream` and `async` are true, `stream` takes precedence.
+  如果 `stream` 和 `async` 同时为 true，则以 `stream` 为准。
 </Warning>
 
-### Messages Array Structure
-| Field | Type | Required | Description |
+### 消息数组结构 {#messages-array-structure}
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `role` | `string` | ✅ | The role of the message. Can be: `user` or `assistant` |
-| `content` | `string` \| `array<object>` | ✅ | The content of the message. Can be a simple string for text-only messages, or an array of content blocks for multimodal content. |
-| `>content.type` | `string` | ✅ | The type of the content block. Detail see [Content.Type](#content-type-description) |
-| `>content.text` | `string` | ✅ if `type=text` | The text content of the message. |
-| `>content.source` | `object` | ✅ if `type` not `text` | The source of the document or image. see [Multimodal input](#multimodal-input) |
-| `>>content.source.type` | `string` | ✅ | The source type. Supported values: `base64`, `url` |
-| `>>content.source.media_type` | `string` | ✅ if `source.type=base64` | MIME type of the file. Supported values: `application/pdf`, `text/plain`, `text/markdown`, `text/csv`, `image/png`, `image/jpeg`, `image/gif`, `image/webp` |
-| `>>content.source.data` | `string` | ✅ if `source.type=base64` | The base64-encoded file data. |
-| `>>content.source.url` | `string` | ✅ if `source.type=url` | The URL of the file to analyze. |
+| `role` | `string` | ✅ | 消息的角色。可为：`user` 或 `assistant` |
+| `content` | `string` \| `array<object>` | ✅ | 消息的内容。可以是用于纯文本消息的简单字符串，也可以是用于多模态内容的内容块数组。 |
+| `>content.type` | `string` | ✅ | 内容块的类型。详情请参阅 [内容类型](#content-type-description) |
+| `>content.text` | `string` | ✅ 若 `type=text` 则必填 | 消息的文本内容。 |
+| `>content.source` | `object` | ✅ 若 `type` 不是 `text` 则必填 | 文档或图像的来源。请参阅 [多模态输入](#multimodal-input) |
+| `>>content.source.type` | `string` | ✅ | 来源类型。支持的取值：`base64`、`url` |
+| `>>content.source.media_type` | `string` | ✅ 若 `source.type=base64` 则必填 | 文件的 MIME 类型。支持的取值：`application/pdf`、`text/plain`、`text/markdown`、`text/csv`、`image/png`、`image/jpeg`、`image/gif`、`image/webp` |
+| `>>content.source.data` | `string` | ✅ 若 `source.type=base64` 则必填 | 经过 Base64 编码的文件数据。 |
+| `>>content.source.url` | `string` | ✅ 若 `source.type=url` 则必填 | 要分析的文件的 URL。 |
 
 
-### Multimodal input
+### 多模态输入 {#multimodal-input}
 <CodeGroup>
-```json Image with URL
+```json 图像（URL）
 {
     "model": "claude-haiku-4-5-20251001",
     "max_tokens": 1024,
@@ -58,7 +58,7 @@
 } 
 ``` 
 
-```json PDF with URL
+```json PDF（URL）
 {
     "model": "claude-haiku-4-5-20251001",
     "max_tokens": 1024,
@@ -82,7 +82,7 @@
     ]
 }
 ```
-```json Base64 Image
+```json Base64 图像
 {
     "model": "claude-haiku-4-5-20251001",
     "max_tokens": 1024,
@@ -136,11 +136,11 @@
 </CodeGroup> 
 
 
-### Content Type Description
-| Field  | Description |
+### 内容类型说明 {#content-type-description}
+| 字段 | 说明 |
 | :---   | :---------  |
-| `text`   | Plain text content for the user message or assistant response. Use with the `text` field. |
-| `image`   | Image content provided via `source`. Supports base64-encoded data or a URL. |
-| `document` | Document file provided via `source`. Use for processing PDF, plain text, Markdown, or CSV files. Supports base64-encoded data or a URL. |
-| `file`   | General file content provided via `source`. Automatically determines handling based on the `media_type`. Supports base64-encoded data or a URL. |
-| `file_data` | Inline file data using base64 encoding. Provide the file content directly via `data` and `media_type` fields without a `source` wrapper. |
+| `text` | 用户消息或助手响应的纯文本内容。与 `text` 字段配合使用。 |
+| `image` | 通过 `source` 提供的图像内容。支持 Base64 编码的数据或 URL。 |
+| `document` | 通过 `source` 提供的文档文件。用于处理 PDF、纯文本、Markdown 或 CSV 文件。支持 Base64 编码的数据或 URL。 |
+| `file` | 通过 `source` 提供的通用文件内容。根据 `media_type` 自动决定处理方式。支持 Base64 编码的数据或 URL。 |
+| `file_data` | 使用 Base64 编码的内联文件数据。直接通过 `data` 和 `media_type` 字段提供文件内容，无需 `source` 包装层。 |
