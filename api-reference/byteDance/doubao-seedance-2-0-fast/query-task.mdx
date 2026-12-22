@@ -1,5 +1,5 @@
 ---
-title: "Query Task"
+title: "查询任务"
 api: "GET /api/v3/contents/generations/tasks/:id"
 description: ""
 mode: "wide"
@@ -12,10 +12,10 @@ import { QueryTaskOfficial } from '/snippets/byteDance/query-task-official.jsx'
 <AuthorizationHeader />
 
 
-## Path Parameters 
+## 路径参数 {#path-parameters}
 
 <ParamField path="id" type="string" required>
-  The processing task ID.
+  待处理的任务 ID。
 </ParamField>
 
 <QueryTaskOfficial taskId="<your-task-id-here>"/>
@@ -46,26 +46,26 @@ import { QueryTaskOfficial } from '/snippets/byteDance/query-task-official.jsx'
     }
     `}/>
 
-## Field Description
+## 字段说明 {#field-description}
 
-| Field                             | Type            | Description |
+| 字段 | 类型 | 说明 |
 | :-------------------------------- | :-------------- | :---------- |
-| `id`                              | `string`        | Task identifier (same value as `result.id` from the create task response when present). |
-| `model`                           | `string`        | Model used for generation. |
-| `status`                          | `string`        | Task lifecycle status (e.g. `queued`, `pending`, `running`, `succeeded`, `failed`, `expired`, `cancelled`). |
-| `content`                         | `object`        | Result payload when the task completes; shape may vary by status. |
-| `content.video_url`               | `string`        | URL of the generated video when `status` indicates success. |
-| `usage`                           | `object`        | Token usage for this task. |
-| `usage.completion_tokens`         | `integer`       | Tokens attributed to completion / output. |
-| `usage.total_tokens`               | `integer`       | Total tokens counted for billing or reporting. |
-| `created_at`                      | `integer`       | Task creation time (Unix timestamp). |
-| `updated_at`                      | `integer`       | Last update time (Unix timestamp). |
-| `seed`                            | `integer`       | Random seed used for this generation when applicable. |
-| `resolution`                      | `string`        | Output resolution (e.g. `720p`). |
-| `ratio`                           | `string`        | Output aspect ratio. |
-| `duration`                        | `integer`       | Video duration in seconds. |
-| `framespersecond`                 | `integer`       | Frame rate used for encoding. |
-| `service_tier`                    | `string`        | Service tier applied to the task. |
-| `execution_expires_after`          | `integer`       | Task execution expiry window from creation (seconds), when returned. |
-| `generate_audio`                  | `boolean`       | Whether audio output was requested. |
-| `draft`                           | `boolean`       | Whether generation ran in draft mode. |
+| `id` | `string` | 任务标识符（存在时，与创建任务响应中的 `result.id` 值相同）。 |
+| `model` | `string` | 用于生成的模型。 |
+| `status` | `string` | 任务生命周期状态（例如 `queued`、`pending`、`running`、`succeeded`、`failed`、`expired`、`cancelled`）。 |
+| `content` | `object` | 任务完成时的结果载荷；其结构可能因状态而异。 |
+| `content.video_url` | `string` | 当 `status` 表示成功时返回的生成视频 URL。 |
+| `usage` | `object` | 此任务的 token 用量。 |
+| `usage.completion_tokens` | `integer` | 归属于补全 / 输出的 token 数。 |
+| `usage.total_tokens` | `integer` | 用于计费或统计的总 token 数。 |
+| `created_at` | `integer` | 任务创建时间（Unix 时间戳）。 |
+| `updated_at` | `integer` | 最后更新时间（Unix 时间戳）。 |
+| `seed` | `integer` | 本次生成使用的随机种子（如适用）。 |
+| `resolution` | `string` | 输出分辨率（例如 `720p`）。 |
+| `ratio` | `string` | 输出宽高比。 |
+| `duration` | `integer` | 视频时长（秒）。 |
+| `framespersecond` | `integer` | 用于编码的帧率。 |
+| `service_tier` | `string` | 应用于任务的服务层级。 |
+| `execution_expires_after` | `integer` | 自创建起的任务执行过期时间窗口（秒），仅在返回时存在。 |
+| `generate_audio` | `boolean` | 是否请求了音频输出。 |
+| `draft` | `boolean` | 生成是否以草稿模式运行。 |

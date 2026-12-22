@@ -1,0 +1,69 @@
+---
+title: "Query Task"
+api: "POST /v1/video-tasks/query"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { ByteDanceChatResponse } from '/en/snippets/byteDance/chat-response.jsx'
+import { QueryAndCancelTask } from '/en/snippets/byteDance/query-cancel-task.jsx'
+
+<AuthorizationHeader />
+
+
+## Parameters 
+
+<ParamField path="task_id" type="string" required>
+  The processing task ID.
+</ParamField>
+
+<QueryAndCancelTask taskId="<your-task-id-here>" path="query"/>
+
+
+<ByteDanceChatResponse successJson={`{
+        "task_status":"success",
+        "usage":{
+            "video_output":109431,
+            "has_video_input":false
+        },
+        "task_id":"task-ipcwefcapyz60z2",
+        "error":{
+            "code":0,
+            "type":"",
+            "message":""
+        },
+        "parameters":{
+            "duration":5,
+            "framespersecond":24,
+            "execution_expires_after":0,
+            "seed":20407,
+            "draft":false,
+            "service_tier":"default",
+            "generate_audio":true,
+            "resolution":"720p",
+            "ratio":"21:9"
+        },
+        "content":[
+            {
+                "video_url":{
+                    "url":"https://path-to-your-result-video.mp4"
+                },
+                "id":""
+            }
+        ]
+}`}/>
+
+## Field Description
+
+| Field                    | Type            | Description                                                                        |
+| :----------------------- | :-------------- | :--------------------------------------------------------------------------------- |
+|  `task_status`          | `enum`          | The current task status. |
+|  `task_id`          | `string`          | Task identifier |
+|  `usage`          | `object`          | Token usage for the generation |
+|  `error`          | `object`          | Error payload |
+|  `parameters`          | `object`          | Request parameters used when the task was created |
+|  `content`          | `array`          | Generation results for the task |
+|  `>content.id`          | `string`          | Identifier for each result item |
+|  `>content.video_url`          | `object`          | Video object |
+|  `>>content.video_url.url`          | `string`          | URL of the generated video |

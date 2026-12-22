@@ -1,30 +1,30 @@
-## Request Body
+## 请求体 {#request-body}
 
-### Core Parameters
+### 核心参数 {#core-parameters}
 
-| Field                   | Type   | Required | Range | Description                                                                                                                                                                                                  |
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `model`              | `string` | ✅        | -       | Model ID used to generate the response. |
-| `input`        | `array<object>` | ✅        | -       | The input content.                                                                                                                                                                              |
-| `>input.role`        | `enum` | ✅        | `user` <br/> `assistant` <br/> `system` <br/> `developer`       | The role of the message sender. Can be `user` `model`.                                                                                                                                                                              |
-| `>input.content`       | `string\|array<object>`  | ✅        | -       | A text input to the model when string; a list of one or many input items to the model, containing different content types when array. See Multimodal Input for details.                                                                                                    |
+| `model` | `string` | ✅ | - | 用于生成响应的模型 ID。 |
+| `input` | `array<object>` | ✅ | - | 输入内容。 |
+| `>input.role` | `enum` | ✅ | `user` <br/> `assistant` <br/> `system` <br/> `developer` | 消息发送者的角色。可为 `user`、`model`。 |
+| `>input.content` | `string\|array<object>` | ✅ | - | 当为字符串时，表示发送给模型的文本输入；当为数组时，表示发送给模型的一个或多个输入项列表，其中可包含不同类型的内容。详情请参阅“多模态输入”。 |
 
 
-### Content Structure
-| Field                   | Type   | Required | Range | Description                                                                                                                                                                                                  |
+### 内容结构 {#content-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`              | `string` | ✅        | `input_text` <br/> `input_image` <br/>  `input_file`       | Identifies the content block type for multimodal input. |
-| `text`              | `string` | -        | -      | The text input content. |
-| `file_id`              | `string` | -        | -      | The ID of the file to be sent to the model. |
-| `detail`              | `string` | -        | `low` <br/> `high` <br/> `auto`      | The detail level of the image to be sent to the model. One of high, low, or auto. Defaults to auto. Only required when `type=input_image`. Default `auto`. |
-| `image_url`              | `string` | -        | -     | The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL. Only required when `type=input_image`. |
-| `file_url`              | `string` | -        | -     | 	The URL of the file to be sent to the model. Only required when `type=input_file`. |
-| `file_data`              | `string` | -        | -     | 		The content of the file to be sent to the model. Only required when `type=input_file`. |
-| `filename`              | `string` | -        | -     | 			The name of the file to be sent to the model. Only required when `type=input_file`. |
+| `type` | `string` | ✅ | `input_text` <br/> `input_image` <br/>  `input_file` | 标识多模态输入的内容块类型。 |
+| `text` | `string` | - | - | 文本输入内容。 |
+| `file_id` | `string` | - | - | 要发送给模型的文件的 ID。 |
+| `detail` | `string` | - | `low` <br/> `high` <br/> `auto` | 要发送给模型的图像的详细程度。可为 high、low 或 auto。默认为 auto。仅当 `type=input_image` 时必填。默认 `auto`。 |
+| `image_url` | `string` | - | - | 要发送给模型的图像的 URL。可以是完整的 URL，也可以是数据 URL 中的 Base64 编码图像。仅当 `type=input_image` 时必填。 |
+| `file_url` | `string` | - | - | 要发送给模型的文件的 URL。仅当 `type=input_file` 时必填。 |
+| `file_data` | `string` | - | - | 要发送给模型的文件内容。仅当 `type=input_file` 时必填。 |
+| `filename` | `string` | - | - | 要发送给模型的文件的名称。仅当 `type=input_file` 时必填。 |
 
 
 <CodeGroup>
-```json Text Input
+```json 文本输入
 {
   "role": "user",
   "content": [
@@ -35,7 +35,7 @@
   ]
 }
 ```
-```json Image Input
+```json 图像输入
 {
   "role": "user",
   "content": [
@@ -50,7 +50,7 @@
   ]
 }
 ```
-```json File Input
+```json 文件输入
 {
   "role": "user",
   "content": [
@@ -68,18 +68,18 @@
 </CodeGroup>
 
 
-### Advanced Parameters
-| Field                   | Type   | Required | Range | Description                                                                                                                                                                                                  |
+### 高级参数 {#advanced-parameters}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `stream`              | `boolean` | -        | -      | Whether to stream the response back incrementally. Defaults `false`. |
-| `max_output_tokens`              | `internet` | -        | -      | An upper bound for the number of tokens that can be generated for a response, including visible output tokens and reasoning tokens. |
-| `reasoning`              | `object` | -        | -      | Configuration options for reasoning models (gpt-5 and o-series models only). |
-| `>reasoning.effort`              | `enum` | -        | `none` <br/> `minimal` <br/> `low` <br/> `medium` <br/> `high` <br/> `xhigh`      | Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning. See Model-Specific Reasoning Configurations for details. |
-| `>reasoning.summary`              | `enum` | -        | `auto` <br/> `concise` <br/> `detailed`      | A summary of the reasoning performed by the model. Useful for debugging and understanding the model’s reasoning process. |
-| `tools`              | `array<object>` | -        | -     | A list of tools the model may call. Currently, only functions are supported as a tool. Use this to provide a list of functions the model may generate JSON inputs for. See Tools Parameters for details. |
+| `stream` | `boolean` | - | - | 是否以增量方式流式返回响应。默认为 `false`。 |
+| `max_output_tokens` | `internet` | - | - | 响应可生成的 token 数量上限，包括可见输出 token 和推理 token。 |
+| `reasoning` | `object` | - | - | 推理模型的配置选项（仅适用于 gpt-5 和 o 系列模型）。 |
+| `>reasoning.effort` | `enum` | - | `none` <br/> `minimal` <br/> `low` <br/> `medium` <br/> `high` <br/> `xhigh` | 限制推理模型的推理力度。降低推理力度可以加快响应速度，并减少用于推理的 token 数。详情请参阅“各模型专属的推理力度配置”。 |
+| `>reasoning.summary` | `enum` | - | `auto` <br/> `concise` <br/> `detailed` | 模型所执行推理的摘要。有助于调试和理解模型的推理过程。 |
+| `tools` | `array<object>` | - | - | 模型可以调用的工具列表。目前仅支持将函数作为工具。用于提供模型可为其生成 JSON 输入的函数列表。详情请参阅“工具参数”。 |
 
 
-### Tools Parameters
+### 工具参数 {#tools-parameters}
 
 ```json
 {
@@ -103,23 +103,23 @@
 ```
 
 
-| Field                   | Type   | Required | Range | Description                                                                                                                                                                                                  |
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`              | `enum` | -        | `web_search` <br/> `web_search_2025_08_26`      | The type of the web search tool. |
-| `filter`              | `object` | -        | -      | Filters for the search. |
-| `>filter.allowed_domains`              | `array<string>` | -        | -      | Allowed domains for the search. If not provided, all domains are allowed. Subdomains of the provided domains are allowed as well. |
-| `search_context_size`              | `enum` | -        | `low` <br/> `medium` <br/> `high`      | High level guidance for the amount of context window space to use for the search. One of low, medium, or high. medium is the default. |
-| `user_location`              | `object` | -        | -      | The approximate location of the user. |
-| `>user_location.city`              | `string` | -        | -      | Free text input for the city of the user, e.g. San Francisco. |
-| `>user_location.country`              | `string` | -        | -      | The two-letter ISO country code of the user, e.g. US. |
-| `>user_location.region`              | `string` | -        | -      | Free text input for the region of the user, e.g. California. |
-| `>user_location.timezone`              | `string` | -        | -      | The IANA timezone of the user, e.g. America/Los_Angeles. |
-| `>user_location.type`              | `string` | -        | `approximate`      | The type of location approximation. Always `approximate`. |
+| `type` | `enum` | - | `web_search` <br/> `web_search_2025_08_26` | 网络搜索工具的类型。 |
+| `filter` | `object` | - | - | 搜索的过滤器。 |
+| `>filter.allowed_domains` | `array<string>` | - | - | 搜索允许的域名。如果未提供，则允许所有域名。所提供域名的子域名也允许使用。 |
+| `search_context_size` | `enum` | - | `low` <br/> `medium` <br/> `high` | 关于搜索可使用多少上下文窗口空间的高层指导。取值为 low、medium 或 high 之一。默认为 medium。 |
+| `user_location` | `object` | - | - | 用户的近似位置。 |
+| `>user_location.city` | `string` | - | - | 用户所在城市的自由文本输入，例如 San Francisco。 |
+| `>user_location.country` | `string` | - | - | 用户所在国家的双字母 ISO 国家代码，例如 US。 |
+| `>user_location.region` | `string` | - | - | 用户所在地区的自由文本输入，例如 California。 |
+| `>user_location.timezone` | `string` | - | - | 用户的 IANA 时区，例如 America/Los_Angeles。 |
+| `>user_location.type` | `string` | - | `approximate` | 位置近似类型。始终为 `approximate`。 |
 
 
-### Model-Specific Reasoning.effort Configurations
-Constrains effort on reasoning for reasoning models. Currently supported values are none, minimal, low, medium, high, and xhigh. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response.
- - gpt-5.1 defaults to none, which does not perform reasoning. The supported reasoning values for gpt-5.1 are none, low, medium, and high. Tool calls are supported for all reasoning values in gpt-5.1.
- - All models before gpt-5.1 default to medium reasoning effort, and do not support none.
- - The gpt-5-pro model defaults to (and only supports) high reasoning effort.
- - xhigh is supported for all models after gpt-5.1-codex-max.
+### 各模型专属的推理力度配置 {#model-specific-reasoningeffort-configurations}
+限制推理模型的推理力度。当前支持的值为 none、minimal、low、medium、high 和 xhigh。降低推理力度可以加快响应速度，并减少响应中用于推理的 token 数。
+ - gpt-5.1 默认为 none，即不执行推理。gpt-5.1 支持的推理力度值为 none、low、medium 和 high。gpt-5.1 的所有推理力度值均支持工具调用。
+ - 所有早于 gpt-5.1 的模型默认使用 medium 推理力度，且不支持 none。
+ - gpt-5-pro 模型默认使用（且仅支持）high 推理力度。
+ - gpt-5.1-codex-max 之后的所有模型均支持 xhigh。

@@ -1,0 +1,113 @@
+---
+title: "Web Search"
+api: "POST /v1/messages"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { ClaudeWebSearch } from "/en/snippets/claude/web-search.jsx"
+import { ClaudeChatResponse } from "/en/snippets/claude/claude-chat-response.jsx"
+import WebSearchBody from "/en/snippets/claude/web-search-body.mdx"
+import ClaudeAsyncResponseField from "/en/snippets/claude/claude-async-response-field.mdx"
+import StreamEvent from "/en/snippets/claude/stream-event.mdx"
+
+<AuthorizationHeader />
+
+<ClaudeWebSearch model="claude-3-5-sonnet-20240620"/>
+
+
+<Expandable title="Sync Responses">
+  <ClaudeChatResponse successJson={`{
+      "model": "claude-3-5-sonnet-20240620",
+      "id": "msg_bdrk_01LQUV5bYD9xZbYC46bLhzub",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+          {
+              "type": "text",
+              "text": "I don't have a real-time weather tool available in my current set of tools. However, I can search the web for you to find the current weather in NYC."
+          },
+          {
+              "type": "tool_use",
+              "id": "toolu_bdrk_017KRUUMZystbdPik3aNbG9g",
+              "name": "web_search",
+              "input": {
+                  "query": "weather NYC New York City current"
+              }
+          }
+      ],
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "usage": {
+          "input_tokens": 561,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 94
+      }
+  }`} title="" groupId="sync"/>
+</Expandable>
+
+
+<Expandable title="Async Responses">
+  <ClaudeChatResponse successJson={`{
+      "id": "6e06be0e-de35-4a68-83dd-5caf4cd639fe",
+      "object": "task",
+      "status": "pending",
+      "created_at": 1773142523
+  }`} title="" groupId="async"/>
+</Expandable>
+
+
+<Expandable title="Streaming Responses">
+  <ClaudeChatResponse groupId="stream" successJson={`
+  event: content_block_start
+  data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}          }
+
+  event: ping
+  data: {"type": "ping"}
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你"}            }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"好！"}              }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"👋 "} }
+
+  ...
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"有"} }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"什么我可以帮助"}               }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你的吗？"} }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"😊"}        }
+
+  event: content_block_stop
+  data: {"type":"content_block_stop","index":0}
+
+  event: message_delta
+  data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":13,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":169}        }
+
+  event: message_stop
+  data: {"type":"message_stop"}
+  `} title="Streaming Responses" streaming="true"/>
+</Expandable>
+
+
+<ClaudeAsyncResponseField />
+
+<WebSearchBody />
+
+<StreamEvent />
+

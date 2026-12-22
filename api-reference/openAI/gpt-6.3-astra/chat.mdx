@@ -1,7 +1,7 @@
 ---
-title: "Chat"
+title: "对话"
 api: "POST /v1/chat/completions"
-description: "Send a conversation to GPT-6.3 Astra with Chat Completions."
+description: "使用 Chat Completions 向 GPT-6.3 Astra 发送对话。"
 mode: "wide"
 ---
 
@@ -13,7 +13,7 @@ import { OpenAIChatRequest } from "/snippets/openai/openAI-chat-request.jsx"
 
 <OpenAIChatRequest model="gpt-6.3-astra" />
 
-<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+<OpenAIApiResponse successTitle="200 - 成功（节选）" successJson={`{
   "id": "chatcmpl_example",
   "object": "chat.completion",
   "model": "gpt-6.3-astra",
@@ -29,13 +29,13 @@ import { OpenAIChatRequest } from "/snippets/openai/openAI-chat-request.jsx"
   ]
 }`} />
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-| Field | Type | Required | Description |
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `model` | string | Yes | Use `gpt-6.3-astra`. |
-| `messages` | array | Yes | Provide the conversation in order. Each message has a `role` and `content`. |
-| `messages[].content` | string or array | Yes | Send plain text or an array of `text` parts. |
-| `reasoning_effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
-| `max_completion_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
-| `stream` | boolean | No | Set to `true` to receive server-sent events. |
+| `model` | string | 是 | 使用 `gpt-6.3-astra`。 |
+| `messages` | array | 是 | 按顺序提供对话。每条消息都有一个 `role` 和 `content`。 |
+| `messages[].content` | string 或 array | 是 | 发送纯文本或 `text` 部分组成的数组。 |
+| `reasoning_effort` | string | 否 | 选择 `low`、`medium`、`high`、`xhigh` 或 `max` 以设置固定的推理强度。 |
+| `max_completion_tokens` | integer | 否 | 限制推理 token 与可见输出 token 的总数。 |
+| `stream` | boolean | 否 | 设置为 `true` 以接收服务器发送事件。 |

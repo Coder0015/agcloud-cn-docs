@@ -1,0 +1,60 @@
+---
+title: "File Analysis"
+api: "POST /v1beta/models/gemini-3-pro-preview-thinking:generateContent"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { PathParameters } from "/en/snippets/gemini/path-parameters.jsx"
+import { GeminiFileAnalysis } from "/en/snippets/gemini/file-analysis.jsx"
+import { GeminiApiResponse } from "/en/snippets/gemini/gemini-api-response.jsx"
+import ImageToTextBody from "/en/snippets/gemini/image-to-text-body.mdx"
+
+<AuthorizationHeader />
+
+<PathParameters model="gemini-3-pro-preview-thinking"/>
+
+<GeminiFileAnalysis model="gemini-3-pro-preview-thinking"/>
+
+<GeminiApiResponse successJson={`{
+    "candidates": [
+        {
+            "content": {
+                "parts": [
+                    {
+                        "text": "**My Analysis of the \"Sample PDF\" Extraction Task**...",
+                        "thought": true
+                    },
+                    {
+                        "text": "Based on the provided PDF content, here's the key information:..."
+                    }
+                ],
+                "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+        }
+    ],
+    "usageMetadata": {
+        "promptTokenCount": 265,
+        "candidatesTokenCount": 100,
+        "totalTokenCount": 1190,
+        "promptTokensDetails": [
+            {
+                "modality": "TEXT",
+                "tokenCount": 7
+            },
+            {
+                "modality": "DOCUMENT",
+                "tokenCount": 258
+            }
+        ],
+        "thoughtsTokenCount": 825
+    },
+    "modelVersion": "gemini-3-pro-preview-thinking",
+    "responseId": "cvuvacKICZnA-sAP6aXLwAQ"
+}`} />
+
+
+<ImageToTextBody />

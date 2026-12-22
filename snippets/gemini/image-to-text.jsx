@@ -236,7 +236,7 @@ Console.WriteLine(content);`;
 
   return (
     <>
-      <h2>Request Examples</h2>
+      <h2>请求示例</h2>
 
       <CodeGroup>
         <CodeBlock language="shellscript" filename="cURL">

@@ -1,63 +1,63 @@
 ---
 title: "VS Code - Cline AI"
 icon: "basketball"
-description: "Set up the Cline AI coding assistant in Visual Studio Code with AGCloud models."
+description: "在 Visual Studio Code 中使用 AGCloud 模型配置 Cline AI 编程助手。"
 ---
 
-## What is Cline AI?
+## 什么是 Cline AI？ {#what-is-cline-ai}
 
-Cline AI is an open-source Visual Studio Code extension that pairs large language models with an “interpreter” workflow. It can read your workspace, draft code edits, run tasks in the integrated terminal, and ask for confirmation before applying changes. When paired with AGCloud models, it gives you a secure copilot that stays inside your local editor.
+Cline AI 是一款开源的 Visual Studio Code 扩展，它将大语言模型与“解释器”工作流程相结合。它可以读取你的工作区、起草代码修改、在集成终端中执行任务，并在应用更改前请求确认。搭配 AGCloud 模型使用时，它就像一位安全可靠的编程助手，始终在你的本地编辑器中工作。
 
-## Features
+## 功能特性 {#features}
 
 <CardGroup cols={2}>
-  <Card title="Explain Code" color="#1D4ED8" icon="book-open">
-    Highlight a file or snippet and run `Cline: Explain Selection` to receive a structured explanation with follow-up questions.
+  <Card title="解释代码" color="#1D4ED8" icon="book-open">
+    选中文件或代码片段并运行 `Cline: Explain Selection`，获取结构化的解释并继续追问。
   </Card>
-  <Card title="Implement Tasks" color="#15803D" icon="hammer">
-    Create a TODO comment or describe a feature in the Command Palette. Cline plans steps, drafts edits, and asks before applying patches.
+  <Card title="实现任务" color="#15803D" icon="hammer">
+    添加 TODO 注释，或在命令面板中描述功能需求。Cline 会规划步骤、起草修改，并在应用补丁前征求你的同意。
   </Card>
-  <Card title="Run Tests" color="#C2410C" icon="gauge">
-    Ask Cline to execute your existing test scripts. It streams terminal output back into the conversation for quick debugging loops.
+  <Card title="运行测试" color="#C2410C" icon="gauge">
+    让 Cline 执行你现有的测试脚本。它会将终端输出实时回传到对话中，方便快速调试和迭代。
   </Card>
-  <Card title="Document Changes" color="#7E22CE" icon="note">
-    Generate changelog entries, commit messages, or inline documentation after a session to keep reviewers in the loop.
+  <Card title="为变更编写文档" color="#7E22CE" icon="note">
+    在一次会话结束后生成变更日志条目、提交信息或内联文档，让审查者及时了解改动。
   </Card>
 </CardGroup>
 
-## Prerequisites
+## 前置条件 {#prerequisites}
 
-- Visual Studio Code 1.85 or later
-- Node.js 18+ (required for the Cline CLI helper)
-- An [**AGCloud**](https://developer.suanliwadi.com/) account with an active API key
-- Internet access from Visual Studio Code to reach AGCloud endpoints
+- Visual Studio Code 1.85 或更高版本
+- Node.js 18+（Cline CLI 辅助工具所需）
+- 一个拥有可用 API Key 的 [**AGCloud**](https://developer.suanliwadi.com/) 账号
+- Visual Studio Code 能够联网访问 AGCloud 端点
 
-## Step 1: Install the Cline Extension
+## 第 1 步：安装 Cline 扩展 {#step-1-install-the-cline-extension}
 
-1. Open Visual Studio Code.
-2. Press `Ctrl+Shift+X` (`Cmd+Shift+X` on macOS) to open the Extensions view.
-3. Search for **“Cline AI”** and install the extension published by `cline`.
-4. Reload Visual Studio Code if prompted.
+1. 打开 Visual Studio Code。
+2. 按 `Ctrl+Shift+X`（在 macOS 上为 `Cmd+Shift+X`）打开扩展视图。
+3. 搜索 **“Cline AI”**，安装由 `cline` 发布的扩展。
+4. 如出现提示，请重新加载 Visual Studio Code。
 
 <img src="/images/cline/step-1.png" style={{ width: "100%", height: "auto"}}/>
 
-## Step 2: Initialize Cline in a Workspace
+## 第 2 步：在工作区中初始化 Cline {#step-2-initialize-cline-in-a-workspace}
 
-1. Open the project folder you want Cline to assist with.
-2. Launch the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and select `Cline: Initialize`.
-3. Select `OpenAI Compatible` API Provider.
-4. Input `https://api.suanliwadi.com/v1` to Base URL.
-5. Paste your **API Key** where generated in [**AGCloud Dashboard**](https://developer.suanliwadi.com).
-6. Input `Model ID` you want to use. See all models in `https://api.suanliwadi.com/v1/models`
+1. 打开你希望 Cline 协助处理的项目文件夹。
+2. 打开命令面板（`Ctrl+Shift+P` / `Cmd+Shift+P`），选择 `Cline: Initialize`。
+3. 选择 `OpenAI Compatible` API 提供商。
+4. 在 Base URL 中输入 `https://api.suanliwadi.com/v1`。
+5. 粘贴你在 [**AGCloud 控制台**](https://developer.suanliwadi.com) 生成的 **API Key**。
+6. 输入你想使用的 `Model ID`。所有可用模型请见 `https://api.suanliwadi.com/v1/models`
 
-<Note>Need additional models? Browse the catalog at https://api.suanliwadi.com/v1/models and update the `model` field accordingly.</Note>
+<Note>需要更多模型？请浏览 https://api.suanliwadi.com/v1/models 中的模型目录，并相应更新 `model` 字段。</Note>
 
 <img src="/images/cline/step-2.png" style={{ width: "100%", height: "auto"}}/>
 
 
-## Step 3: Start Chat
-1. **Plan** mode: Only inputting the analysis and solution, along with the specific implementation steps, is allowed; it cannot help you modify the files.
-2. **Act** mode(**Recommended**): It can directly help you create, modify, delete files, execute terminal command like `npm install` etc.
+## 第 3 步：开始聊天 {#step-3-start-chat}
+1. **规划（Plan）模式**：仅允许输出分析和解决方案以及具体实施步骤，不能协助你修改文件。
+2. **执行（Act）模式（推荐）**：可以直接协助你创建、修改和删除文件，执行 `npm install` 等终端命令。
 
 <img src="/images/cline/step-3.png" style={{ width: "100%", height: "auto"}}/>
 

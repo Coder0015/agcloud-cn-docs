@@ -1,0 +1,60 @@
+---
+title: "Chat"
+api: "POST /v1/chat/completions"
+description: "Create an chat message"
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { OpenAIApiResponse } from "/en/snippets/openai/openAI-api-response.jsx"
+import { OpenAIChatRequest } from "/en/snippets/openai/openAI-chat-request.jsx"
+import OpenAIChatParameters from "/en/snippets/openai/openAI-chat-parameters.mdx"
+
+<AuthorizationHeader />
+
+<OpenAIChatRequest model="gpt-5.2-codex"/>
+
+<OpenAIApiResponse successJson={`{
+    "choices": [
+        {
+            "content_filter_results": {},
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+                "annotations": [],
+                "content": "你好！有什么可以帮助您的吗？",
+                "refusal": null,
+                "role": "assistant"
+            }
+        }
+    ],
+    "created": 1772531821,
+    "id": "chatcmpl-DFGmrLm5XfAElt3sLtzdaKCVudi0g",
+    "model": "gpt-5.2-codex",
+    "object": "chat.completion",
+    "prompt_filter_results": [
+        {
+            "prompt_index": 0,
+            "content_filter_results": {}
+        }
+    ],
+    "system_fingerprint": null,
+    "usage": {
+        "completion_tokens": 27,
+        "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens": 7,
+        "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+        },
+        "total_tokens": 34
+    }
+}`} />
+
+<OpenAIChatParameters />

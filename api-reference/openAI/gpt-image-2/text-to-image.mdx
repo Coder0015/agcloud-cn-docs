@@ -1,5 +1,5 @@
 ---
-title: "Text to Image"
+title: "图像生成"
 api: "POST /v1/images/generations"
 mode: "wide"
 ---
@@ -9,9 +9,9 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
 
 <AuthorizationHeader />
 
-Generate images from a text prompt using `gpt-image-2`. Send a JSON request to `https://api.suanliwadi.com/v1/images/generations`.
+使用 `gpt-image-2` 根据文本提示词生成图像。向 `https://api.suanliwadi.com/v1/images/generations` 发送 JSON 请求。
 
-## Request Examples
+## 请求示例 {#request-examples}
 
 <CodeGroup>
 
@@ -217,32 +217,32 @@ Console.WriteLine(await response.Content.ReadAsStringAsync());
         }
 }`}/>
 
-The success response is illustrative; replace the Base64 placeholder with actual image data before decoding. OpenAI GPT Image responses use `data[].b64_json`, not image URLs. Do not send `response_format` or `style`; describe the desired style in `prompt`.
+成功响应仅为示例；解码前请将 Base64 占位符替换为实际图像数据。OpenAI GPT Image 响应使用 `data[].b64_json`，而不是图像 URL。请勿发送 `response_format` 或 `style`；请在 `prompt` 中描述所需的样式。
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `model` | string | ✅ | - | Use `gpt-image-2`. |
-| `prompt` | string | ✅ | - | Image description; maximum 32,000 characters. |
-| `n` | integer | - | 1 | Image count, 1–10. |
-| `size` | string | - | `auto` | `auto` or `WIDTHxHEIGHT`; see constraints below. |
-| `quality` | string | - | `auto` | `auto`, `low`, `medium`, or `high`. |
-| `background` | string | - | `auto` | `auto`, `opaque`, or `transparent` (preview for GPT Image 2). Transparency requires PNG or WebP. |
-| `moderation` | string | - | `auto` | `auto` or `low` (less restrictive filtering). |
-| `output_format` | string | - | `png` | `png`, `jpeg`, or `webp`. |
-| `output_compression` | integer | - | 100 | 0–100; JPEG/WebP only. |
-| `stream` | boolean | - | `false` | Enable server-sent events (SSE). |
-| `partial_images` | integer | - | - | 0–3 previews when streaming; 0 returns only the final image. |
-| `safety_identifier` | string | - | - | Hashed end-user identifier; maximum 128 characters. |
-| `user` | string | - | - | Deprecated fallback for `safety_identifier`. |
+| `model` | string | ✅ | - | 使用 `gpt-image-2`。 |
+| `prompt` | string | ✅ | - | 图像描述；最多 32,000 个字符。 |
+| `n` | integer | - | 1 | 图像数量，1–10。 |
+| `size` | string | - | `auto` | `auto` 或 `WIDTHxHEIGHT`；请参阅下方的约束条件。 |
+| `quality` | string | - | `auto` | `auto`、`low`、`medium` 或 `high`。 |
+| `background` | string | - | `auto` | `auto`、`opaque` 或 `transparent`（GPT Image 2 的预览功能）。透明背景要求 PNG 或 WebP。 |
+| `moderation` | string | - | `auto` | `auto` 或 `low`（过滤更宽松）。 |
+| `output_format` | string | - | `png` | `png`、`jpeg` 或 `webp`。 |
+| `output_compression` | integer | - | 100 | 0–100；仅限 JPEG/WebP。 |
+| `stream` | boolean | - | `false` | 启用服务器发送事件（SSE）。 |
+| `partial_images` | integer | - | - | 流式传输时返回 0–3 张预览图像；0 表示仅返回最终图像。 |
+| `safety_identifier` | string | - | - | 经过哈希处理的最终用户标识符；最多 128 个字符。 |
+| `user` | string | - | - | `safety_identifier` 的已弃用回退字段。 |
 
-These fields follow the [OpenAI Create image reference](https://developers.openai.com/api/reference/resources/images/methods/generate).
+这些字段遵循 [OpenAI 创建图像参考文档](https://developers.openai.com/api/reference/resources/images/methods/generate)。
 
-### Size and streaming notes
+### 尺寸与流式传输说明 {#size-and-streaming-notes}
 
-For `gpt-image-2`, both dimensions must be multiples of 16, each at most 3840 pixels. The longer edge must not exceed three times the shorter edge, and total pixels must be between 655,360 and 8,294,400. Examples include `1024x1024`, `1536x1024`, `1024x1536`, and `1536x864`. Resolutions above `2560x1440` are experimental.
+对于 `gpt-image-2`，宽和高都必须是 16 的倍数，且各不超过 3840 像素。较长边不得超过较短边的三倍，总像素数必须在 655,360 到 8,294,400 之间。示例包括 `1024x1024`、`1536x1024`、`1024x1536` 和 `1536x864`。高于 `2560x1440` 的分辨率属于实验性功能。
 
-With `stream: true`, consume SSE events instead of parsing a single JSON response. Partial images use `image_generation.partial_image`; the final image uses `image_generation.completed`. Image bytes are Base64-encoded in `b64_json`. Fewer previews than requested may arrive if generation completes early; each preview adds 100 image output tokens.
+启用 `stream: true` 时，应消费 SSE 事件，而不是解析单个 JSON 响应。部分图像使用 `image_generation.partial_image`；最终图像使用 `image_generation.completed`。图像字节以 Base64 编码存储在 `b64_json` 中。如果生成提前完成，实际收到的预览图像可能少于请求数量；每张预览图像会增加 100 个图像输出 token。
 
-See the [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for sizing and streaming details.
+有关尺寸设置和流式传输的详细信息，请参阅 [OpenAI 图像生成指南](https://developers.openai.com/api/docs/guides/image-generation)。

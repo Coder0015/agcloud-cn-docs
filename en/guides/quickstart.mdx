@@ -1,0 +1,99 @@
+---
+title: "Quickstart"
+description: "Start using AGCloud API in under 5 minutes"
+icon: "hourglass-start"
+---
+
+import { ClaudeChat } from "/en/snippets/claude/claude-chat.jsx"
+
+## Get Your API Key First
+
+First, sign up for an account and get your API key from the [**AGCloud Dashboard**](https://developer.suanliwadi.com/signup).
+
+<Danger>
+  Do not show your API Key to anybody! Otherwise your account will be at risk.
+</Danger>
+
+## Make Your First Request
+
+Here’s how to make your first API call using different programming languages:
+
+<ClaudeChat />
+
+## Response Format
+
+You’ll receive a JSON response like:
+
+```json
+{
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_bdrk_01LZo848oHddNScrKvWF5F2w",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+        {
+            "type": "text",
+            "text": "你好！😊\n有什么我可以帮助你的吗？"
+        }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 102
+    }
+}
+```
+
+## Next Step
+
+<CardGroup cols={2}>
+  <Card color="#1a2ac4" icon="microchip-ai" title="Explore Claude APIs">
+    Learn about  claude-haiku-4-5-20251001 and other Anthropic AI models
+  </Card>
+  <Card color="#1a2ac4" icon="input-text" title="Try Text Generation">
+    Create text using claude-haiku-4-5-20251001
+  </Card>
+  <Card color="#1a2ac4" icon="video-plus" title="Generate Videos">
+    Create interesting videos with Sora
+  </Card>
+  <Card color="#1a2ac4" icon="user-robot" title="Use Claude API">
+    Access Anthropic Claude's advanced capabilities
+  </Card>
+</CardGroup>
+
+## Common Use Cases
+
+### **Chat Completion**
+
+Build conversational AI applications with context-aware responses.
+
+### **Image Generation**
+
+Create unique images from text descriptions for marketing, design, or creative projects.
+
+### **Video Synthesis**
+
+Generate video content for social media, advertising, or educational purposes.
+
+### **Audio Processing**
+
+Transcribe audio files or convert text to natural-sounding speech.
+
+## **Rate Limits & Pricing**
+
+<Note>
+  Rate limits and pricing vary by model and subscription tier. Check your [**Dashboard**](https://developer.suanliwadi.com) for details specific to your account.
+</Note>
+
+## Need Help?
+
+- Check out our [**API Reference**](/en/api-reference) for detailed endpoint documentation
+- Visit our  **API document** to find resolution
+- Contact AGCloud support through the [customer dashboard](https://developer.suanliwadi.com) for assistance.

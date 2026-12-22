@@ -3,141 +3,141 @@ title: "Codex"
 icon: "message-code"
 ---
 
-Installation, configuration and usage guide - Support for direct API connection in China
+安装、配置与使用指南——支持在中国境内直连 API
 
-# OpenAI Codex CLI Complete Tutorial
+# OpenAI Codex CLI 完整教程 {#openai-codex-cli-complete-tutorial}
 
-[**Codex**](https://openai.com/index/openai-codex/) is an AI coding assistant developed by OpenAI. It helps developers write, debug, and improve code using natural language instructions.
+[**Codex**](https://openai.com/index/openai-codex/) 是 OpenAI 开发的一款 AI 编程助手。它帮助开发者使用自然语言指令编写、调试和改进代码。
 
 <Note>
-  **📖 Contents Covered:**
+  **📖 本指南涵盖以下内容：**
 
-  This guide explains how to install and set up the [**OpenAI Codex CLI**](https://openai.com/index/openai-codex/) using the [**AGCloud Aggregation API**](https://developer.suanliwadi.com), enabling direct usage in China without the need for a proxy. It supports Windows, Linux, and macOS, and can be integrated with third-party IDEs like VS Code.
+  本指南介绍如何使用 [**OpenAI Codex CLI**](https://openai.com/index/openai-codex/) 搭配 [**AGCloud 聚合 API**](https://developer.suanliwadi.com) 完成安装和配置，让你无需代理即可在中国境内直接使用。它支持 Windows、Linux 和 macOS，并可与 VS Code 等第三方 IDE 集成。
 </Note>
 
-## 1. Codex CLI Introduction and System Requirements
+## 1. Codex CLI 简介与系统要求 {#1-codex-cli-introduction-and-system-requirements}
 
-> [**Codex AI**](https://openai.com/index/openai-codex/) is an AI-powered coding assistant developed by OpenAI. It can understand natural language instructions and help developers with software tasks such as writing code, fixing bugs, refactoring, and generating pull requests. Codex works across tools like terminals, IDEs, and web interfaces, and is designed to make software development faster and more efficient by acting as an intelligent partner that can read and modify your codebase in context.
+> [**Codex AI**](https://openai.com/index/openai-codex/) 是 OpenAI 开发的一款由 AI 驱动的编程助手。它能够理解自然语言指令，帮助开发者完成编写代码、修复缺陷、重构以及生成拉取请求（Pull Request）等软件任务。Codex 可运行在终端、IDE 和网页界面等不同工具中，它就像一位能够结合上下文读取和修改代码库的智能伙伴，旨在让软件开发更快速、更高效。
 
-### **System Requirements**
+### **系统要求** {#system-requirements}
 
-| **Item**                     | **Requirement**                                                                                                         |
+| **项目**                     | **要求**                                                                                                         |
 | :--------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| Officially Supported Systems | macOS and Linux (Recommended)                                                                                           |
-| Windows Users                | Strongly recommend using [**Windows Subsystem for Linux (WSL)**](https://learn.microsoft.com/en-us/windows/wsl/install) |
-| Node.js Version              | Node.js 18+ (Required)                                                                                                  |
-| npm Version                  | npm 10 or higher                                                                                                        |
+| 官方支持的系统 | macOS 和 Linux（推荐）                                                                                           |
+| Windows 用户                | 强烈建议使用 [**适用于 Linux 的 Windows 子系统（WSL）**](https://learn.microsoft.com/en-us/windows/wsl/install) |
+| Node.js 版本              | Node.js 18+（必需）                                                                                                  |
+| npm 版本                  | npm 10 或更高版本                                                                                                        |
 
-## 2.  Codex CLI Installation
+## 2. Codex CLI 安装 {#2--codex-cli-installation}
 
-### 2.1 Linux(Ubuntu) Installation
+### 2.1 Linux（Ubuntu）安装 {#21-linuxubuntu-installation}
 
-**Step 1: Update System Packages**
+**第 1 步：更新系统软件包**
 
 ```shellscript
 sudo apt update && sudo apt upgrade -y
 ```
 
-**Step 2: Add NodeSource Repository (Node.js 22)**
+**第 2 步：添加 NodeSource 软件源（Node.js 22）**
 
-Visit [**Node.js official website**](https://nodejs.org/) for the latest version information.
+访问 [**Node.js 官方网站**](https://nodejs.org/) 获取最新版本信息。
 
 ```shellscript
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 ```
 
-**Step 3: Install Node.js and npm**
+**第 3 步：安装 Node.js 和 npm**
 
 ```shellscript
 sudo apt install nodejs -y
 ```
 
-**Step 4: Verify Installation**
+**第 4 步：验证安装**
 
 ```shellscript
 node --version  # Should display v22.x.x
 npm --version   # Should display 10.x.x or higher
 ```
 
-**Step 5: Install Codex CLI**
+**第 5 步：安装 Codex CLI**
 
-Install Codex CLI globally via npm:
+通过 npm 全局安装 Codex CLI：
 
 ```shellscript
 sudo npm install -g @openai/codex@latest
 ```
 
-**Step 6: Verify Installation**
+**第 6 步：验证安装**
 
 ```shellscript
 codex --version  # Should display version number, e.g., 0.40.0
 ```
 
 <Check>
-  **🎉 Congratulations! Codex CLI installation is complete!**
+  **🎉 恭喜！Codex CLI 安装完成！**
 </Check>
 
-### 2.2 macOS Installation
+### 2.2 macOS 安装 {#22-macos-installation}
 
-macOS users are recommended to use [**Homebrew**](https://brew.sh/) for installation:
+建议 macOS 用户使用 [**Homebrew**](https://brew.sh/) 进行安装：
 
-**1. Install Homebrew**
+**1. 安装 Homebrew**
 
 ```shellscript
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-**2. Install Node.js**
+**2. 安装 Node.js**
 
 ```shellscript
 brew install node
 ```
 
-**3. Install Codex CLI**
+**3. 安装 Codex CLI**
 
 ```shellscript
 npm install -g @openai/codex@latest
 ```
 
-### 2.3 Windows (WSL) Installation
+### 2.3 Windows（WSL）安装 {#23-windows-wsl-installation}
 
-Windows users need to install WSL first, then follow the Ubuntu installation steps.
+Windows 用户需要先安装 WSL，然后按照 Ubuntu 的安装步骤操作。
 
-**1. Install WSL**
+**1. 安装 WSL**
 
-Open PowerShell as administrator and run:
+以管理员身份打开 PowerShell 并运行：
 
 ```shellscript
 wsl --install
 ```
 
-For detailed instructions, refer to [**Microsoft WSL Installation Documentation**](https://learn.microsoft.com/en-us/windows/wsl/install)
+详细说明请参阅 [**Microsoft WSL 安装文档**](https://learn.microsoft.com/en-us/windows/wsl/install)
 
-**2. Continue After Restarting**
+**2. 重启后继续**
 
-After restarting, follow the Ubuntu installation steps above to complete Codex CLI installation.
+重启后，按照上方的 Ubuntu 安装步骤完成 Codex CLI 安装。
 
-## 3. Codex CLI Configuration Tutorial
+## 3. Codex CLI 配置教程 {#3-codex-cli-configuration-tutorial}
 
-### 1. Get You API Key
+### 1. 获取 API Key {#1-get-you-api-key}
 
 <Tip>
-  \*\*Recommended: Use AGCloud Aggregation API (Direct Connection in China)\*\*Visit [**https://developer.suanliwadi.com**](https://developer.suanliwadi.com) to get API Key
+  **推荐：使用 AGCloud 聚合 API（中国境内直连）**，访问 [**https://developer.suanliwadi.com**](https://developer.suanliwadi.com) 获取 API Key
 
-  - ✅ Direct connection in China, no proxy needed
-  - ✅ Supports multiple OpenAI models
-  - ✅ Affordable pricing, pay-as-you-go
+  - ✅ 在中国境内直连，无需代理
+  - ✅ 支持多款 OpenAI 模型
+  - ✅ 价格实惠，按量付费
 </Tip>
 
-**2. Temporary Configuration (Valid for Current Session)**
+**2. 临时配置（仅对当前会话有效）**
 
 ```shellscript
 export OPEN_API_KEY="<YOUR_API_KEY>"
 ```
 
-**3. Permanent Configuration (Recommended)**
+**3. 永久配置（推荐）**
 
-Edit shell configuration file:
+编辑 Shell 配置文件：
 
 ```shellscript
 # Check your shell
@@ -151,13 +151,13 @@ nano ~/.bashrc
 nano ~/.zshrc
 ```
 
-Add the following content:
+添加以下内容：
 
 ```shellscript
 export OPEN_API_KEY="<YOUR_API_KEY>"
 ```
 
-Make configuration effective:
+使配置生效：
 
 ```shellscript
 # bash users
@@ -167,12 +167,12 @@ source ~/.bashrc
 source ~/.zshrc
 ```
 
-### Windows Environment Variables & Model Configuration
+### Windows 环境变量与模型配置 {#windows-environment-variables--model-configuration}
 
-#### PowerShell Environment Variables
+#### PowerShell 环境变量 {#powershell-environment-variables}
 
 <Note>
-  Run the following commands in PowerShell. To persist them, add the same lines to `$PROFILE` or set them through **System Properties → Environment Variables**.
+  在 PowerShell 中运行以下命令。如需持久保存，请将相同的行添加到 `$PROFILE`，或通过 **系统属性 → 环境变量** 进行设置。
 </Note>
 
 ```powershell
@@ -181,16 +181,16 @@ $env:CODEX_DEFAULT_MODEL = "gpt-5-codex"
 $env:CODEX_BACKUP_MODEL = "gpt-4.1"
 ```
 
-#### Reload Your Profile
+#### 重新加载配置文件 {#reload-your-profile}
 
 ```powershell
 # Restart PowerShell or reload your profile manually
 . $PROFILE
 ```
 
-#### Configure Models in config.toml
+#### 在 config.toml 中配置模型 {#configure-models-in-configtoml}
 
-On Windows, the Codex CLI config file lives at `C:\Users\<USERNAME>\.codex\config.toml`. Use it to persist your model choices and AGCloud endpoint:
+在 Windows 上，Codex CLI 的配置文件位于 `C:\Users\<USERNAME>\.codex\config.toml`。你可以通过它持久保存模型选择和 AGCloud 端点配置：
 
 ```toml
 model = "gpt-5-codex"
@@ -208,26 +208,26 @@ wire_api = "responses"
 ```
 
 <Tip>
-  Need different models per task? Set `CODEX_DEFAULT_MODEL` (primary) and `CODEX_BACKUP_MODEL` (fallback) as environment variables, then reference them inside `config.toml` using `${CODEX_DEFAULT_MODEL}` syntax where supported.
+  需要为不同任务使用不同模型？将 `CODEX_DEFAULT_MODEL`（主模型）和 `CODEX_BACKUP_MODEL`（备用模型）设置为环境变量，然后在支持的位置于 `config.toml` 中使用 `${CODEX_DEFAULT_MODEL}` 语法引用它们。
 </Tip>
 
-### Configure config.toml
+### 配置 config.toml {#configure-configtoml}
 
-Default configuration file path:`~/.codex/config.toml`
+默认配置文件路径：`~/.codex/config.toml`
 
-Official configuration documentation:[**Codex Configuration Documentation**](https://github.com/openai/openai-codex/blob/main/docs/configuration.md)
+官方配置文档：[**Codex 配置文档**](https://github.com/openai/openai-codex/blob/main/docs/configuration.md)
 
 <Note>
-  **Configuration Explanation:**
+  **配置说明：**
 
-  - `model`: Model name to use (e.g., gpt-4, gpt-3.5-turbo, etc.)
-  - `model_provider`: Model provider configuration
-  - `base_url`: API base address (using AGCloud Aggregation API)
-  - `env_key`: Environment variable name
-  - `wire_api`: API type (chat or completions)
+  - `model`：要使用的模型名称（例如 gpt-4、gpt-3.5-turbo 等）
+  - `model_provider`：模型提供商配置
+  - `base_url`：API 基础地址（使用 AGCloud 聚合 API）
+  - `env_key`：环境变量名称
+  - `wire_api`：API 类型（chat 或 completions）
 </Note>
 
-**Basic Configuration Options**
+**基础配置选项**
 
 ```toml
 model = "gpt-5-codex"
@@ -248,28 +248,28 @@ theme = "dark"  # or "light"
 show_token_count = true
 ```
 
-**VS Code Integration**
+**VS Code 集成**
 
-For third-party IDEs (such as [**VS Code**](https://code.visualstudio.com/)), you need to install the corresponding Codex plugin.
+对于第三方 IDE（例如 [**VS Code**](https://code.visualstudio.com/)），你需要安装相应的 Codex 插件。
 
-**Installation Steps**
+**安装步骤**
 
-1. Search for “OpenAI Codex” in VS Code extension store
-2. Install the official extension
-3. Configure Codex CLI path in settings
-4. Configure API Key (using the environment variable above)
+1. 在 VS Code 扩展商店中搜索“OpenAI Codex”
+2. 安装官方扩展
+3. 在设置中配置 Codex CLI 路径
+4. 配置 API Key（使用上文的环境变量）
 
-### Other IDE Support
+### 其他 IDE 支持 {#other-ide-support}
 
-| **IDE**          | **Support Status** | **Description**             |
+| **IDE**          | **支持状态** | **说明**             |
 | :--------------- | :----------------- | :-------------------------- |
-| VS Code          | Official Support   | Full plugin support         |
-| JetBrains Series | Community Support  | Integrated through terminal |
-| Vim/Neovim       | Community Support  | Supported through plugins   |
+| VS Code          | 官方支持   | 提供完整的插件支持         |
+| JetBrains 系列 | 社区支持  | 通过终端集成 |
+| Vim/Neovim       | 社区支持  | 通过插件支持   |
 
-## 5. Getting Started with Codex CLI
+## 5. Codex CLI 快速上手 {#5-getting-started-with-codex-cli}
 
-### Initialize Project
+### 初始化项目 {#initialize-project}
 
 ```shellscript
 # Navigate to project directory
@@ -279,27 +279,27 @@ cd /path/to/your/project
 codex
 ```
 
-**Common Command Examples**
+**常用命令示例**
 
-**1. Basic Prompt**
+**1. 基础提示词**
 
 ```shellscript
 codex "Fix this bug: add error handling at line 42 in main.py"
 ```
 
-**2. Specify Model**
+**2. 指定模型**
 
 ```shellscript
 codex -m gpt-4 "Build a simple web server"
 ```
 
-**3. Specify Operation Mode**
+**3. 指定运行模式**
 
 ```shellscript
 codex --mode full-auto "Deploy ML model to Vercel"
 ```
 
-**4. Interactive Mode**
+**4. 交互模式**
 
 ```shellscript
 # Start interactive session
@@ -311,58 +311,58 @@ codex
 > Optimize performance
 ```
 
-| **Command**         | **Function Description**   |
+| **命令**         | **功能说明**   |
 | :------------------ | :------------------------- |
-| `/help`             | Display help information   |
-| `/exit` or `Ctrl+C` | Exit Codex                 |
-| `/clear`            | Clear conversation history |
-| `/config`           | View current configuration |
-| `/model <name>`     | Switch model               |
-| `/tokens`           | View token usage           |
+| `/help`             | 显示帮助信息   |
+| `/exit` 或 `Ctrl+C` | 退出 Codex                 |
+| `/clear`            | 清空对话历史 |
+| `/config`           | 查看当前配置 |
+| `/model <name>`     | 切换模型               |
+| `/tokens`           | 查看 Token 用量           |
 
-### Usage Scenario Examples
+### 使用场景示例 {#usage-scenario-examples}
 
-**Scenario 1: Code Generation**
+**场景 1：代码生成**
 
 ```shellscript
 codex "Create a Python function to calculate the nth Fibonacci number"
 ```
 
-**Scenario 2: Code Review**
+**场景 2：代码审查**
 
 ```shellscript
 codex "Review auth.js file and find potential security issues"
 ```
 
-**Scenario 3: Bug Fixing**
+**场景 3：修复缺陷**
 
 ```shellscript
 codex "Fix memory leak issue in app.py"
 ```
 
-**Scenario 4: Test Generation**
+**场景 4：测试生成**
 
 ```shellscript
 codex "Generate complete unit tests for user_service.py"
 ```
 
-**Scenario 5: Documentation Generation**
+**场景 5：文档生成**
 
 ```shellscript
 codex "Generate API documentation for the entire project"
 ```
 
-## 6. Troubleshooting and Common Issues
+## 6. 故障排查与常见问题 {#6-troubleshooting-and-common-issues}
 
-### **Common Issue Solutions**
+### **常见问题解决方案** {#common-issue-solutions}
 
-**1. Permission Issues**
+**1. 权限问题**
 
 <Warning>
-  Encountering permission error “EACCES: permission denied”
+  遇到权限错误“EACCES: permission denied”
 </Warning>
 
-**Solution:**
+**解决方案：**
 
 ```shellscript
 # Method 1: Use sudo
@@ -375,13 +375,13 @@ echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-**2. Node Version Issues**
+**2. Node.js 版本问题**
 
 <Warning>
-  Node.js version lower than 22.
+  Node.js 版本低于 22。
 </Warning>
 
-**Solution:**
+**解决方案：**
 
 ```shellscript
 # Use nvm to manage Node.js versions
@@ -390,26 +390,26 @@ nvm install 22
 nvm use 22
 ```
 
-**3. Network Connection Issues**
+**3. 网络连接问题**
 
 <Warning>
-  Cannot connect to API.
+  无法连接到 API。
 </Warning>
 
-**Solution:**
+**解决方案：**
 
-- Confirm API Key is configured correctly
-- Check if `base_url` configuration is correct
-- Use [**AGCloud**](https://api.suanliwadi.com) to ensure direct connection in China
-- Verify network connection: `curl https://api.suanliwadi.com/v1/models`
+- 确认 API Key 配置正确
+- 检查 `base_url` 配置是否正确
+- 使用 [**AGCloud**](https://api.suanliwadi.com) 确保在中国境内直连
+- 验证网络连接：`curl https://api.suanliwadi.com/v1/models`
 
-**4. Invalid API Key**
+**4. API Key 无效**
 
 <Warning>
-  “Invalid API Key” error
+  出现“Invalid API Key”错误
 </Warning>
 
-**Solution:**
+**解决方案：**
 
 ```shellscript
 # Check environment variable
@@ -422,13 +422,13 @@ export OPEN_API_KEY="<YOUR_API_KEY>"
 codex --help
 ```
 
-**5.Model configuration missing**
+**5. 模型配置缺失**
 
 <Warning>
-  Unexpected status 404 Not Found: Model configuration missing.
+  出现意外状态 404 Not Found：模型配置缺失。
 </Warning>
 
-**Solution:** See: **https://api.suanliwadi.com/v1/models** listed models whether contain the model that you choosed. And then:
+**解决方案：**访问 **https://api.suanliwadi.com/v1/models**，查看返回的模型列表中是否包含你选择的模型。然后执行：
 
 ```shellscript
 # Select specific model in terminal
@@ -438,7 +438,7 @@ codex --model gpt-5-codex
 /model
 ```
 
-### **Verify Configuration**
+### **验证配置** {#verify-configuration}
 
 ```shellscript
 # Check environment variable
@@ -457,9 +457,9 @@ codex --version
 cat ~/.codex/config.toml
 ```
 
-### Debug Mode
+### 调试模式 {#debug-mode}
 
-Enable verbose log output to help diagnose issues:
+启用详细日志输出，以帮助诊断问题：
 
 ```shellscript
 # Enable debug mode
@@ -472,11 +472,11 @@ tail -f ~/.codex/logs/codex.log
 
 ---
 
-### **7. Advanced Usage Tips**
+### **7. 高级使用技巧** {#7-advanced-usage-tips}
 
-**1. Custom Prompt Templates**
+**1. 自定义提示词模板**
 
-Create commonly used prompt templates to improve efficiency:
+创建常用提示词模板，以提高效率：
 
 ```shellscript
 # ~/.codex/templates/review.txt
@@ -490,7 +490,7 @@ Please review the following code, focusing on:
 codex --template review.txt file.py
 ```
 
-**2. Batch Processing**
+**2. 批量处理**
 
 ```shellscript
 # Batch process multiple files
@@ -499,7 +499,7 @@ for file in src/*.py; do
 done
 ```
 
-**3. Git Integration**
+**3. Git 集成**
 
 ```shellscript
 # Review uncommitted changes
@@ -509,9 +509,9 @@ git diff | codex "Review these code changes"
 git diff --cached | codex "Generate a clear commit message"
 ```
 
-**4. Configure Aliases**
+**4. 配置别名**
 
-Add aliases in `~/.bashrc` or `~/.zshrc`:
+在 `~/.bashrc` 或 `~/.zshrc` 中添加别名：
 
 ```shellscript
 alias cdx="codex"
@@ -520,57 +520,57 @@ alias cdx-test="codex --mode test"
 alias cdx-doc="codex --mode documentation"
 ```
 
-## 8. Best Practice Recommendations
+## 8. 最佳实践建议 {#8-best-practice-recommendations}
 
-| **Recommendation**     | **Description**                                                                                        |
+| **建议**     | **说明**                                                                                        |
 | :--------------------- | :----------------------------------------------------------------------------------------------------- |
-| Clear Prompts          | Provide clear, specific instructions, explaining expected output format and requirements               |
-| Context Information    | Provide sufficient context, such as project tech stack, coding standards, etc.                         |
-| Iterative Optimization | Gradually improve code through multiple rounds of dialogue, rather than expecting perfection in one go |
-| Code Review            | Always review AI-generated code to ensure it meets project standards                                   |
-| Version Control        | Use Git to track changes for easy rollback and comparison                                              |
-| Security Awareness     | Don’t send sensitive information (keys, passwords, etc.) to AI                                         |
-| Cost Control           | Monitor token usage to avoid unnecessary API calls                                                     |
+| 清晰的提示词          | 提供清晰、具体的指令，说明预期的输出格式和要求               |
+| 上下文信息    | 提供充分的上下文，例如项目技术栈、编码规范等                         |
+| 迭代优化 | 通过多轮对话逐步改进代码，而不是期望一次就达到完美 |
+| 代码审查            | 始终审查 AI 生成的代码，确保其符合项目规范                                   |
+| 版本控制        | 使用 Git 跟踪变更，便于回滚和对比                                              |
+| 安全意识     | 不要向 AI 发送敏感信息（密钥、密码等）                                         |
+| 成本控制           | 监控 Token 用量，避免不必要的 API 调用                                                     |
 
-## 9. Resource Links
+## 9. 相关资源链接 {#9-resource-links}
 
-**9.1 Official Resources**
+**9.1 官方资源**
 
-- [**OpenAI Official Website**](https://openai.com/)
-- [**Codex CLI GitHub Repository**](https://github.com/openai/openai-codex)
-- [**OpenAI API Documentation**](https://platform.openai.com/docs)
-- [**OpenAI Community Forum**](https://community.openai.com/)
+- [**OpenAI 官方网站**](https://openai.com/)
+- [**Codex CLI GitHub 仓库**](https://github.com/openai/openai-codex)
+- [**OpenAI API 文档**](https://platform.openai.com/docs)
+- [**OpenAI 社区论坛**](https://community.openai.com/)
 
-**9.2 Third-Party Resources**
+**9.2 第三方资源**
 
-- [**AGCloud - Direct Connection API Service in China**](https://api.suanliwadi.com/)
-- [**Node.js Official Website**](https://nodejs.org/)
-- [**Windows WSL Documentation**](https://learn.microsoft.com/en-us/windows/wsl/)
+- [**AGCloud——中国境内直连 API 服务**](https://api.suanliwadi.com/)
+- [**Node.js 官方网站**](https://nodejs.org/)
+- [**Windows WSL 文档**](https://learn.microsoft.com/en-us/windows/wsl/)
 - [**Visual Studio Code**](https://code.visualstudio.com/)
 
-## Summary
+## 总结 {#summary}
 
 <Tip>
-  **Through this guide, you have successfully:**
+  **通过本指南，你已经成功：**
 
-  - ✅ Understood basic concepts and features of OpenAI Codex CLI
-  - ✅ Installed Codex CLI on Linux/macOS/Windows systems
-  - ✅ Configured AGCloud Aggregation API (direct connection in China)
-  - ✅ Mastered basic usage methods and common commands
-  - ✅ Understood IDE integration methods
-  - ✅ Learned troubleshooting and problem solving
-  - ✅ Mastered advanced usage tips and best practices
+  - ✅ 了解了 OpenAI Codex CLI 的基本概念和功能
+  - ✅ 在 Linux/macOS/Windows 系统上安装了 Codex CLI
+  - ✅ 配置了 AGCloud 聚合 API（中国境内直连）
+  - ✅ 掌握了基本使用方法和常用命令
+  - ✅ 了解了 IDE 集成方式
+  - ✅ 学会了故障排查和问题解决方法
+  - ✅ 掌握了高级使用技巧和最佳实践
 
-  **🚀 You can now start enjoying the efficient coding experience brought by Codex CLI!**
+  **🚀 现在，你可以开始享受 Codex CLI 带来的高效编程体验了！**
 </Tip>
 
-### Need Help?
+### 需要帮助？ {#need-help}
 
-If you encounter problems during use:
+如果你在使用过程中遇到问题：
 
-- Check [**GitHub Issues**](https://github.com/openai/openai-codex/issues)
-- Visit [**OpenAI Community**](https://community.openai.com/)
-- Refer to [**Official Documentation**](https://platform.openai.com/docs)
-- © 2025 OpenAI Codex CLI Tutorial | Complete Installation Configuration Guide
-- Thank you for using Codex CLI - Let AI be your programming assistant
-- Recommended to use [**AGCloud**](https://api.suanliwadi.com) for stable direct connection API service in China
+- 查看 [**GitHub Issues**](https://github.com/openai/openai-codex/issues)
+- 访问 [**OpenAI 社区**](https://community.openai.com/)
+- 参阅 [**官方文档**](https://platform.openai.com/docs)
+- © 2025 OpenAI Codex CLI 教程 | 完整安装配置指南
+- 感谢你使用 Codex CLI - 让 AI 成为你的编程助手
+- 推荐使用 [**AGCloud**](https://api.suanliwadi.com)，在中国境内享受稳定的 API 直连服务

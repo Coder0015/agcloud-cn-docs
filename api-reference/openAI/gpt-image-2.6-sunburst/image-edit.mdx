@@ -1,5 +1,5 @@
 ---
-title: "Image Edit"
+title: "图像编辑"
 api: "POST /v1/images/edits"
 mode: "wide"
 ---
@@ -9,9 +9,9 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
 
 <AuthorizationHeader />
 
-Edit images using `gpt-image-2.6-sunburst`. The multipart examples match the existing gateway upload convention; the path is `/v1/images/edits` (plural `images`).
+使用 `gpt-image-2.6-sunburst` 编辑图像。multipart 示例遵循现有网关的上传约定；路径为 `/v1/images/edits`（`images` 为复数）。
 
-## Request Examples
+## 请求示例 {#request-examples}
 
 <CodeGroup>
 
@@ -231,7 +231,7 @@ Console.WriteLine(content);
 
 </CodeGroup>
 
-Use the boundary produced by the multipart encoder. Java explicitly constructs a matching boundary and body. Go, Java, PHP, and C# print the response JSON; decode `data[0].b64_json` to save the image, as shown in the Python and JavaScript examples.
+使用 multipart 编码器生成的分隔边界。Java 会显式构造匹配的边界和请求体。Go、Java、PHP 和 C# 会打印响应 JSON；解码 `data[0].b64_json` 以保存图像，如 Python 和 JavaScript 示例所示。
 
 
 <OpenAIApiResponse successJson={`{
@@ -256,36 +256,36 @@ Use the boundary produced by the multipart encoder. Java explicitly constructs a
         }
 }`}/>
 
-The success response is illustrative; replace the Base64 placeholder with actual image data before decoding. OpenAI GPT Image responses use `data[].b64_json`, not image URLs. Do not send `response_format` or `style`; describe the desired style in `prompt`.
+成功响应仅为示例；解码前请将 Base64 占位符替换为实际图像数据。OpenAI GPT Image 响应使用 `data[].b64_json`，而不是图像 URL。请勿发送 `response_format` 或 `style`；请在 `prompt` 中描述所需的样式。
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-See the [OpenAI edit reference](https://developers.openai.com/api/reference/resources/images/methods/edit). Checked November 12, 2026.
+请参阅 [OpenAI 编辑参考文档](https://developers.openai.com/api/reference/resources/images/methods/edit)。核对日期：2026 年 11 月 12 日。
 
-| Field | Type | Required | Default | Description |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| `model` | string | ✅ (select this model) | `gpt-image-2.5-sunburst` (upstream) | Explicitly set `gpt-image-2.6-sunburst`; omission selects a different upstream model. |
-| `prompt` | string | ✅ | - | 1–32,000 characters. |
-| `image[]` | file[] | ✅ (multipart) | - | Up to 16 input images; upload form used by this project. |
-| `mask` | file / object | - | - | Multipart file or JSON reference. Transparency indicates the editing region; match source dimensions and include an alpha channel. |
-| `images` | object[] | ✅ (JSON only) | - | 1–16 objects using `file_id` or `image_url` (URL or Base64 data URL). Do not combine with multipart fields. Gateway JSON-route support is not established by the template. |
-| `markup` | object | - | - | JSON image reference to a transparent PNG matching the first image after orientation. Mutually exclusive with `mask`. The 2.6 guide confirms support; the reference still names 2.5. Gateway passthrough must support the representation. |
-| `n` | integer | - | `1` | 1–10; default `1`. |
-| `size` | string | - | `auto` | default `auto`; standard sizes include `1024x1024`, `1536x1024`, `1024x1536`. |
-| `quality` | string | - | `auto` | `auto` (default), `low`, `medium`, `high`. |
-| `background` | string | - | `auto` | `auto` (default), `opaque`, `transparent`; transparency requires PNG/WebP. |
-| `output_format` | string | - | `png` | `png`, `jpeg`, `webp`, `gif`; SVG is listed in the schema but contradicted by the guide, so SVG editing is not promised. |
-| `output_compression` | integer | - | Not specified | 0–100; JPEG/WebP only. The edit reference does not declare a default. |
-| `moderation` | string | - | `auto` | `auto` (default) or `low`. |
-| `stream` | boolean | - | `false` | default `false`; consume SSE rather than a single JSON document when enabled. |
-| `partial_images` | integer | - | `0` | 0–3, default `0`; streaming previews may be fewer than requested. |
-| `safety_identifier` | string | - | - | privacy-preserving end-user identifier, at most 128 characters. |
-| `user` | string | - | - | deprecated fallback; prefer `safety_identifier`. |
-| `complexity` | string | - | `high` | `low`, `medium`, `high`; default `high`. Planning effort is separate from rendering `quality`. |
-| `frame_count` | integer | - | `9` | GIF only, integer 2–16, default `9`. |
-| `frame_duration_ms` | integer | - | `200` | GIF only, integer, default `200`. The guide specifies 20–2000 ms and 10 ms rounding; the reference specifies a minimum of 20 and an encoded delay cap, which is not a confirmed request maximum. Use the guide range. |
-| `svg` | object | - | - | optional author-selection object. Send only when SVG model selection is enabled; then supply `svg.model`. Optional `svg.reasoning.effort` uses the author's supported subset of `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Otherwise omit `svg`. |
+| `model` | string | ✅（选择此模型） | `gpt-image-2.5-sunburst`（上游） | 显式设置 `gpt-image-2.6-sunburst`；省略该字段会选择另一个上游模型。 |
+| `prompt` | string | ✅ | - | 1–32,000 个字符。 |
+| `image[]` | file[] | ✅（multipart） | - | 最多 16 张输入图像；本项目使用的上传表单。 |
+| `mask` | file / object | - | - | multipart 文件或 JSON 引用。透明区域指示编辑区域；须与源图像尺寸一致并包含 alpha 通道。 |
+| `images` | object[] | ✅（仅 JSON） | - | 1–16 个对象，使用 `file_id` 或 `image_url`（URL 或 Base64 Data URL）。请勿与 multipart 字段混用。模板未确认网关对 JSON 路由的支持。 |
+| `markup` | object | - | - | JSON 图像引用，指向对第一张图像进行方向校正后与之匹配的透明 PNG。与 `mask` 互斥。2.6 指南确认支持该字段；参考文档仍标注为 2.5。网关透传必须支持该表示形式。 |
+| `n` | integer | - | `1` | 1–10；默认值为 `1`。 |
+| `size` | string | - | `auto` | 默认值为 `auto`；标准尺寸包括 `1024x1024`、`1536x1024`、`1024x1536`。 |
+| `quality` | string | - | `auto` | `auto`（默认）、`low`、`medium`、`high`。 |
+| `background` | string | - | `auto` | `auto`（默认）、`opaque` 或 `transparent`；透明背景要求 PNG/WebP。 |
+| `output_format` | string | - | `png` | `png`、`jpeg`、`webp`、`gif`；模式中列出了 SVG，但指南与之矛盾，因此不保证支持 SVG 编辑。 |
+| `output_compression` | integer | - | 未指定 | 0–100；仅限 JPEG/WebP。编辑参考文档未声明默认值。 |
+| `moderation` | string | - | `auto` | `auto`（默认）或 `low`。 |
+| `stream` | boolean | - | `false` | 默认值为 `false`；启用时应消费 SSE，而不是单个 JSON 文档。 |
+| `partial_images` | integer | - | `0` | 0–3，默认值为 `0`；流式传输返回的预览图像可能少于请求的数量。 |
+| `safety_identifier` | string | - | - | 保护隐私的最终用户标识符，最多 128 个字符。 |
+| `user` | string | - | - | 已弃用的回退字段；请优先使用 `safety_identifier`。 |
+| `complexity` | string | - | `high` | `low`、`medium`、`high`；默认值为 `high`。规划强度与渲染 `quality` 相互独立。 |
+| `frame_count` | integer | - | `9` | 仅限 GIF，2–16 的整数，默认值为 `9`。 |
+| `frame_duration_ms` | integer | - | `200` | 仅限 GIF，整数，默认值为 `200`。指南规定为 20–2000 毫秒并以 10 毫秒取整；参考文档规定最小值为 20 并设有编码延迟上限，但该上限并非已确认的请求最大值。请使用指南中的范围。 |
+| `svg` | object | - | - | 可选的作者选择对象。仅在启用 SVG 模型选择时发送；届时需提供 `svg.model`。可选的 `svg.reasoning.effort` 使用作者支持的取值子集，可选值为 `none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。否则请省略 `svg`。 |
 
-See the [generation parameter definitions](/api-reference/openAI/gpt-image-2.6-sunburst/text-to-image#request-parameters) for format restrictions and official documentation discrepancies. Optional controls depend on gateway support.
+有关格式限制和官方文档差异，请参阅[生成参数定义](/api-reference/openAI/gpt-image-2.6-sunburst/text-to-image#request-parameters)。可选控制项取决于网关支持情况。
 
-`input_fidelity` support is not established for this model; omit it. Do not send legacy `response_format` or `style`. SVG editing is not promised because the upstream guide and edit schema conflict.
+尚未确认此模型支持 `input_fidelity`；请省略该字段。请勿发送旧版 `response_format` 或 `style`。由于上游指南与编辑模式存在冲突，不保证支持 SVG 编辑。

@@ -1,0 +1,78 @@
+---
+title: "Cherry Studio "
+icon: "microphone-stand"
+description: "Learn how to configure and use Cherry Studio with AI&GPU API"
+---
+
+## What is Cherry Studio?
+Cherry Studio is a cross-platform AI chat client for Windows, macOS, and Linux. It unifies 300+ mainstream models—including cloud providers such as OpenAI, Claude, and Gemini—and also supports local deployments via Ollama and LM Studio. Beyond conversational assistance, Cherry Studio offers powerful Agent capabilities that can reason, plan, and act autonomously. Give an Agent a goal and it will break down tasks, call tools, and execute steps while you retain full control.
+
+## Features
+
+<CardGroup cols={2}>
+  <Card title="Seamless Model Switching" color="#2563EB" icon="robot">
+    Swap between OpenAI, Claude, Gemini, and local Ollama/LM Studio models with context preserved so conversations stay uninterrupted.
+  </Card>
+  <Card title="300+ Smart Assistants" color="#9333EA" icon="users">
+    Access a library of 300+ preset expert personas for writing, coding, translation, study guidance, and more.
+  </Card>
+  <Card title="Intelligent Document Handling" color="#0EA5E9" icon="file-text">
+    Drag-and-drop PDFs, Markdown files, or slides and let AI extract structure, key concepts, and answers in seconds.
+  </Card>
+  <Card title="Productivity Integrations" color="#F97316" icon="sparkles">
+    Integrate to-do lists, reminders, knowledge bases, and code snippets so Agents can automate workflows end-to-end.
+  </Card>
+  <Card title="Personalized Experience" color="#16A34A" icon="sliders">
+    Customize system prompts, memory, plugins, and UI themes to match team processes or personal preferences.
+  </Card>
+  <Card title="Robust Extensibility" color="#DC2626" icon="puzzle">
+    Connect proprietary data sources or workflows through the plugin marketplace and open API so Agents can call databases or web services.
+  </Card>
+</CardGroup>
+
+## Step 1: Installation
+Download Cherry Studio: https://www.cherry-ai.com/download
+
+## Step 2: Add AGCloud Provider Configuration
+
+### 2.1 Configure OpenAI and Google Providers
+Some Claude models do not support the OpenAI-compatible format, so keep them on the dedicated Anthropic connector described in section 2.2. For OpenAI-compatible providers, follow the steps below.
+
+**2.1.1 Open Provider Settings**
+<img src="/images/cherry-studio/step-1.png" alt="" style={{ height: "auto", width: "100%" }}/>
+
+**2.1.2 Add the Provider**
+<img src="/images/cherry-studio/step-2.png" alt="" style={{ height: "auto", width: "70%"}}/>
+- Press the **＋** button, give the connector a name such as “AGCloud OpenAI,” and paste your AGCloud API key. Confirm the default base URL if prompted.
+
+**2.1.3 Add the Model ID**
+<img src="/images/cherry-studio/step-3.png" alt="" style={{ height: "auto", width: "70%"}}/>
+- In **Model Management → Add Model**, enter the exact model identifier published by AGCloud (for example `gpt-5-chat-latest`) and click **Save**.
+
+### 2.2 Configure Anthropic Provider
+Aside from the initial provider creation, the remaining steps match section 2.1.
+<img src="/images/cherry-studio/claude.png" alt="" style={{ height: "auto", width: "100%" }}/>
+
+
+<Tip>You can view all available models at: https://api.suanliwadi.com/v1/models to specify an existing model.</Tip>
+
+## Step 3: Start Chat
+
+- Click the chat icon in the left navigation, pick a model from the dropdown, and type your first prompt.
+<img src="/images/cherry-studio/step-4.png" alt="" style={{ height: "auto", width: "100%" }}/>
+
+## Step 4: Advanced Configurations
+**For advanced model configuration, please refer to the request parameters in the documentation:**
+- [**OpenAI reference**](/en/api-reference/openAI/gpt-5-chat-latest/official/chat#generation-parameters)
+- [**Gemini reference**](/en/api-reference/gemini/gemini-3.1-pro-preview/official/chat#generation-configuration-structure)
+- [**Claude reference**](/en/api-reference/claude/claude-opus-4-6/text-to-text#parameters)
+
+<img src="/images/cherry-studio/tutorial-4.png" alt="" style={{ height: "auto", width: "100%" }}/>
+<img src="/images/cherry-studio/tutorial-5.png" alt="" style={{ height: "auto", width: "100%" }}/>
+
+<Warning>
+Some models may not support the `Top-P` and `temperature` parameters. Please disable them if not supported.
+</Warning>
+
+## Default Model Configuration
+<img src="/images/cherry-studio/step-5.png" alt="" style={{ height: "auto", width: "100%" }}/>

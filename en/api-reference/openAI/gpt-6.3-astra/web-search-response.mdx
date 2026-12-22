@@ -1,0 +1,67 @@
+---
+title: "Web Search"
+api: "POST /v1/responses"
+description: "Give GPT-6.3 Astra access to web search and read the sources it cites."
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { OpenAIWebSearch } from "/en/snippets/openai/openAI-web-search.jsx"
+import { OpenAIApiResponse } from "/en/snippets/openai/openAI-api-response.jsx"
+
+<AuthorizationHeader />
+
+<OpenAIWebSearch model="gpt-6.3-astra" toolType="web_search" />
+
+<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+  "id": "resp_example",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-6.3-astra",
+  "output": [
+    {
+      "type": "web_search_call",
+      "id": "ws_example",
+      "status": "completed",
+      "action": {
+        "type": "search",
+        "query": "Starlink satellite internet"
+      }
+    },
+    {
+      "type": "message",
+      "id": "msg_example",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Starlink provides internet access through satellites in low Earth orbit. [Starlink](https://www.starlink.com/)",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "start_index": 73,
+              "end_index": 110,
+              "title": "Starlink",
+              "url": "https://www.starlink.com/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}`} />
+
+## Request Parameters
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `model` | string | Yes | Use `gpt-6.3-astra`. |
+| `input` | string or array | Yes | Ask a question and specify what you want the model to look up. |
+| `tools` | array | Yes | Include a tool with `type` set to `web_search` to enable search. |
+| `tool_choice` | string | No | With `auto`, the model decides whether to search. Use `required` to require a tool call when web search is the only tool. |
+| `reasoning.effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
+| `max_output_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
+| `stream` | boolean | No | Set to `true` to receive server-sent events. |
+
+When the model searches, look for a `web_search_call` item in `output`. Read the `url_citation` annotations on the message text to display links to the sources.

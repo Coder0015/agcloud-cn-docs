@@ -1,54 +1,54 @@
-## Request Body
+## 请求体 {#request-body}
 
-### Core Parameters
+### 核心参数 {#core-parameters}
 
-| Field                   | Type   | Required | Default | Description                                                                                                                                                                                                  |
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :---------------------- | :----- | :------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `contents`              | array  | ✅        | -       | Content of the current conversation with the model. For single-turn queries, this contains one instance. For multi-turn queries (e.g., chat), this contains the conversation history and the latest request. |
-| `>contents.role`        | string | ✅        | -       | The role of the message sender. Can be `user` `model`.                                                                                                                                                                              |
-| `>contents.parts`       | array  | ✅        | -       | The content parts of the message, which can contain different types of content (text, inlineData, etc.).                                                                                                     |
-| `>>contents.parts.text` | string | ✅        | -       | Text content of the part. For multimodal input details                                                                                                                                                       |
+| `contents` | array | ✅ | - | 与模型当前对话的内容。对于单轮查询，包含一个实例。对于多轮查询（例如聊天），包含对话历史以及最新请求。 |
+| `>contents.role` | string | ✅ | - | 消息发送者的角色。可为 `user`、`model`。 |
+| `>contents.parts` | array | ✅ | - | 消息的内容部分，可包含不同类型的内容（文本、inlineData 等）。 |
+| `>>contents.parts.text` | string | ✅ | - | 该部分的文本内容。有关多模态输入的详细信息，请参阅相关说明。 |
 
-### Advanced Parameters
+### 高级参数 {#advanced-parameters}
 
-| Field               | Type            | Required | Description                                                                                                              |
+| 字段 | 类型 | 必填 | 说明 |
 | :------------------ | :-------------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `generationConfig`  | `object`        | -        | Configuration options for content generation. See [Generation Configuration](#generation-configuration-structure)                                                                            |
-| `safetySettings`    | `array<object>` | -        | List of unique SafetySetting instances for filtering unsafe content. Each SafetyCategory should have at most one setting. See [Safety Settings](#safety-settings-structure) |
-| `tools`             | `array<object>` | -        | List of tools the model may use to generate the next response. Supported tools include Function and codeExecution.       |
-| `systemInstruction` | `object`        | -        | See [System instruction](#system-instruction-structure).                                                                                                      |
-| `async`             | `boolean`       | -        | Whether to provide asynchronous responses (only supports non-streaming requests)                                         |
+| `generationConfig` | `object` | - | 内容生成的配置选项。请参阅 [生成配置](#generation-configuration-structure) |
+| `safetySettings` | `array<object>` | - | 由不重复的 SafetySetting 实例组成的列表，用于过滤不安全内容。每个 SafetyCategory 最多应有一个设置。请参阅 [安全设置](#safety-settings-structure) |
+| `tools` | `array<object>` | - | 模型可用于生成下一个响应的工具列表。支持的工具包括 Function 和 codeExecution。 |
+| `systemInstruction` | `object` | - | 请参阅 [系统指令](#system-instruction-structure)。 |
+| `async` | `boolean` | - | 是否提供异步响应（仅支持非流式请求） |
 
-### Generation Configuration Structure
-| Field               | Type            | Required  | Description                                                                                                              |
+### 生成配置结构 {#generation-configuration-structure}
+| 字段 | 类型 | 必填 | 说明 |
 | :------------------ | :-------------- | :-------  | :----------------------------------------------------------------------------------------------------------------------- |
-| `temperature`  | `number`        | -      | Controls the randomness of the output. Range in `0.0 - 1.0`.                                                                           |
-| `topP`  | `number`        | -       | Nucleus sampling probability threshold. Range in `0.0 - 1.0`.                                                                            |
-| `topK`  | `integer`        | -     | Top-k sampling parameter.                                                                            |
-| `maxOutputTokens`  | `integer`        | -     | Maximum number of tokens to generate.                                                                            |
-| `stopSequences`  | `array<string>`        | -    | Sequences at which to stop generation.                                                                      |
-| `responseMimeType`  | `string`        | -      | MIME type of the response. Can be `text/plain` `application/json`.                                                                           |
+| `temperature` | `number` | - | 控制输出的随机性。范围 `0.0 - 1.0`。 |
+| `topP` | `number` | - | 核采样概率阈值。范围 `0.0 - 1.0`。 |
+| `topK` | `integer` | - | Top-k 采样参数。 |
+| `maxOutputTokens` | `integer` | - | 要生成的最大 token 数。 |
+| `stopSequences` | `array<string>` | - | 停止生成所依据的序列。 |
+| `responseMimeType` | `string` | - | 响应的 MIME 类型。可为 `text/plain`、`application/json`。 |
 
 
-### Safety Settings Structure
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 安全设置结构 {#safety-settings-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `category`  | `string`        | ✅     | `HARM_CATEGORY_HATE_SPEECH` `HARM_CATEGORY_SEXUALLY_EXPLICIT` `HARM_CATEGORY_DANGEROUS_CONTENT` `HARM_CATEGORY_HARASSMENT` `HARM_CATEGORY_CIVIC_INTEGRITY`   | The harm category to apply the safety setting to.            |
-| `threshold`  | `string`        | ✅     | `BLOCK_ONLY_HIGH` `BLOCK_MEDIUM_AND_ABOVE` `BLOCK_LOW_AND_ABOVE` `BLOCK_NONE`    | The threshold for blocking content.           |
+| `category` | `string` | ✅ | `HARM_CATEGORY_HATE_SPEECH` `HARM_CATEGORY_SEXUALLY_EXPLICIT` `HARM_CATEGORY_DANGEROUS_CONTENT` `HARM_CATEGORY_HARASSMENT` `HARM_CATEGORY_CIVIC_INTEGRITY` | 应用安全设置的有害内容类别。 |
+| `threshold` | `string` | ✅ | `BLOCK_ONLY_HIGH` `BLOCK_MEDIUM_AND_ABOVE` `BLOCK_LOW_AND_ABOVE` `BLOCK_NONE` | 屏蔽内容的阈值。 |
 
 
-### Tools Structure
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 工具结构 {#tools-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `googleSearch`  | `object`        | -     | -   | Array of tools to use for the request.           |
-| `>googleSearch.timeRangeFilter`  | `object`        | -     | -   | Optional time range filter for the search.           |
-| `>>googleSearch.timeRangeFilter.startTime`  | `string`        | -     |  `2024-01-01T00:00:00Z` or timestamp   | Optional start time for the search in ISO 8601 format or timestamp.           |
-| `>>googleSearch.timeRangeFilter.endTime`  | `string`        | -     |  `2024-01-01T00:00:00Z` or timestamp   | Optional end time for the search in ISO 8601 format or timestamp. Note: For Gemini 3 models, the time span cannot exceed 24 hours.          |
+| `googleSearch` | `object` | - | - | 请求中要使用的工具数组。 |
+| `>googleSearch.timeRangeFilter` | `object` | - | - | 用于搜索的可选时间范围过滤器。 |
+| `>>googleSearch.timeRangeFilter.startTime` | `string` | - | `2024-01-01T00:00:00Z` 或时间戳 | 可选的搜索开始时间，采用 ISO 8601 格式或时间戳。 |
+| `>>googleSearch.timeRangeFilter.endTime` | `string` | - | `2024-01-01T00:00:00Z` 或时间戳 | 可选的搜索结束时间，采用 ISO 8601 格式或时间戳。注意：对于 Gemini 3 模型，时间跨度不能超过 24 小时。 |
 
 
-### System Instruction Structure
-| Field               | Type            | Required |    Range  | Description                                                                                                              |
+### 系统指令结构 {#system-instruction-structure}
+| 字段 | 类型 | 必填 | 范围 | 说明 |
 | :------------------ | :-------------- | :------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `role`  | `string`        | -     | `user`   | The role for the system instruction. If specified, must be `user`.          |
-| `parts`  | `array<object>`        | ✅     | -   | The content parts of the system instruction, containing the instructional text for the model.          |
-| `>parts.text`  | `string`        | ✅     | -   | The text content of the system instruction. Used to set the model's behavior, persona, or context before the conversation begins.          |
+| `role` | `string` | - | `user` | 系统指令的角色。如果指定，必须为 `user`。 |
+| `parts` | `array<object>` | ✅ | - | 系统指令的内容部分，包含给模型的指令文本。 |
+| `>parts.text` | `string` | ✅ | - | 系统指令的文本内容。用于在对话开始前设置模型的行为、角色设定或上下文。 |

@@ -1,0 +1,101 @@
+---
+title: "File Analysis"
+api: "POST /v1/messages"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { ClaudeFileAnalysis } from "/en/snippets/claude/file-analysis.jsx"
+import { ClaudeChatResponse } from "/en/snippets/claude/claude-chat-response.jsx"
+import FileAnalysisBody from "/en/snippets/claude/file-analysis-body.mdx"
+import ClaudeAsyncResponseField from "/en/snippets/claude/claude-async-response-field.mdx"
+
+
+<AuthorizationHeader />
+
+<ClaudeFileAnalysis model="claude-opus-4-5-20251101-thinking" />
+
+## Response Examples
+
+<Expandable title="Sync Response Examples">
+  <ClaudeChatResponse title="" successJson={`{
+            "model": "claude-opus-4-5-20251101-thinking",
+            "id": "msg_bdrk_01P8K5kQ7ZExgFzHmfc3Uj9b",
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "This image shows a cartoon-style robot or character with a pink/magenta color scheme. "
+                }
+            ],
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "usage": {
+                "input_tokens": 138,
+                "cache_creation_input_tokens": 0,
+                "cache_read_input_tokens": 0,
+                "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 0
+                },
+                "output_tokens": 146
+            }
+  }`} groupId="sync" />
+</Expandable>
+
+
+<Expandable title="Sync Response Examples">
+  <ClaudeChatResponse title="" successJson={`{
+      "id": "9efa51cc-192e-458c-b6e2-65bac48917b2",
+      "object": "task",
+      "status": "pending",
+      "created_at": 1773209182
+  }`} groupId="sync"/>
+</Expandable>
+
+<Expandable title="Streaming Response Examples">
+  <ClaudeChatResponse title="" successJson={`
+  event: content_block_start
+  data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}          }
+
+  event: ping
+  data: {"type": "ping"}
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你"}            }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"好！"}              }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"👋 "} }
+
+  ...
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"有"} }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"什么我可以帮助"}               }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你的吗？"} }
+
+  event: content_block_delta
+  data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"😊"}        }
+
+  event: content_block_stop
+  data: {"type":"content_block_stop","index":0}
+
+  event: message_delta
+  data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":13,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":169}        }
+
+  event: message_stop
+  data: {"type":"message_stop"}
+  `} streaming groupId="stream"/>
+</Expandable>
+
+<ClaudeAsyncResponseField />
+
+<FileAnalysisBody />

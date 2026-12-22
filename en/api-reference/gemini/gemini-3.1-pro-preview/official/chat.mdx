@@ -1,0 +1,55 @@
+---
+title: "Chat"
+api: "POST /v1beta/models/gemini-3.1-pro-preview:{action}"
+description: "Create an chat message"
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { PathParameters } from "/en/snippets/gemini/path-parameters.jsx"
+import { GeminiChatOfficialRequest } from "/en/snippets/gemini/gemini-chat-official-request.jsx"
+import { GeminiApiResponse } from "/en/snippets/gemini/gemini-api-response.jsx"
+
+import GeminiOfficialRequestBody from "/en/snippets/gemini/gemini-official-request-body.mdx"
+
+
+<AuthorizationHeader />
+
+<PathParameters model="gemini-3.1-pro-preview"/>
+
+<GeminiChatOfficialRequest model="gemini-3.1-pro-preview"/>
+
+
+<GeminiApiResponse successJson={`{
+    "candidates": [
+        {
+            "content": {
+                "parts": [
+                    {
+                        "text": "Hello! How can I help you today?"
+                    }
+                ],
+                "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+        }
+    ],
+    "usageMetadata": {
+        "promptTokenCount": 2,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 43,
+        "promptTokensDetails": [
+            {
+                "modality": "TEXT",
+                "tokenCount": 2
+            }
+        ],
+        "thoughtsTokenCount": 32
+    },
+    "modelVersion": "gemini-3.1-pro-preview",
+    "responseId": "2oqmafK8M-7D-sAP2vKm2QU"
+}`}/>
+
+
+<GeminiOfficialRequestBody />

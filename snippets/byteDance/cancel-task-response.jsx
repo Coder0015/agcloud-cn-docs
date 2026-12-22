@@ -1,4 +1,4 @@
-export const ByteDanceCancelTaskResponse = ({ successJson, successTitle = "200 - Success"}) => {
+export const ByteDanceCancelTaskResponse = ({ successJson, successTitle = "200 - 成功"}) => {
   const error400 = `{
     "result":null,
     "requestId":"02da09ed44fcc5e4f8db2ee08885e41e-b2pjW",
@@ -60,31 +60,31 @@ export const ByteDanceCancelTaskResponse = ({ successJson, successTitle = "200 -
 
   return (
     <>
-      <h2>Response Examples</h2>
+      <h2>响应示例</h2>
 
       <CodeGroup>
         <CodeBlock language={"json"} filename={successTitle}>
           {successJson}
         </CodeBlock>
-        <CodeBlock language="json" filename="400 - Bad Request">
+        <CodeBlock language="json" filename="400 - 请求错误">
           {error400}
         </CodeBlock>
-        <CodeBlock language="json" filename="401 - Unauthorized">
+        <CodeBlock language="json" filename="401 - 未授权">
           {error401}
         </CodeBlock>
-        <CodeBlock language="json" filename="402 - Insufficient Balance">
+        <CodeBlock language="json" filename="402 - 余额不足">
           {error402}
         </CodeBlock>
-        <CodeBlock language="json" filename="403 - Permission Denied">
+        <CodeBlock language="json" filename="403 - 权限不足">
           {error403}
         </CodeBlock>
-        <CodeBlock language="json" filename="404 - Invalid URL">
+        <CodeBlock language="json" filename="404 - 无效 URL">
           {error404}
         </CodeBlock>
-        <CodeBlock language="json" filename="429 - Too Many Requests">
+        <CodeBlock language="json" filename="429 - 请求过于频繁">
           {error429}
         </CodeBlock>
-        <CodeBlock language="json" filename="500 - Internal Server Error">
+        <CodeBlock language="json" filename="500 - 内部服务器错误">
           {error500}
         </CodeBlock>
       </CodeGroup>

@@ -1,42 +1,42 @@
 ---
 title: "Qwen3 Coder"
 icon: "person-walking"
-description: "Learn how to install, configure, and use Qwen3 Coder with AGCloud API"
+description: "了解如何结合 AGCloud API 安装、配置和使用 Qwen3 Coder"
 ---
 
-Use AGCloud models in Qwen3 Coder — a terminal-based AI coding assistant powered by Qwen.
+在 Qwen3 Coder 中使用 AGCloud 模型——这是一款由 Qwen 驱动的终端 AI 编程助手。
 
-## What is Qwen3 Coder?
+## 什么是 Qwen3 Coder？ {#what-is-qwen3-coder}
 
-> [**Qwen3 Coder**](https://qwenlm.github.io/qwen-code-docs/zh/users/overview/) is a terminal-based AI coding assistant built on Qwen models. It enables developers to write, debug, and refactor code using natural language directly from the command line. Qwen3 Coder supports multiple AI providers through OpenAI-compatible, Anthropic, and Gemini API formats.
+> [**Qwen3 Coder**](https://qwenlm.github.io/qwen-code-docs/zh/users/overview/) 是一款基于 Qwen 模型构建的终端 AI 编程助手。它让开发者能够直接在命令行中使用自然语言编写、调试和重构代码。Qwen3 Coder 支持多种 AI 提供商，兼容 OpenAI、Anthropic 和 Gemini 的 API 格式。
 
 <Tip>
-  With **AGCloud**, you can use **160\+ AI models** from top providers (GLM, Kimi, MiniMax, DeepSeek, and more) directly in Qwen3 Coder — all with a single API key.
+  借助 **AGCloud**，你可以直接在 Qwen3 Coder 中使用来自顶尖提供商的 **160\+ 多款 AI 模型**（GLM、Kimi、MiniMax、DeepSeek 等）——只需一个 API Key。
 </Tip>
 
-## Step 1: Install Qwen3 Coder
+## 第 1 步：安装 Qwen3 Coder {#step-1-install-qwen3-coder}
 
 <Check>
-  Required Node.js 18\+
+  需要 Node.js 18\+
 </Check>
 
-Install Qwen3 Coder globally via npm:
+通过 npm 全局安装 Qwen3 Coder：
 
 ```shellscript
 npm install -g @qwen-code/qwen-code
 ```
 
-Verify the installation:
+验证安装：
 
 ```shellscript
 qwen --version # e.g., 0.13.0
 ```
 
-## Step 2: Configure AGCloud API
+## 第 2 步：配置 AGCloud API {#step-2-configure-agcloud-api}
 
-Qwen3 Coder supports multiple API providers. Choose one or more based on the models you want to use.
+Qwen3 Coder 支持多种 API 提供商。请根据你想使用的模型选择一个或多个提供商。
 
-### Option A: Environment Variables (Quick Setup)
+### 方案 A：环境变量（快速配置） {#option-a-environment-variables-quick-setup}
 
 <CodeGroup>
 
@@ -70,14 +70,14 @@ qwen
 </CodeGroup>
 
 <Note>
-  You only need to configure the provider(s) you plan to use. For example, if you only want OpenAI-compatible models, you can skip the Anthropic and Gemini variables.
+  你只需配置计划使用的提供商。例如，如果你只想使用兼容 OpenAI 的模型，可以跳过 Anthropic 和 Gemini 相关的变量。
 </Note>
 
-### Option B: Permanent Configuration (Recommended)
+### 方案 B：永久配置（推荐） {#option-b-permanent-configuration-recommended}
 
-Add the environment variables to your shell profile so they persist across sessions.
+将环境变量添加到 Shell 配置文件中，使其在多次会话之间持久保留。
 
-**Linux/macOS:**
+**Linux/macOS：**
 
 ```shellscript
 # For zsh users
@@ -87,7 +87,7 @@ nano ~/.zshrc
 nano ~/.bashrc
 ```
 
-Add the following lines:
+添加以下内容：
 
 ```shellscript
 export OPEN_API_KEY="<YOUR_API_KEY>"
@@ -96,7 +96,7 @@ export ANTHROPIC_API_KEY="<YOUR_API_KEY>"
 export ANTHROPIC_BASE_URL="https://api.suanliwadi.com"
 ```
 
-Apply the changes:
+应用更改：
 
 ```shellscript
 # zsh users
@@ -106,7 +106,7 @@ source ~/.zshrc
 source ~/.bashrc
 ```
 
-**Windows (PowerShell - Permanent):**
+**Windows（PowerShell，永久配置）：**
 
 ```shellscript
 [System.Environment]::SetEnvironmentVariable("OPEN_API_KEY", "<YOUR_API_KEY>", "User")
@@ -116,14 +116,14 @@ source ~/.bashrc
 ```
 
 <Warning>
-  After setting environment variables on Windows, you need to restart PowerShell for the changes to take effect.
+  在 Windows 上设置环境变量后，需要重启 PowerShell 才能使更改生效。
 </Warning>
 
-## Step 3: Add Configuration File `settings.json`
+## 第 3 步：添加配置文件 `settings.json` {#step-3-add-configuration-file-settingsjson}
 
-The configuration file path depends on your operating system:
+配置文件路径取决于你的操作系统：
 
-| **OS** | **Path** |
+| **操作系统** | **路径** |
 | :-- | :-- |
 | Linux/macOS | `~/.qwen/settings.json` |
 | Windows | `%USERPROFILE%\.qwen\settings.json` |
@@ -148,7 +148,7 @@ notepad "$env:USERPROFILE\.qwen\settings.json"
 
 </CodeGroup>
 
-Add the following content to `settings.json`:
+将以下内容添加到 `settings.json`：
 
 ```json
 {
@@ -210,12 +210,12 @@ Add the following content to `settings.json`:
 ```
 
 <Note>
-  Since AGCloud provides an OpenAI-compatible API format, Gemini models should also be placed under the `openai` provider section in the configuration.
+  由于 AGCloud 提供兼容 OpenAI 的 API 格式，Gemini 模型也应放在配置中的 `openai` 提供商部分。
 </Note>
 
-## Step 4: Start Using Qwen3 Coder
+## 第 4 步：开始使用 Qwen3 Coder {#step-4-start-using-qwen3-coder}
 
-Launch Qwen3 Coder in your project directory:
+在项目目录中启动 Qwen3 Coder：
 
 ```shellscript
 cd your-project
@@ -223,10 +223,10 @@ qwen
 ```
 
 <Tip>
-  If prompted to select an authentication method, choose the first option **Qwen OAuth** and press Enter. After logging in, use the `/model` command to switch to your configured models.
+  如果提示选择身份验证方式，请选择第一个选项 **Qwen OAuth** 并按回车键。登录后，使用 `/model` 命令切换到已配置的模型。
 </Tip>
 
-You can use natural language to interact with your codebase:
+你可以使用自然语言与代码库交互：
 
 ```text
 > Help me refactor the authentication module
@@ -238,47 +238,47 @@ You can use natural language to interact with your codebase:
 > Explain the architecture of this project
 ```
 
-## Available Models
+## 可用模型 {#available-models}
 
-Below are the recommended models available through AGCloud:
+以下是通过 AGCloud 可用的推荐模型：
 
-| **Model Name** | **Provider** | **API Format** | **Use For** |
+| **模型名称** | **提供商** | **API 格式** | **适用场景** |
 | :-- | :-- | :-- | :-- |
-| `claude-opus-4-6` | Anthropic | Anthropic | Complex reasoning, full-stack dev |
-| `gemini-3.1-pro-preview` | Google | OpenAI | Multimodal tasks, long context |
-| `gpt-5-codex` | OpenAI | OpenAI | Code generation, agentic tasks |
-| `glm-5` | Zhipu | OpenAI | Complex reasoning, full-stack dev |
-| `kimi-k2.5` | Moonshot | OpenAI | Long context, code analysis |
-| `deepseek-v3.2` | DeepSeek | OpenAI | Code generation, math |
-| `MiniMax-M2.5` | MiniMax | OpenAI | General coding, creative tasks |
-| `qwen3-235b` | Qwen | OpenAI | Multilingual, reasoning |
+| `claude-opus-4-6` | Anthropic | Anthropic | 复杂推理、全栈开发 |
+| `gemini-3.1-pro-preview` | Google | OpenAI | 多模态任务、长上下文 |
+| `gpt-5-codex` | OpenAI | OpenAI | 代码生成、智能体任务 |
+| `glm-5` | Zhipu | OpenAI | 复杂推理、全栈开发 |
+| `kimi-k2.5` | Moonshot | OpenAI | 长上下文、代码分析 |
+| `deepseek-v3.2` | DeepSeek | OpenAI | 代码生成、数学 |
+| `MiniMax-M2.5` | MiniMax | OpenAI | 通用编程、创意任务 |
+| `qwen3-235b` | Qwen | OpenAI | 多语言处理、推理 |
 
 <Tip>
-  AGCloud supports **160\+ models**. You can browse all available models at [**https://api.suanliwadi.com/v1/models**](https://api.suanliwadi.com/v1/models).
+  AGCloud 支持 **160\+ 款模型**。你可以在 [**https://api.suanliwadi.com/v1/models**](https://api.suanliwadi.com/v1/models) 浏览所有可用模型。
 </Tip>
 
-## FAQ
+## 常见问题 {#faq}
 
-### 1. How do I switch between models?
+### 1. 如何切换模型？ {#1-how-do-i-switch-between-models}
 
-You can select a different model within Qwen3 Coder's interactive interface, or specify the model via environment variables before launching.
+你可以在 Qwen3 Coder 的交互界面中选择其他模型，也可以在启动前通过环境变量指定模型。
 
-### 2. Connection issues?
+### 2. 连接出现问题？ {#2-connection-issues}
 
-If you encounter connection errors:
+如果遇到连接错误：
 
-1. Verify your API key is valid at the [AGCloud Dashboard](https://developer.suanliwadi.com/)
-2. Make sure the `BASE_URL` is set correctly (no trailing slash)
-3. Test connectivity:
+1. 前往 [AGCloud 控制台](https://developer.suanliwadi.com/) 确认你的 API Key 有效
+2. 确保 `BASE_URL` 设置正确（末尾不带斜杠）
+3. 测试连通性：
 
 ```shellscript
 curl https://api.suanliwadi.com/v1/models \
   -H "Authorization: Bearer <YOUR_API_KEY>"
 ```
 
-### 3. Node.js version too old?
+### 3. Node.js 版本过低？ {#3-nodejs-version-too-old}
 
-Qwen3 Coder requires Node.js 18\+. Update using nvm:
+Qwen3 Coder 需要 Node.js 18\+。请使用 nvm 更新：
 
 ```shellscript
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
@@ -286,8 +286,8 @@ nvm install 22
 nvm use 22
 ```
 
-## Resource Links
+## 相关资源链接 {#resource-links}
 
-- **AGCloud Dashboard**: [**developer.suanliwadi.com**](https://developer.suanliwadi.com)
-- **Node.js Download**: [**nodejs.org**](https://nodejs.org)
-- **Qwen3 Document**: [**qwen-code-docs**](https://qwenlm.github.io/qwen-code-docs/)
+- **AGCloud 控制台**：[**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **Node.js 下载**：[**nodejs.org**](https://nodejs.org)
+- **Qwen3 文档**：[**qwen-code-docs**](https://qwenlm.github.io/qwen-code-docs/)

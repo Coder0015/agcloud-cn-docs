@@ -1,32 +1,32 @@
 ---
-title: "Authentication"
+title: "身份验证"
 icon: "key-skeleton-left-right"
-description: "Learn how to authenticate your API requests"
+description: "了解如何对你的 API 请求进行身份验证"
 ---
 
-## API Key Authentication
+## API Key 身份验证 {#api-key-authentication}
 
-AGCloud API uses Bearer token authentication. All API requests must include your API key in the Authorization header.
+AGCloud API 使用 Bearer 令牌进行身份验证。所有 API 请求都必须在 Authorization 请求头中包含你的 API Key。
 
-### Get Your API Key
+### 获取 API Key {#get-your-api-key}
 
-1. Sign up for an AGCloud account at [**Dashboard**](https://developer.suanliwadi.com)
-2. Navigate to the API Keys section in your Dashboard
-3. Generate a new API key
-4. Copy and securely store your API key
+1. 在 [**控制台**](https://developer.suanliwadi.com) 注册 AGCloud 账号
+2. 在控制台中前往 **API 密钥** 区域
+3. 生成一个新的 API Key
+4. 复制并妥善保管你的 API Key
 
 <Warning>
-  **Keep Your API Key Secure**
+  **妥善保管你的 API Key**
 
-  - Never commit API keys to version control
-  - Don’t share your API key publicly
-  - Use environment variables to store keys
-  - Rotate keys regularly for enhanced security
+  - 切勿将 API Key 提交到版本控制系统
+  - 不要在公共场合分享你的 API Key
+  - 使用环境变量存储密钥
+  - 定期轮换密钥，进一步提升安全性
 </Warning>
 
-## Making Authenticated Requests
+## 发起带身份验证的请求 {#making-authenticated-requests}
 
-Include your API key in the `Authorization` header with the `Bearer` prefix:
+在 `Authorization` 请求头中以 `Bearer` 为前缀携带你的 API Key：
 
 <CodeGroup>
 
@@ -47,11 +47,11 @@ curl https://api.suanliwadi.com/v1/messages \
 
 </CodeGroup>
 
-## Environment Variables
+## 环境变量 {#envitonment-variables}
 
-### Recommended Setup
+### 推荐设置 {#recommended-setup}
 
-Store your `API key` in environment variables instead of hardcoding it:
+将 `API key` 存储在环境变量中，而不是硬编码在代码里：
 
 <CodeGroup>
 
@@ -65,15 +65,15 @@ $env:AGCLOUD_API_KEY="<YOUR_API_KEY>"
 ```
 
 
-```shellscript .env File
+```shellscript .env 文件
 AGCLOUD_API_KEY=<YOUR_API_KEY>
 ```
 
 </CodeGroup>
 
-### Using .env Files
+### 使用 .env 文件 {#using-env-files}
 
-For local development, use a `.env` file:
+在本地开发时，请使用 `.env` 文件：
 
 <CodeGroup>
 
@@ -130,15 +130,15 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 </CodeGroup>
 
 <Note>
-  Important! Remember to add `.env` to your `.gitignore` file to prevent accidentally committing secrets.
+  重要提示！请记得将 `.env` 添加到 `.gitignore` 文件中，以免不小心提交密钥。
 </Note>
 
-## Authentication Errors
+## 身份验证错误 {#authentication-errors}
 
-### Common Error Responses(Claude Code)
+### 常见错误响应（Claude Code） {#common-error-responsesclaude-code}
 
-<ParamField query="400 Invalid Request" type="error">
-  The request body is malformed or contains invalid parameters. Common causes include: missing required fields (e.g. `model`, `messages`, `max_tokens`), incorrect data types, invalid JSON syntax, or unsupported parameter values. Please review your request payload and ensure it conforms to the API specification.
+<ParamField query="400 请求无效" type="error">
+  请求体格式错误或包含无效参数。常见原因包括：缺少必填字段（例如 `model`、`messages`、`max_tokens`）、数据类型不正确、JSON 语法无效，或参数值不受支持。请检查请求体，确保其符合 API 规范。
 
   ```json
   {
@@ -151,8 +151,8 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
   ```
 </ParamField>
 
-<ParamField query="401 Unauthorized" type="error">
-  Authentication failed. This typically occurs when the API key is missing from the `Authorization` header, the key format is incorrect, or the key has been revoked or expired. Ensure your request includes a valid API key in the header as `Authorization: <YOUR_API_KEY>`.
+<ParamField query="401 未授权" type="error">
+  身份验证失败。通常发生在 `Authorization` 请求头中缺少 API Key、密钥格式不正确，或密钥已被撤销或过期时。请确保请求头中包含有效的 API Key，格式为 `Authorization: <YOUR_API_KEY>`。
 
   ```json
   {
@@ -165,8 +165,8 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
   ```
 </ParamField>
 
-<ParamField query="402 Insufficient Balance" type="error">
-  Your account balance is not enough to process this request. API calls are charged based on token usage, and your current balance cannot cover the cost. Please top up your account at the [**Dashboard**](https://developer.suanliwadi.com) before continuing to use the service.
+<ParamField query="402 余额不足" type="error">
+  你的账号余额不足以处理此请求。API 调用按 Token 用量计费，当前余额无法支付本次调用费用。请先在[**控制台**](https://developer.suanliwadi.com)为账号充值，再继续使用服务。
 
   ```json
   {
@@ -179,8 +179,8 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
   ```
 </ParamField>
 
-<ParamField query="403 Permission Denied" type="error">
-  Your account has exceeded its allocated usage quota. This may be a daily, monthly, or total usage limit depending on your plan. Please check your current quota and usage in the [**Dashboard**](https://developer.suanliwadi.com), or contact support to upgrade your plan.
+<ParamField query="403 权限不足" type="error">
+  你的账号已超出分配的使用配额。根据你的套餐，这可能是每日、每月或总用量限制。请在[**控制台**](https://developer.suanliwadi.com)中查看当前配额和用量，或联系支持团队升级套餐。
 
   ```json
   {
@@ -193,8 +193,8 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
   ```
 </ParamField>
 
-<ParamField query="429 Too Many Requests" type="error">
-  Too many requests in a short period of time. The API enforces rate limits to ensure fair usage and service stability. Please wait a moment and retry your request. We recommend implementing exponential backoff in your client to handle rate limiting gracefully.
+<ParamField query="429 请求过于频繁" type="error">
+  短时间内请求过多。API 会执行速率限制，以确保公平使用和服务稳定。请稍等片刻后重试请求。建议在客户端中实现指数退避，以妥善处理限流。
 
   ```json
   {
@@ -207,8 +207,8 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
   ```
 </ParamField>
 
-<ParamField query="500 Internal Server Error" type="error">
-The server encountered an unexpected condition that prevented it from fulfilling the request. Please try again later or contact support if the problem persists.
+<ParamField query="500 服务器内部错误" type="error">
+服务器遇到意外状况，无法完成该请求。请稍后重试；如果问题仍然存在，请联系支持团队。
 
   ```json
   {
@@ -221,54 +221,54 @@ The server encountered an unexpected condition that prevented it from fulfilling
   ```
 </ParamField>
 
-## Best Practices
+## 最佳实践 {#best-practices}
 
 <AccordionGroup>
-  <Accordion icon="book-open" title="Use Environment Variables">
-    Always store API keys in environment variables, never in your source code
+  <Accordion icon="book-open" title="使用环境变量">
+    始终将 API Key 存储在环境变量中，切勿写入源代码
   </Accordion>
-  <Accordion icon="rotate-exclamation" title="implement-key-rotation">
-    Regularly rotate your API keys to minimize security risks. Generate new keys and update your applications before revoking old ones.
+  <Accordion icon="rotate-exclamation" title="实施密钥轮换">
+    定期轮换 API Key，以尽可能降低安全风险。先生成新密钥并更新应用，再撤销旧密钥。
   </Accordion>
-  <Accordion icon="code-pull-request-closed" title="Use Different Keys for Different Environments">
-    Use separate API Keys for development, staging, and production environments.
+  <Accordion icon="code-pull-request-closed" title="为不同环境使用不同的密钥">
+    为开发、预发布和生产环境分别使用独立的 API Key。
   </Accordion>
-  <Accordion icon="monitor-waveform" title="Monitor API Key Usage">
-    Regularly check your API usage in dashboard to detect any on rasks.
+  <Accordion icon="monitor-waveform" title="监控 API Key 使用情况">
+    定期在控制台检查 API 使用情况，及时发现任何异常或风险。
   </Accordion>
-  <Accordion icon="hourglass-start" title="Implement Rate Limiting">
-    Implement client-side rate limiting to avoid hitting API rate limits
+  <Accordion icon="hourglass-start" title="实施速率限制">
+    在客户端实施速率限制，避免触发 API 限流
   </Accordion>
 </AccordionGroup>
 
-## API Key Management
+## API Key 管理 {#api-key-management}
 
-### Generating New Keys
+### 生成新密钥 {#generating-new-keys}
 
-1. Log in to your [**Dashboard**](https://developer.suanliwadi.com)
-2. Navigate to **API Keys**
-3. Click **Generate New Key**
-4. Give your key a descriptive name
-5. Copy the key immediately (you won’t be able to see it again)
+1. 登录你的[**控制台**](https://developer.suanliwadi.com)
+2. 前往 **API 密钥**
+3. 点击 **生成新密钥**
+4. 为密钥起一个能清楚表明用途的名称
+5. 立即复制密钥（此后将无法再次查看）
 
-### Revoking Your API Keys
+### 撤销 API Key {#revoking-your-api-keys}
 
-If you suspect your API key has been compromised:
+如果你怀疑 API Key 已泄露：
 
-1. Go to your [**Dashboard**](https://developer.suanliwadi.com)
-2. Find the compromised key in the API Keys section
-3. Click **Revoke**
-4. Generate a new key and update your applications
+1. 前往你的[**控制台**](https://developer.suanliwadi.com)
+2. 在 **API 密钥** 区域找到已泄露的密钥
+3. 点击 **撤销**
+4. 生成新密钥并更新你的应用
 
 <Tip>
-  Set up key expiration policies to automatically rotate keys after a specified period.
+  设置密钥过期策略，在指定期限后自动轮换密钥。
 </Tip>
 
-## Customer Support
+## 客户支持 {#customer-support}
 
-If you’re experiencing authentication issues:
+如果你遇到身份验证问题：
 
-- Check that your API key is correctly formatted
-- Verify your key hasn’t been revoked
-- Ensure you’re using the correct API endpoint
-- Contact AGCloud support through the [customer dashboard](https://developer.suanliwadi.com) for help.
+- 检查 API Key 格式是否正确
+- 确认你的密钥尚未被撤销
+- 确保你使用的是正确的 API 端点
+- 通过[客户控制台](https://developer.suanliwadi.com)联系 AGCloud 支持团队以获取帮助。

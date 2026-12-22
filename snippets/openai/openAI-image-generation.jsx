@@ -379,9 +379,9 @@ Console.WriteLine(content);`
 
     return (
         <>
-            <h2>Request Examples</h2>
+            <h2>请求示例</h2>
 
-            <h3>Text to image</h3>
+            <h3>文生图</h3>
             <CodeGroup>
                 <CodeBlock language="shellscript" filename="cURL">
                     {curlExample}
@@ -406,7 +406,7 @@ Console.WriteLine(content);`
                 </CodeBlock>
             </CodeGroup>
 
-            <h3>Image to image</h3>
+            <h3>图生图</h3>
             <CodeGroup>
                 <CodeBlock language="shellscript" filename="cURL">
                     {imageToImageCurlExample}

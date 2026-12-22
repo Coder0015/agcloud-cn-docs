@@ -1,0 +1,53 @@
+---
+title: "Image Edit"
+api: "POST /v1/image/edits"
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { OpenAIImageEdit } from "/en/snippets/openai/openAI-image-edit.jsx"
+import { OpenAIApiResponse } from "/en/snippets/openai/openAI-api-response.jsx"
+
+<AuthorizationHeader />
+
+<OpenAIImageEdit model="gpt-image-2"/>
+
+<OpenAIApiResponse successJson={`{
+    "created": 1777262313,
+    "data": [
+        {
+            "url": "https://agcloud-gateway-1401727014.cos.accelerate.myqcloud.com/image/2026/04/27/48f554af-0d54-445a-be1a-1ac5d5b8cf64.png"
+        }
+    ],
+    "usage": {
+        "input_tokens": 777,
+        "input_tokens_details": {
+            "image_tokens": 765,
+            "text_tokens": 12
+        },
+        "output_tokens": 765,
+        "total_tokens": 1542
+    }
+}`}/>
+
+
+## Request Parameters
+
+
+| Field                    | Type            | Required | Default | Description                                                                                                                                                      |
+| :----------------------- | :-------------- | :------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model`                  | string          | ✅        | -       | The model identifier to use for this request, e.g. `git-image-2`.                                                                                          |
+| `prompt`                  | string          | ✅        | -       | A text description of the desired image edit.                                                                                          |
+| `image`                  | file          | ✅        | -       | The input image(s) to edit. Each image should be a png, webp, or jpg file. You can provide up to 16 images.                                                                                          |
+| `mask`                  | file          | -       | -       | An additional image whose fully transparent areas indicate where the image should be edited.                                                                                         |
+| `input_fidelity`                  | file          | -        | -       | Controls how faithfully the model preserves the original input image. Only supported by gpt-image-1. gpt-image-2 always uses high fidelity.                                                                                        |
+| `n`                  | integer          | -       | 1       | The number of images to generate. Must be between 1 and 10.                                                                                  |
+| `size`                  | string          | -       | auto       | The size of the generated images. For gpt-image-1: one of auto, 1024x1024, 1536x1024, or 1024x1536. For gpt-image-2: supports arbitrary resolutions (max edge ≤ 3840px, both sides must be multiples of 16px, aspect ratio ≤ 3:1, total pixels between 655,360 and 8,294,400).                                                                               |
+| `quality`                  | string          | -       | auto       | The quality of the generated images. One of auto, low, medium, or high. Defaults to auto. Not supported by -plus suffixed models.                                                                               |
+| `background`                  | string          | -       | auto       | Allows to set transparency for the background of the generated image(s). transparent is only supported by gpt-image-1 (not gpt-image-2) and requires output_format to be png or webp.                                                                              |
+| `moderation`                  | string          | -       | auto       | Content moderation level for generated images. low is less restrictive, auto is the default.                                                                             |
+| `output_format`                  | string          | -       | auto       | The output format of the generated image(s). Defaults to auto. jpeg is faster than png for latency-sensitive scenarios.                                                     |
+| `output_compression`                  | string          | -       | 100       | The compression level (0-100%) for the output image. Only applicable with webp or jpeg format. Defaults to 100.                                                   |
+| `stream`                  | string          | -       | false       | Whether to stream the response in real-time. When enabled, partial images can be received during generation.                                                   |
+| `partial_images`                  | string          | -       | -       | The number of partial images to receive during streaming. Only used when stream is true. Set to 0 for a single streaming event with the complete image. Each partial image incurs an additional 100 image output tokens.                                                   |
+| `user`                  | string          | -       | -       | A unique identifier representing your end-user, which can help OpenAI to monitor and detect abuse.                                                 |

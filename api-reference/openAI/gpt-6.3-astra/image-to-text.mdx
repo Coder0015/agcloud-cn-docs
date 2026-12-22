@@ -1,7 +1,7 @@
 ---
-title: "Image to Text"
+title: "图像理解"
 api: "POST /v1/chat/completions"
-description: "Ask GPT-6.3 Astra to describe an image with Chat Completions."
+description: "使用 Chat Completions 让 GPT-6.3 Astra 描述图像。"
 mode: "wide"
 ---
 
@@ -13,7 +13,7 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
 
 <OpenAIImageToText model="gpt-6.3-astra" tokenLimitField="max_completion_tokens" />
 
-<OpenAIApiResponse successTitle="200 - Success (excerpt)" successJson={`{
+<OpenAIApiResponse successTitle="200 - 成功（节选）" successJson={`{
   "id": "chatcmpl_example",
   "object": "chat.completion",
   "model": "gpt-6.3-astra",
@@ -29,13 +29,13 @@ import { OpenAIApiResponse } from "/snippets/openai/openAI-api-response.jsx"
   ]
 }`} />
 
-## Request Parameters
+## 请求参数 {#request-parameters}
 
-| Field | Type | Required | Description |
+| 字段 | 类型 | 必填 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `model` | string | Yes | Use `gpt-6.3-astra`. |
-| `messages` | array | Yes | Include a user message with a `text` part and an `image_url` part in its `content` array. |
-| `messages[].content[].image_url.url` | string | Yes | Set the nested `url` field to the image URL. |
-| `reasoning_effort` | string | No | Choose `low`, `medium`, `high`, `xhigh`, or `max` for a fixed reasoning effort. |
-| `max_completion_tokens` | integer | No | Limit the combined number of reasoning and visible output tokens. |
-| `stream` | boolean | No | Set to `true` to receive server-sent events. |
+| `model` | string | 是 | 使用 `gpt-6.3-astra`。 |
+| `messages` | array | 是 | 在一条用户消息中包含 `text` 部分和 `image_url` 部分，二者位于该消息的 `content` 数组中。 |
+| `messages[].content[].image_url.url` | string | 是 | 将嵌套的 `url` 字段设置为图像 URL。 |
+| `reasoning_effort` | string | 否 | 选择 `low`、`medium`、`high`、`xhigh` 或 `max` 以设置固定的推理强度。 |
+| `max_completion_tokens` | integer | 否 | 限制推理 token 与可见输出 token 的总数。 |
+| `stream` | boolean | 否 | 设置为 `true` 以接收服务器发送事件。 |

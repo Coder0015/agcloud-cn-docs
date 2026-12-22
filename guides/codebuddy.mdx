@@ -3,55 +3,55 @@ title: "Codebuddy AI"
 icon: "peach"
 ---
 
-## Tencent Cloud Codebuddy AI
+## 腾讯云 Codebuddy AI {#tencent-cloud-codebuddy-ai}
 
-[**Tencent Cloud Codebuddy AI**](https://www.codebuddy.ai/home) is an intelligent programming tool based on Tencent's Hunyuan Code Large Model, aiming to comprehensively improve developers' coding efficiency and code quality through advanced artificial intelligence technology. There are two ways to use:
+[**腾讯云 Codebuddy AI**](https://www.codebuddy.ai/home) 是一款基于腾讯混元代码大模型的智能编程工具，旨在通过先进的人工智能技术全面提升开发者的编码效率和代码质量。它有两种使用方式：
 
-- [**For CLI Installation**](#1-for-cli)
-- [**For IDE Installation**](#2-for-ide)
+- [**CLI 安装**](#1-for-cli)
+- [**IDE 安装**](#2-for-ide)
 
-## Key Features
+## 核心功能 {#key-features}
 
 <CardGroup cols={2}>
-  <Card title="Intelligent Code Completion" color="blue" icon="code">
-    Provides real-time code suggestions to accelerate the development process.
+  <Card title="智能代码补全" color="blue" icon="code">
+    提供实时代码建议，加速开发过程。
   </Card>
 
-  <Card title="Error Diagnosis" color="red" icon="bug">
-    Automatically identifies and locates potential issues in the code, improving code robustness.
+  <Card title="错误诊断" color="red" icon="bug">
+    自动识别并定位代码中的潜在问题，提升代码健壮性。
   </Card>
 
-  <Card title="Technical Q&A" color="green" icon="message-question">
-    Offers instant technical support and answers to programming questions.
+  <Card title="技术问答" color="green" icon="message-question">
+    即时提供技术支持，解答编程问题。
   </Card>
 
-  <Card title="Code Optimization" color="purple" icon="chart-bar">
-    Analyzes code and provides suggestions for performance improvement.
+  <Card title="代码优化" color="purple" icon="chart-bar">
+    分析代码并提供性能优化建议。
   </Card>
 
-  <Card title="High-Quality Code Generation" color="orange" icon="sparkles">
-    Assists developers in generating standardized and efficient code.
+  <Card title="高质量代码生成" color="orange" icon="sparkles">
+    帮助开发者生成规范、高效的代码。
   </Card>
 
-  <Card title="Security Vulnerability Detection" color="darkblue" icon="shield-check">
-    Automatically identifies potential security vulnerabilities and suggests fixes in the code.
+  <Card title="安全漏洞检测" color="darkblue" icon="shield-check">
+    自动识别代码中的潜在安全漏洞，并提供修复建议。
   </Card>
 </CardGroup>
 
-**Main uses:**
+**主要用途：**
 
-- Significantly improves development efficiency and reduces repetitive work.
-- Enhances code quality and reduces error rates.
-- Helps developers solve technical problems and learn new knowledge.
+- 显著提升开发效率，减少重复性工作。
+- 提高代码质量，降低错误率。
+- 帮助开发者解决技术难题，学习新知识。
 
-## 1. For CLI
+## 1. CLI 使用方式 {#1-for-cli}
 
-### 1.1 Installation
+### 1.1 安装 {#11-installation}
 
-**Option A: NPM**
+**方案 A：NPM**
 
 <Check>
-  Requires Node.js 18.0\+
+  需要 Node.js 18.0\+
 </Check>
 
 ```shellscript
@@ -60,33 +60,33 @@ npm install -g @tencent-ai/codebuddy-code
 codebuddy --version // Verify installation
 ```
 
-**Option B: Native Installer (Beta)**
+**方案 B：原生安装程序（Beta）**
 
-The native installer provides a standalone **CodeBuddy** installation without the need for a Node.js environment.
+原生安装程序可在无需 Node.js 环境的情况下，提供独立的 **CodeBuddy** 安装。
 
-**macOS/Linux:**
+**macOS/Linux：**
 
 ```shellscript
 curl -fsSL https://copilot.tencent.com/cli/install.sh | bash
 ```
 
-**Windows:**
+**Windows：**
 
 ```shellscript
 irm https://copilot.tencent.com/cli/install.ps1 | iex
 ```
 
-## 1.2 Add Permanent Shell Configuration
+## 1.2 添加永久 Shell 配置 {#12-add-permanent-shell-configuration}
 
 ```bash
 # Check your Startup Script type. Print /bin/zsh or /bin/bash
 echo $SHELL
 ```
 
-- **For zsh users: `~/.zshrc`**
-- **For bash users: `~/.bashrc`**
+- **zsh 用户：`~/.zshrc`**
+- **bash 用户：`~/.bashrc`**
 
-Replace your API Key [**AGCloud API key**](https://developer.suanliwadi.com/keys) configuration into ENV file.
+将你的 API Key 替换为 [**AGCloud API Key**](https://developer.suanliwadi.com/keys)，并写入环境变量文件。
 
 ```shellscript
 # If you want to use OpenAI models
@@ -99,7 +99,7 @@ export ANTHROPIC_API_KEY=sdk-xxx
 export GEMINI_API_KEY=sdk-xxx
 ```
 
-**Make environment variables effective:**
+**使环境变量生效：**
 
 ```bash
 # for zsh
@@ -109,7 +109,7 @@ source ~/.zshrc
 source ~/.bashrc
 ```
 
-**Verify environment variables were effected:**
+**验证环境变量是否生效：**
 
 ```shellscript
 echo $OPEN_API_KEY
@@ -119,9 +119,9 @@ echo $ANTHROPIC_API_KEY
 echo $GEMINI_API_KEY
 ```
 
-## 1.3 Create `~/.codebuddy/models.json` if it doesn't exist.
+## 1.3 创建 `~/.codebuddy/models.json`（如不存在） {#13-create-codebuddymodelsjson-if-it-doesnt-exist}
 
-For more configurations, please refer to [**CodeBuddy Document**](https://www.codebuddy.ai/docs/zh/cli/models)
+如需了解更多配置，请参阅 [**CodeBuddy 文档**](https://www.codebuddy.ai/docs/zh/cli/models)。
 
 ```json
 {
@@ -236,15 +236,15 @@ For more configurations, please refer to [**CodeBuddy Document**](https://www.co
 }
 ```
 
-## 2. For IDE
+## 2. IDE 使用方式 {#2-for-ide}
 
-### 2.1 Installation
+### 2.1 安装 {#21-installation}
 
-Download Link: [https://www.codebuddy.ai/home](https://www.codebuddy.ai/home)
+下载链接：[https://www.codebuddy.ai/home](https://www.codebuddy.ai/home)
 
-### 2.2 Add `.codebuddy/models.json` in your workspace
+### 2.2 在工作区中添加 `.codebuddy/models.json` {#22-add-codebuddymodelsjson-in-your-workspace}
 
-**Workspace tree:**
+**工作区目录结构：**
 
 <Tree>
   <Tree.Folder name="<your-workspace>" defaultOpen>
@@ -255,7 +255,7 @@ Download Link: [https://www.codebuddy.ai/home](https://www.codebuddy.ai/home)
 </Tree>
 
 <Tip>
-  Replace the `apiKey` environment variable to **YOUR\_API\_KEY**
+  将 `apiKey` 环境变量替换为**你的 API Key**
 </Tip>
 
 ```json
@@ -372,38 +372,38 @@ Download Link: [https://www.codebuddy.ai/home](https://www.codebuddy.ai/home)
 ```
 
 <Danger>
-  Remember to add `.codebuddy` to your `.gitignore` file to protect your API key.
+  请记得将 `.codebuddy` 添加到 `.gitignore` 文件中，以保护你的 API Key。
 </Danger>
 
-## Why Replace Environment Variables:
+## 为什么要替换环境变量？ {#why-replace-environment-variables}
 
-> Environment variable substitution is not a native JSON feature. It requires the application to actively implement parsing logic. CodeBuddy IDE does not implement this parsing when reading models.json, so it directly treats \${OPEN_API_KEY} as your API Key and sends it out, resulting in authentication failure, which ultimately manifests as "session expired". The IDE will keep prompting that the session has expired.
+> 环境变量替换并非 JSON 的原生功能，需要应用自行实现解析逻辑。CodeBuddy IDE 在读取 models.json 时并未实现这一解析，因此会直接把 \${OPEN_API_KEY} 当作你的 API Key 发送出去，导致身份验证失败，最终表现为“会话已过期”。IDE 会不断提示会话已过期。
 
 <Note>
-  **Configuration Priority:** `PROJECT_LEVEL` \> `USER_LEVEL` \> `BUILT_IN`
+  **配置优先级：** `PROJECT_LEVEL` \> `USER_LEVEL` \> `BUILT_IN`
 </Note>
 
-`models.json` is a configuration file used to customize the model list and control the display of the model dropdown. This configuration supports two levels.
+`models.json` 是用于自定义模型列表并控制模型下拉列表显示的配置文件。此配置支持两个级别。
 
-**Configuration merge priority from high to low:**
+**配置合并优先级从高到低：**
 
-- **Project-level:** `<your-workspace>/.codebuddy/models.json` specific to the project, with the highest priority, overwriting user-level and built-in default configurations.
-- **User-level:** `~/.codebuddy/models.json` global configuration for all projects, with secondary priority.
-- **Built-in:** default configuration with the lowest priority.
+- **项目级：** `<your-workspace>/.codebuddy/models.json`，仅针对当前项目，优先级最高，会覆盖用户级和内置的默认配置。
+- **用户级：** `~/.codebuddy/models.json`，适用于所有项目的全局配置，优先级次之。
+- **内置：** 默认配置，优先级最低。
 
-Explanation: Project-level configurations overwrite identical model definitions in user-level configurations (based on the id field). The `availableModels` field: Project-level completely overwrites user-level, without merging.
+说明：项目级配置会覆盖用户级配置中相同的模型定义（依据 id 字段判断）。对于 `availableModels` 字段，项目级配置会完全覆盖用户级配置，而不会进行合并。
 
-## 2.3 IDE Mode Comparision
+## 2.3 IDE 模式对比 {#23-ide-mode-comparision}
 
-| Mode | Purpose | Execute Code | Use Cases |
+| 模式 | 用途 | 执行代码 | 适用场景 |
 | --- | --- | --- | --- |
-| Craft | Coding | ✅ Yes, modifies files | Generate code, modify files, implement features |
-| Ask | Q&A | ❌ No | Technical questions, suggestions, code explanation |
-| Plan | Planning | ❌ No | Step-by-step planning, architecture design |
+| 开发（Craft） | 编码 | ✅ 是，会修改文件 | 生成代码、修改文件、实现功能 |
+| 问答（Ask） | 问答 | ❌ 否 | 技术问题、建议、代码解释 |
+| 规划（Plan） | 规划 | ❌ 否 | 分步规划、架构设计 |
 
-## 3. Start Codebuddy
+## 3. 启动 Codebuddy {#3-start-codebuddy}
 
-### 3.1 With CLI
+### 3.1 使用 CLI {#31-with-cli}
 
 ```shellscript
 cd <your-project-path>
@@ -411,10 +411,10 @@ cd <your-project-path>
 codebuddy
 ```
 
-### 3.2 With IDE
+### 3.2 使用 IDE {#32-with-ide}
 
 <Tip>
-  If you first time launch IDE, click log in button.
+  如果你是首次启动 IDE，请点击登录按钮。
 </Tip>
 
 <img
@@ -422,8 +422,8 @@ codebuddy
   style={{ width: "100%", height: "auto"}}
 />
 
-## Resource Links:
+## 相关资源链接 {#resource-links}
 
-- [**CodeBuddy AI CLI**](https://www.codebuddy.ai/docs/zh/cli/overview)
-- [**CodeBuddy AI IDE**](https://www.codebuddy.ai/docs/zh/ide/Introduction)
+- [**CodeBuddy AI CLI 文档**](https://www.codebuddy.ai/docs/zh/cli/overview)
+- [**CodeBuddy AI IDE 文档**](https://www.codebuddy.ai/docs/zh/ide/Introduction)
 - [**nodejs.org**](https://nodejs.org)

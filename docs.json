@@ -16,734 +16,1487 @@
     }
   ],
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Guides",
-        "icon": "rocket-launch",
-        "groups": [
+        "language": "zh-CN",
+        "default": true,
+        "navbar": {
+          "primary": {
+            "type": "button",
+            "label": "控制台",
+            "href": "https://developer.suanliwadi.com"
+          }
+        },
+        "tabs": [
           {
-            "group": "Getting started",
+            "tab": "使用指南",
             "icon": "rocket-launch",
-            "pages": [
-              "guides/introduction",
-              "guides/quickstart",
-              "guides/authentication"
+            "groups": [
+              {
+                "group": "快速开始",
+                "icon": "rocket-launch",
+                "pages": [
+                  "guides/introduction",
+                  "guides/quickstart",
+                  "guides/authentication"
+                ]
+              },
+              {
+                "group": "使用教程",
+                "icon": "rocket",
+                "pages": [
+                  "guides/claude-code",
+                  "guides/codex",
+                  "guides/cherry-studio",
+                  "guides/qwen3-coder",
+                  "guides/claude-code-vscode",
+                  "guides/vscode-cline",
+                  "guides/chatwise",
+                  "guides/chatbox",
+                  "guides/codebuddy"
+                ]
+              }
             ]
           },
           {
-            "group": "How to use",
-            "icon": "rocket",
-            "pages": [
-              "guides/claude-code",
-              "guides/codex",
-              "guides/cherry-studio",
-              "guides/qwen3-coder",
-              "guides/claude-code-vscode",
-              "guides/vscode-cline",
-              "guides/chatwise",
-              "guides/chatbox",
-              "guides/codebuddy"
+            "tab": "API 参考",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "API 参考",
+                "root": "api-reference/api-overview",
+                "icon": "code",
+                "pages": [
+                  {
+                    "group": "OpenAI",
+                    "icon": "/images/gpt.png",
+                    "pages": [
+                      {
+                        "group": "gpt-6.3-astra",
+                        "pages": [
+                          "api-reference/openAI/gpt-6.3-astra/chat",
+                          "api-reference/openAI/gpt-6.3-astra/chat-response",
+                          "api-reference/openAI/gpt-6.3-astra/file-analysis",
+                          "api-reference/openAI/gpt-6.3-astra/image-to-text",
+                          "api-reference/openAI/gpt-6.3-astra/image-to-text-response",
+                          "api-reference/openAI/gpt-6.3-astra/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.5-pro",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.5-pro/chat",
+                          "api-reference/openAI/gpt-5.5-pro/chat-response",
+                          "api-reference/openAI/gpt-5.5-pro/file-analysis",
+                          "api-reference/openAI/gpt-5.5-pro/image-to-text",
+                          "api-reference/openAI/gpt-5.5-pro/image-to-text-response",
+                          "api-reference/openAI/gpt-5.5-pro/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.5",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.5/chat",
+                          "api-reference/openAI/gpt-5.5/chat-response",
+                          "api-reference/openAI/gpt-5.5/file-analysis",
+                          "api-reference/openAI/gpt-5.5/image-to-text",
+                          "api-reference/openAI/gpt-5.5/image-to-text-response",
+                          "api-reference/openAI/gpt-5.5/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4-pro",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.4-pro/chat",
+                          "api-reference/openAI/gpt-5.4-pro/chat-response",
+                          "api-reference/openAI/gpt-5.4-pro/file-analysis",
+                          "api-reference/openAI/gpt-5.4-pro/image-to-text",
+                          "api-reference/openAI/gpt-5.4-pro/image-to-text-response",
+                          "api-reference/openAI/gpt-5.4-pro/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4-xhigh",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.4-xhigh/chat",
+                          "api-reference/openAI/gpt-5.4-xhigh/chat-response",
+                          "api-reference/openAI/gpt-5.4-xhigh/file-analysis",
+                          "api-reference/openAI/gpt-5.4-xhigh/image-to-text",
+                          "api-reference/openAI/gpt-5.4-xhigh/image-to-text-response",
+                          "api-reference/openAI/gpt-5.4-xhigh/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4-high",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.4-high/chat",
+                          "api-reference/openAI/gpt-5.4-high/chat-response",
+                          "api-reference/openAI/gpt-5.4-high/file-analysis",
+                          "api-reference/openAI/gpt-5.4-high/image-to-text",
+                          "api-reference/openAI/gpt-5.4-high/image-to-text-response",
+                          "api-reference/openAI/gpt-5.4-high/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.4/chat",
+                          "api-reference/openAI/gpt-5.4/chat-response",
+                          "api-reference/openAI/gpt-5.4/file-analysis",
+                          "api-reference/openAI/gpt-5.4/image-to-text",
+                          "api-reference/openAI/gpt-5.4/image-to-text-response",
+                          "api-reference/openAI/gpt-5.4/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.3-codex",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.3-codex/chat",
+                          "api-reference/openAI/gpt-5.3-codex/chat-response",
+                          "api-reference/openAI/gpt-5.3-codex/file-analysis",
+                          "api-reference/openAI/gpt-5.3-codex/image-to-text",
+                          "api-reference/openAI/gpt-5.3-codex/image-to-text-response",
+                          "api-reference/openAI/gpt-5.3-codex/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.2-codex",
+                        "pages": [
+                          "api-reference/openAI/gpt-5.2-codex/chat",
+                          "api-reference/openAI/gpt-5.2-codex/chat-response",
+                          "api-reference/openAI/gpt-5.2-codex/file-analysis",
+                          "api-reference/openAI/gpt-5.2-codex/image-to-text",
+                          "api-reference/openAI/gpt-5.2-codex/image-to-text-response",
+                          "api-reference/openAI/gpt-5.2-codex/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-image-2.6-sunburst",
+                        "pages": [
+                          "api-reference/openAI/gpt-image-2.6-sunburst/image-edit",
+                          "api-reference/openAI/gpt-image-2.6-sunburst/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gpt-image-2",
+                        "pages": [
+                          "api-reference/openAI/gpt-image-2/image-edit",
+                          "api-reference/openAI/gpt-image-2/text-to-image",
+                          "api-reference/openAI/gpt-image-2/text-to-image-sp",
+                          "api-reference/openAI/gpt-image-2/query-task-sp"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-chat-latest",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-chat-latest/official/chat",
+                          "api-reference/openAI/gpt-5-chat-latest/official/chat-response",
+                          "api-reference/openAI/gpt-5-chat-latest/official/file-analysis",
+                          "api-reference/openAI/gpt-5-chat-latest/official/image-to-text",
+                          "api-reference/openAI/gpt-5-chat-latest/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-chat-latest/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-chat",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-chat/official/chat",
+                          "api-reference/openAI/gpt-5-chat/official/chat-response",
+                          "api-reference/openAI/gpt-5-chat/official/file-analysis",
+                          "api-reference/openAI/gpt-5-chat/official/image-to-text",
+                          "api-reference/openAI/gpt-5-chat/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-chat/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-codex",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-codex/official/chat",
+                          "api-reference/openAI/gpt-5-codex/official/chat-response",
+                          "api-reference/openAI/gpt-5-codex/official/file-analysis",
+                          "api-reference/openAI/gpt-5-codex/official/image-to-text",
+                          "api-reference/openAI/gpt-5-codex/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-codex/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5",
+                        "pages": [
+                          "api-reference/openAI/gpt-5/official/chat",
+                          "api-reference/openAI/gpt-5/official/chat-response",
+                          "api-reference/openAI/gpt-5/official/file-analysis",
+                          "api-reference/openAI/gpt-5/official/image-to-text",
+                          "api-reference/openAI/gpt-5/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-2025-08-07",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-2025-08-07/official/chat",
+                          "api-reference/openAI/gpt-5-2025-08-07/official/chat-response",
+                          "api-reference/openAI/gpt-5-2025-08-07/official/file-analysis",
+                          "api-reference/openAI/gpt-5-2025-08-07/official/image-to-text",
+                          "api-reference/openAI/gpt-5-2025-08-07/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-2025-08-07/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-mini",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-mini/official/chat",
+                          "api-reference/openAI/gpt-5-mini/official/chat-response",
+                          "api-reference/openAI/gpt-5-mini/official/file-analysis",
+                          "api-reference/openAI/gpt-5-mini/official/image-to-text",
+                          "api-reference/openAI/gpt-5-mini/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-mini/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-mini-2025-08-07",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-mini-2025-08-07/official/chat",
+                          "api-reference/openAI/gpt-5-mini-2025-08-07/official/chat-response",
+                          "api-reference/openAI/gpt-5-mini-2025-08-07/official/file-analysis",
+                          "api-reference/openAI/gpt-5-mini-2025-08-07/official/image-to-text",
+                          "api-reference/openAI/gpt-5-mini-2025-08-07/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-mini-2025-08-07/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-nano",
+                        "pages": [
+                          "api-reference/openAI/gpt-5-nano/official/chat",
+                          "api-reference/openAI/gpt-5-nano/official/chat-response",
+                          "api-reference/openAI/gpt-5-nano/official/file-analysis",
+                          "api-reference/openAI/gpt-5-nano/official/image-to-text",
+                          "api-reference/openAI/gpt-5-nano/official/image-to-text-response",
+                          "api-reference/openAI/gpt-5-nano/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1",
+                        "pages": [
+                          "api-reference/openAI/gpt-4.1/official/chat",
+                          "api-reference/openAI/gpt-4.1/official/chat-response",
+                          "api-reference/openAI/gpt-4.1/official/file-analysis",
+                          "api-reference/openAI/gpt-4.1/official/image-to-text",
+                          "api-reference/openAI/gpt-4.1/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4.1/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-2025-04-14",
+                        "pages": [
+                          "api-reference/openAI/gpt-4.1-2025-04-14/official/chat",
+                          "api-reference/openAI/gpt-4.1-2025-04-14/official/chat-response",
+                          "api-reference/openAI/gpt-4.1-2025-04-14/official/file-analysis",
+                          "api-reference/openAI/gpt-4.1-2025-04-14/official/image-to-text",
+                          "api-reference/openAI/gpt-4.1-2025-04-14/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4.1-2025-04-14/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-mini",
+                        "pages": [
+                          "api-reference/openAI/gpt-4.1-mini/official/chat",
+                          "api-reference/openAI/gpt-4.1-mini/official/chat-response",
+                          "api-reference/openAI/gpt-4.1-mini/official/file-analysis",
+                          "api-reference/openAI/gpt-4.1-mini/official/image-to-text",
+                          "api-reference/openAI/gpt-4.1-mini/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4.1-mini/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-mini-2025-04-14",
+                        "pages": [
+                          "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/chat",
+                          "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/chat-response",
+                          "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/file-analysis",
+                          "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/image-to-text",
+                          "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-nano",
+                        "pages": [
+                          "api-reference/openAI/gpt-4.1-nano/official/chat",
+                          "api-reference/openAI/gpt-4.1-nano/official/chat-response",
+                          "api-reference/openAI/gpt-4.1-nano/official/file-analysis",
+                          "api-reference/openAI/gpt-4.1-nano/official/image-to-text",
+                          "api-reference/openAI/gpt-4.1-nano/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4.1-nano/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-nano-2025-04-14",
+                        "pages": [
+                          "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/chat",
+                          "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/chat-response",
+                          "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/file-analysis",
+                          "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/image-to-text",
+                          "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o",
+                        "pages": [
+                          "api-reference/openAI/gpt-4o/official/chat",
+                          "api-reference/openAI/gpt-4o/official/chat-response",
+                          "api-reference/openAI/gpt-4o/official/file-analysis",
+                          "api-reference/openAI/gpt-4o/official/image-to-text",
+                          "api-reference/openAI/gpt-4o/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4o/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-2024-11-20",
+                        "pages": [
+                          "api-reference/openAI/gpt-4o-2024-11-20/official/chat",
+                          "api-reference/openAI/gpt-4o-2024-11-20/official/chat-response",
+                          "api-reference/openAI/gpt-4o-2024-11-20/official/file-analysis",
+                          "api-reference/openAI/gpt-4o-2024-11-20/official/image-to-text",
+                          "api-reference/openAI/gpt-4o-2024-11-20/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4o-2024-11-20/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-2024-08-06",
+                        "pages": [
+                          "api-reference/openAI/gpt-4o-2024-08-06/official/chat",
+                          "api-reference/openAI/gpt-4o-2024-08-06/official/chat-response",
+                          "api-reference/openAI/gpt-4o-2024-08-06/official/file-analysis",
+                          "api-reference/openAI/gpt-4o-2024-08-06/official/image-to-text",
+                          "api-reference/openAI/gpt-4o-2024-08-06/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4o-2024-08-06/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-2024-05-13",
+                        "pages": [
+                          "api-reference/openAI/gpt-4o-2024-05-13/official/chat",
+                          "api-reference/openAI/gpt-4o-2024-05-13/official/chat-response",
+                          "api-reference/openAI/gpt-4o-2024-05-13/official/file-analysis",
+                          "api-reference/openAI/gpt-4o-2024-05-13/official/image-to-text",
+                          "api-reference/openAI/gpt-4o-2024-05-13/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4o-2024-05-13/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-mini",
+                        "pages": [
+                          "api-reference/openAI/gpt-4o-mini/official/chat",
+                          "api-reference/openAI/gpt-4o-mini/official/chat-response",
+                          "api-reference/openAI/gpt-4o-mini/official/file-analysis",
+                          "api-reference/openAI/gpt-4o-mini/official/image-to-text",
+                          "api-reference/openAI/gpt-4o-mini/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4o-mini/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-mini-2024-07-18",
+                        "pages": [
+                          "api-reference/openAI/gpt-4o-mini-2024-07-18/official/chat",
+                          "api-reference/openAI/gpt-4o-mini-2024-07-18/official/chat-response",
+                          "api-reference/openAI/gpt-4o-mini-2024-07-18/official/file-analysis",
+                          "api-reference/openAI/gpt-4o-mini-2024-07-18/official/image-to-text",
+                          "api-reference/openAI/gpt-4o-mini-2024-07-18/official/image-to-text-response",
+                          "api-reference/openAI/gpt-4o-mini-2024-07-18/official/web-search-response"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Gemini",
+                    "icon": "/images/gemini.png",
+                    "pages": [
+                      {
+                        "group": "gemini-3.1-pro-preview-customtools",
+                        "pages": [
+                          "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/chat",
+                          "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/image-to-text",
+                          "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/file-analysis",
+                          "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3.1-pro-preview",
+                        "pages": [
+                          "api-reference/gemini/gemini-3.1-pro-preview/official/chat",
+                          "api-reference/gemini/gemini-3.1-pro-preview/official/image-to-text",
+                          "api-reference/gemini/gemini-3.1-pro-preview/official/file-analysis",
+                          "api-reference/gemini/gemini-3.1-pro-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3.1-flash-lite-preview",
+                        "pages": [
+                          "api-reference/gemini/gemini-3.1-flash-lite-preview/official/chat",
+                          "api-reference/gemini/gemini-3.1-flash-lite-preview/official/image-to-text",
+                          "api-reference/gemini/gemini-3.1-flash-lite-preview/official/file-analysis",
+                          "api-reference/gemini/gemini-3.1-flash-lite-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3.1-flash-image-preview",
+                        "pages": [
+                          "api-reference/gemini/gemini-3.1-flash-image-preview/official/image-edit",
+                          "api-reference/gemini/gemini-3.1-flash-image-preview/official/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-flash-preview",
+                        "pages": [
+                          "api-reference/gemini/gemini-3-flash-preview/official/chat",
+                          "api-reference/gemini/gemini-3-flash-preview/official/image-to-text",
+                          "api-reference/gemini/gemini-3-flash-preview/official/file-analysis",
+                          "api-reference/gemini/gemini-3-flash-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-pro-image-preview",
+                        "pages": [
+                          "api-reference/gemini/gemini-3-pro-image-preview/official/image-edit",
+                          "api-reference/gemini/gemini-3-pro-image-preview/official/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-pro-preview-thinking",
+                        "pages": [
+                          "api-reference/gemini/gemini-3-pro-preview-thinking/official/chat",
+                          "api-reference/gemini/gemini-3-pro-preview-thinking/official/image-to-text",
+                          "api-reference/gemini/gemini-3-pro-preview-thinking/official/file-analysis",
+                          "api-reference/gemini/gemini-3-pro-preview-thinking/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-pro-preview",
+                        "pages": [
+                          "api-reference/gemini/gemini-3-pro-preview/official/chat",
+                          "api-reference/gemini/gemini-3-pro-preview/official/image-to-text",
+                          "api-reference/gemini/gemini-3-pro-preview/official/file-analysis",
+                          "api-reference/gemini/gemini-3-pro-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-pro",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.5-pro/official/chat",
+                          "api-reference/gemini/gemini-2.5-pro/official/image-to-text",
+                          "api-reference/gemini/gemini-2.5-pro/official/file-analysis",
+                          "api-reference/gemini/gemini-2.5-pro/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.5-flash/official/chat",
+                          "api-reference/gemini/gemini-2.5-flash/official/image-to-text",
+                          "api-reference/gemini/gemini-2.5-flash/official/file-analysis",
+                          "api-reference/gemini/gemini-2.5-flash/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-thinking",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.5-flash-thinking/official/chat",
+                          "api-reference/gemini/gemini-2.5-flash-thinking/official/image-to-text",
+                          "api-reference/gemini/gemini-2.5-flash-thinking/official/file-analysis",
+                          "api-reference/gemini/gemini-2.5-flash-thinking/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-nothinking",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.5-flash-nothinking/official/chat",
+                          "api-reference/gemini/gemini-2.5-flash-nothinking/official/image-to-text",
+                          "api-reference/gemini/gemini-2.5-flash-nothinking/official/file-analysis",
+                          "api-reference/gemini/gemini-2.5-flash-nothinking/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-image",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.5-flash-image/official/image-edit",
+                          "api-reference/gemini/gemini-2.5-flash-image/official/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-lite",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.5-flash-lite/official/chat",
+                          "api-reference/gemini/gemini-2.5-flash-lite/official/image-to-text",
+                          "api-reference/gemini/gemini-2.5-flash-lite/official/file-analysis",
+                          "api-reference/gemini/gemini-2.5-flash-lite/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.0-flash",
+                        "pages": [
+                          "api-reference/gemini/gemini-2.0-flash/official/chat",
+                          "api-reference/gemini/gemini-2.0-flash/official/image-to-text",
+                          "api-reference/gemini/gemini-2.0-flash/official/file-analysis",
+                          "api-reference/gemini/gemini-2.0-flash/official/web-search"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Claude",
+                    "icon": "/images/claude.png",
+                    "pages": [
+                      {
+                        "group": "claude-opus-4-8",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-8/text-to-text",
+                          "api-reference/claude/claude-opus-4-8/chat-async-result",
+                          "api-reference/claude/claude-opus-4-8/web-search",
+                          "api-reference/claude/claude-opus-4-8/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-7",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-7/text-to-text",
+                          "api-reference/claude/claude-opus-4-7/chat-async-result",
+                          "api-reference/claude/claude-opus-4-7/web-search",
+                          "api-reference/claude/claude-opus-4-7/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-6",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-6/text-to-text",
+                          "api-reference/claude/claude-opus-4-6/chat-async-result",
+                          "api-reference/claude/claude-opus-4-6/web-search",
+                          "api-reference/claude/claude-opus-4-6/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-6-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-6-thinking/text-to-text",
+                          "api-reference/claude/claude-opus-4-6-thinking/chat-async-result",
+                          "api-reference/claude/claude-opus-4-6-thinking/web-search",
+                          "api-reference/claude/claude-opus-4-6-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-5-20251101",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-5-20251101/official/text-to-text",
+                          "api-reference/claude/claude-opus-4-5-20251101/official/chat-async-result",
+                          "api-reference/claude/claude-opus-4-5-20251101/official/web-search",
+                          "api-reference/claude/claude-opus-4-5-20251101/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-5-20251101-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-5-20251101-thinking/official/text-to-text",
+                          "api-reference/claude/claude-opus-4-5-20251101-thinking/official/chat-async-result",
+                          "api-reference/claude/claude-opus-4-5-20251101-thinking/official/web-search",
+                          "api-reference/claude/claude-opus-4-5-20251101-thinking/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-1-20250805",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-1-20250805/official/text-to-text",
+                          "api-reference/claude/claude-opus-4-1-20250805/official/chat-async-result",
+                          "api-reference/claude/claude-opus-4-1-20250805/official/web-search",
+                          "api-reference/claude/claude-opus-4-1-20250805/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-1-20250805-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-opus-4-1-20250805-thinking/official/text-to-text",
+                          "api-reference/claude/claude-opus-4-1-20250805-thinking/official/chat-async-result",
+                          "api-reference/claude/claude-opus-4-1-20250805-thinking/official/web-search",
+                          "api-reference/claude/claude-opus-4-1-20250805-thinking/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-6",
+                        "pages": [
+                          "api-reference/claude/claude-sonnet-4-6/text-to-text",
+                          "api-reference/claude/claude-sonnet-4-6/chat-async-result",
+                          "api-reference/claude/claude-sonnet-4-6/web-search",
+                          "api-reference/claude/claude-sonnet-4-6/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-6-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-sonnet-4-6-thinking/text-to-text",
+                          "api-reference/claude/claude-sonnet-4-6-thinking/chat-async-result",
+                          "api-reference/claude/claude-sonnet-4-6-thinking/web-search",
+                          "api-reference/claude/claude-sonnet-4-6-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-5-20250929",
+                        "pages": [
+                          "api-reference/claude/claude-sonnet-4-5-20250929/text-to-text",
+                          "api-reference/claude/claude-sonnet-4-5-20250929/chat-async-result",
+                          "api-reference/claude/claude-sonnet-4-5-20250929/web-search",
+                          "api-reference/claude/claude-sonnet-4-5-20250929/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-5-20250929-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-sonnet-4-5-20250929-thinking/text-to-text",
+                          "api-reference/claude/claude-sonnet-4-5-20250929-thinking/chat-async-result",
+                          "api-reference/claude/claude-sonnet-4-5-20250929-thinking/web-search",
+                          "api-reference/claude/claude-sonnet-4-5-20250929-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-20250514",
+                        "pages": [
+                          "api-reference/claude/claude-sonnet-4-20250514/text-to-text",
+                          "api-reference/claude/claude-sonnet-4-20250514/chat-async-result",
+                          "api-reference/claude/claude-sonnet-4-20250514/web-search",
+                          "api-reference/claude/claude-sonnet-4-20250514/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-20250514-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-sonnet-4-20250514-thinking/text-to-text",
+                          "api-reference/claude/claude-sonnet-4-20250514-thinking/chat-async-result",
+                          "api-reference/claude/claude-sonnet-4-20250514-thinking/web-search",
+                          "api-reference/claude/claude-sonnet-4-20250514-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-haiku-4-5-20251001",
+                        "pages": [
+                          "api-reference/claude/claude-haiku-4-5-20251001/official/text-to-text",
+                          "api-reference/claude/claude-haiku-4-5-20251001/official/chat-async-result",
+                          "api-reference/claude/claude-haiku-4-5-20251001/official/web-search",
+                          "api-reference/claude/claude-haiku-4-5-20251001/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-haiku-4-5-20251001-thinking",
+                        "pages": [
+                          "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/text-to-text",
+                          "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/chat-async-result",
+                          "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/web-search",
+                          "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-3-5-sonnet-20241022",
+                        "pages": [
+                          "api-reference/claude/claude-3-5-sonnet-20241022/official/text-to-text",
+                          "api-reference/claude/claude-3-5-sonnet-20241022/official/chat-async-result",
+                          "api-reference/claude/claude-3-5-sonnet-20241022/official/web-search",
+                          "api-reference/claude/claude-3-5-sonnet-20241022/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-3-5-sonnet-20240620",
+                        "pages": [
+                          "api-reference/claude/claude-3-5-sonnet-20240620/official/text-to-text",
+                          "api-reference/claude/claude-3-5-sonnet-20240620/official/chat-async-result",
+                          "api-reference/claude/claude-3-5-sonnet-20240620/official/web-search",
+                          "api-reference/claude/claude-3-5-sonnet-20240620/official/file-analysis"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "火山引擎",
+                    "icon": "/images/doubao.png",
+                    "pages": [
+                      {
+                        "group": "doubao-seedance-2-0",
+                        "pages": [
+                          "api-reference/byteDance/doubao-seedance-2-0/text-to-video",
+                          "api-reference/byteDance/doubao-seedance-2-0/query-task"
+                        ]
+                      },
+                      {
+                        "group": "doubao-seedance-2-0-fast",
+                        "pages": [
+                          "api-reference/byteDance/doubao-seedance-2-0-fast/text-to-video",
+                          "api-reference/byteDance/doubao-seedance-2-0-fast/query-task"
+                        ]
+                      },
+                      {
+                        "group": "doubao-seedance-2-0-fast-filter-off",
+                        "pages": [
+                          "api-reference/byteDance/doubao-seedance-2-0-fast-filter-off/text-to-video",
+                          "api-reference/byteDance/doubao-seedance-2-0-fast-filter-off/query-task"
+                        ]
+                      },
+                      {
+                        "group": "doubao-seedance-2-0-filter-off",
+                        "pages": [
+                          "api-reference/byteDance/doubao-seedance-2-0-filter-off/text-to-video",
+                          "api-reference/byteDance/doubao-seedance-2-0-filter-off/query-task"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "kc",
+                    "icon": "rocket",
+                    "pages": [
+                      {
+                        "group": "kkcc",
+                        "pages": [
+                          "api-reference/byteDance/kkcc/text-to-video",
+                          "api-reference/byteDance/kkcc/query-task",
+                          "api-reference/byteDance/kkcc/cancel-task"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
-        "icon": "code",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "API Reference",
-            "root": "api-reference/api-overview",
-            "icon": "code",
-            "pages": [
+            "tab": "Guides",
+            "icon": "rocket-launch",
+            "groups": [
               {
-                "group": "OpenAI",
-                "icon": "/images/gpt.png",
+                "group": "Getting started",
+                "icon": "rocket-launch",
                 "pages": [
-                  {
-                    "group": "gpt-6.3-astra",
-                    "pages": [
-                      "api-reference/openAI/gpt-6.3-astra/chat",
-                      "api-reference/openAI/gpt-6.3-astra/chat-response",
-                      "api-reference/openAI/gpt-6.3-astra/file-analysis",
-                      "api-reference/openAI/gpt-6.3-astra/image-to-text",
-                      "api-reference/openAI/gpt-6.3-astra/image-to-text-response",
-                      "api-reference/openAI/gpt-6.3-astra/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.5-pro",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.5-pro/chat",
-                      "api-reference/openAI/gpt-5.5-pro/chat-response",
-                      "api-reference/openAI/gpt-5.5-pro/file-analysis",
-                      "api-reference/openAI/gpt-5.5-pro/image-to-text",
-                      "api-reference/openAI/gpt-5.5-pro/image-to-text-response",
-                      "api-reference/openAI/gpt-5.5-pro/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.5",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.5/chat",
-                      "api-reference/openAI/gpt-5.5/chat-response",
-                      "api-reference/openAI/gpt-5.5/file-analysis",
-                      "api-reference/openAI/gpt-5.5/image-to-text",
-                      "api-reference/openAI/gpt-5.5/image-to-text-response",
-                      "api-reference/openAI/gpt-5.5/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.4-pro",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.4-pro/chat",
-                      "api-reference/openAI/gpt-5.4-pro/chat-response",
-                      "api-reference/openAI/gpt-5.4-pro/file-analysis",
-                      "api-reference/openAI/gpt-5.4-pro/image-to-text",
-                      "api-reference/openAI/gpt-5.4-pro/image-to-text-response",
-                      "api-reference/openAI/gpt-5.4-pro/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.4-xhigh",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.4-xhigh/chat",
-                      "api-reference/openAI/gpt-5.4-xhigh/chat-response",
-                      "api-reference/openAI/gpt-5.4-xhigh/file-analysis",
-                      "api-reference/openAI/gpt-5.4-xhigh/image-to-text",
-                      "api-reference/openAI/gpt-5.4-xhigh/image-to-text-response",
-                      "api-reference/openAI/gpt-5.4-xhigh/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.4-high",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.4-high/chat",
-                      "api-reference/openAI/gpt-5.4-high/chat-response",
-                      "api-reference/openAI/gpt-5.4-high/file-analysis",
-                      "api-reference/openAI/gpt-5.4-high/image-to-text",
-                      "api-reference/openAI/gpt-5.4-high/image-to-text-response",
-                      "api-reference/openAI/gpt-5.4-high/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.4",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.4/chat",
-                      "api-reference/openAI/gpt-5.4/chat-response",
-                      "api-reference/openAI/gpt-5.4/file-analysis",
-                      "api-reference/openAI/gpt-5.4/image-to-text",
-                      "api-reference/openAI/gpt-5.4/image-to-text-response",
-                      "api-reference/openAI/gpt-5.4/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.3-codex",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.3-codex/chat",
-                      "api-reference/openAI/gpt-5.3-codex/chat-response",
-                      "api-reference/openAI/gpt-5.3-codex/file-analysis",
-                      "api-reference/openAI/gpt-5.3-codex/image-to-text",
-                      "api-reference/openAI/gpt-5.3-codex/image-to-text-response",
-                      "api-reference/openAI/gpt-5.3-codex/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5.2-codex",
-                    "pages": [
-                      "api-reference/openAI/gpt-5.2-codex/chat",
-                      "api-reference/openAI/gpt-5.2-codex/chat-response",
-                      "api-reference/openAI/gpt-5.2-codex/file-analysis",
-                      "api-reference/openAI/gpt-5.2-codex/image-to-text",
-                      "api-reference/openAI/gpt-5.2-codex/image-to-text-response",
-                      "api-reference/openAI/gpt-5.2-codex/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-image-2.6-sunburst",
-                    "pages": [
-                      "api-reference/openAI/gpt-image-2.6-sunburst/image-edit",
-                      "api-reference/openAI/gpt-image-2.6-sunburst/text-to-image"
-                    ]
-                  },
-                  {
-                    "group": "gpt-image-2",
-                    "pages": [
-                      "api-reference/openAI/gpt-image-2/image-edit",
-                      "api-reference/openAI/gpt-image-2/text-to-image",
-                      "api-reference/openAI/gpt-image-2/text-to-image-sp",
-                      "api-reference/openAI/gpt-image-2/query-task-sp"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-chat-latest",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-chat-latest/official/chat",
-                      "api-reference/openAI/gpt-5-chat-latest/official/chat-response",
-                      "api-reference/openAI/gpt-5-chat-latest/official/file-analysis",
-                      "api-reference/openAI/gpt-5-chat-latest/official/image-to-text",
-                      "api-reference/openAI/gpt-5-chat-latest/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-chat-latest/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-chat",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-chat/official/chat",
-                      "api-reference/openAI/gpt-5-chat/official/chat-response",
-                      "api-reference/openAI/gpt-5-chat/official/file-analysis",
-                      "api-reference/openAI/gpt-5-chat/official/image-to-text",
-                      "api-reference/openAI/gpt-5-chat/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-chat/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-codex",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-codex/official/chat",
-                      "api-reference/openAI/gpt-5-codex/official/chat-response",
-                      "api-reference/openAI/gpt-5-codex/official/file-analysis",
-                      "api-reference/openAI/gpt-5-codex/official/image-to-text",
-                      "api-reference/openAI/gpt-5-codex/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-codex/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5",
-                    "pages": [
-                      "api-reference/openAI/gpt-5/official/chat",
-                      "api-reference/openAI/gpt-5/official/chat-response",
-                      "api-reference/openAI/gpt-5/official/file-analysis",
-                      "api-reference/openAI/gpt-5/official/image-to-text",
-                      "api-reference/openAI/gpt-5/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-2025-08-07",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-2025-08-07/official/chat",
-                      "api-reference/openAI/gpt-5-2025-08-07/official/chat-response",
-                      "api-reference/openAI/gpt-5-2025-08-07/official/file-analysis",
-                      "api-reference/openAI/gpt-5-2025-08-07/official/image-to-text",
-                      "api-reference/openAI/gpt-5-2025-08-07/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-2025-08-07/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-mini",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-mini/official/chat",
-                      "api-reference/openAI/gpt-5-mini/official/chat-response",
-                      "api-reference/openAI/gpt-5-mini/official/file-analysis",
-                      "api-reference/openAI/gpt-5-mini/official/image-to-text",
-                      "api-reference/openAI/gpt-5-mini/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-mini/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-mini-2025-08-07",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-mini-2025-08-07/official/chat",
-                      "api-reference/openAI/gpt-5-mini-2025-08-07/official/chat-response",
-                      "api-reference/openAI/gpt-5-mini-2025-08-07/official/file-analysis",
-                      "api-reference/openAI/gpt-5-mini-2025-08-07/official/image-to-text",
-                      "api-reference/openAI/gpt-5-mini-2025-08-07/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-mini-2025-08-07/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-5-nano",
-                    "pages": [
-                      "api-reference/openAI/gpt-5-nano/official/chat",
-                      "api-reference/openAI/gpt-5-nano/official/chat-response",
-                      "api-reference/openAI/gpt-5-nano/official/file-analysis",
-                      "api-reference/openAI/gpt-5-nano/official/image-to-text",
-                      "api-reference/openAI/gpt-5-nano/official/image-to-text-response",
-                      "api-reference/openAI/gpt-5-nano/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4.1",
-                    "pages": [
-                      "api-reference/openAI/gpt-4.1/official/chat",
-                      "api-reference/openAI/gpt-4.1/official/chat-response",
-                      "api-reference/openAI/gpt-4.1/official/file-analysis",
-                      "api-reference/openAI/gpt-4.1/official/image-to-text",
-                      "api-reference/openAI/gpt-4.1/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4.1/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4.1-2025-04-14",
-                    "pages": [
-                      "api-reference/openAI/gpt-4.1-2025-04-14/official/chat",
-                      "api-reference/openAI/gpt-4.1-2025-04-14/official/chat-response",
-                      "api-reference/openAI/gpt-4.1-2025-04-14/official/file-analysis",
-                      "api-reference/openAI/gpt-4.1-2025-04-14/official/image-to-text",
-                      "api-reference/openAI/gpt-4.1-2025-04-14/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4.1-2025-04-14/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4.1-mini",
-                    "pages": [
-                      "api-reference/openAI/gpt-4.1-mini/official/chat",
-                      "api-reference/openAI/gpt-4.1-mini/official/chat-response",
-                      "api-reference/openAI/gpt-4.1-mini/official/file-analysis",
-                      "api-reference/openAI/gpt-4.1-mini/official/image-to-text",
-                      "api-reference/openAI/gpt-4.1-mini/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4.1-mini/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4.1-mini-2025-04-14",
-                    "pages": [
-                      "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/chat",
-                      "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/chat-response",
-                      "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/file-analysis",
-                      "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/image-to-text",
-                      "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4.1-mini-2025-04-14/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4.1-nano",
-                    "pages": [
-                      "api-reference/openAI/gpt-4.1-nano/official/chat",
-                      "api-reference/openAI/gpt-4.1-nano/official/chat-response",
-                      "api-reference/openAI/gpt-4.1-nano/official/file-analysis",
-                      "api-reference/openAI/gpt-4.1-nano/official/image-to-text",
-                      "api-reference/openAI/gpt-4.1-nano/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4.1-nano/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4.1-nano-2025-04-14",
-                    "pages": [
-                      "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/chat",
-                      "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/chat-response",
-                      "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/file-analysis",
-                      "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/image-to-text",
-                      "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4.1-nano-2025-04-14/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4o",
-                    "pages": [
-                      "api-reference/openAI/gpt-4o/official/chat",
-                      "api-reference/openAI/gpt-4o/official/chat-response",
-                      "api-reference/openAI/gpt-4o/official/file-analysis",
-                      "api-reference/openAI/gpt-4o/official/image-to-text",
-                      "api-reference/openAI/gpt-4o/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4o/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4o-2024-11-20",
-                    "pages": [
-                      "api-reference/openAI/gpt-4o-2024-11-20/official/chat",
-                      "api-reference/openAI/gpt-4o-2024-11-20/official/chat-response",
-                      "api-reference/openAI/gpt-4o-2024-11-20/official/file-analysis",
-                      "api-reference/openAI/gpt-4o-2024-11-20/official/image-to-text",
-                      "api-reference/openAI/gpt-4o-2024-11-20/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4o-2024-11-20/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4o-2024-08-06",
-                    "pages": [
-                      "api-reference/openAI/gpt-4o-2024-08-06/official/chat",
-                      "api-reference/openAI/gpt-4o-2024-08-06/official/chat-response",
-                      "api-reference/openAI/gpt-4o-2024-08-06/official/file-analysis",
-                      "api-reference/openAI/gpt-4o-2024-08-06/official/image-to-text",
-                      "api-reference/openAI/gpt-4o-2024-08-06/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4o-2024-08-06/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4o-2024-05-13",
-                    "pages": [
-                      "api-reference/openAI/gpt-4o-2024-05-13/official/chat",
-                      "api-reference/openAI/gpt-4o-2024-05-13/official/chat-response",
-                      "api-reference/openAI/gpt-4o-2024-05-13/official/file-analysis",
-                      "api-reference/openAI/gpt-4o-2024-05-13/official/image-to-text",
-                      "api-reference/openAI/gpt-4o-2024-05-13/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4o-2024-05-13/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4o-mini",
-                    "pages": [
-                      "api-reference/openAI/gpt-4o-mini/official/chat",
-                      "api-reference/openAI/gpt-4o-mini/official/chat-response",
-                      "api-reference/openAI/gpt-4o-mini/official/file-analysis",
-                      "api-reference/openAI/gpt-4o-mini/official/image-to-text",
-                      "api-reference/openAI/gpt-4o-mini/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4o-mini/official/web-search-response"
-                    ]
-                  },
-                  {
-                    "group": "gpt-4o-mini-2024-07-18",
-                    "pages": [
-                      "api-reference/openAI/gpt-4o-mini-2024-07-18/official/chat",
-                      "api-reference/openAI/gpt-4o-mini-2024-07-18/official/chat-response",
-                      "api-reference/openAI/gpt-4o-mini-2024-07-18/official/file-analysis",
-                      "api-reference/openAI/gpt-4o-mini-2024-07-18/official/image-to-text",
-                      "api-reference/openAI/gpt-4o-mini-2024-07-18/official/image-to-text-response",
-                      "api-reference/openAI/gpt-4o-mini-2024-07-18/official/web-search-response"
-                    ]
-                  }
+                  "en/guides/introduction",
+                  "en/guides/quickstart",
+                  "en/guides/authentication"
                 ]
               },
               {
-                "group": "Gemini",
-                "icon": "/images/gemini.png",
-                "pages": [
-                  {
-                    "group": "gemini-3.1-pro-preview-customtools",
-                    "pages": [
-                      "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/chat",
-                      "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/image-to-text",
-                      "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/file-analysis",
-                      "api-reference/gemini/gemini-3.1-pro-preview-customtools/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3.1-pro-preview",
-                    "pages": [
-                      "api-reference/gemini/gemini-3.1-pro-preview/official/chat",
-                      "api-reference/gemini/gemini-3.1-pro-preview/official/image-to-text",
-                      "api-reference/gemini/gemini-3.1-pro-preview/official/file-analysis",
-                      "api-reference/gemini/gemini-3.1-pro-preview/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3.1-flash-lite-preview",
-                    "pages": [
-                      "api-reference/gemini/gemini-3.1-flash-lite-preview/official/chat",
-                      "api-reference/gemini/gemini-3.1-flash-lite-preview/official/image-to-text",
-                      "api-reference/gemini/gemini-3.1-flash-lite-preview/official/file-analysis",
-                      "api-reference/gemini/gemini-3.1-flash-lite-preview/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3.1-flash-image-preview",
-                    "pages": [
-                      "api-reference/gemini/gemini-3.1-flash-image-preview/official/image-edit",
-                      "api-reference/gemini/gemini-3.1-flash-image-preview/official/text-to-image"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3-flash-preview",
-                    "pages": [
-                      "api-reference/gemini/gemini-3-flash-preview/official/chat",
-                      "api-reference/gemini/gemini-3-flash-preview/official/image-to-text",
-                      "api-reference/gemini/gemini-3-flash-preview/official/file-analysis",
-                      "api-reference/gemini/gemini-3-flash-preview/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3-pro-image-preview",
-                    "pages": [
-                      "api-reference/gemini/gemini-3-pro-image-preview/official/image-edit",
-                      "api-reference/gemini/gemini-3-pro-image-preview/official/text-to-image"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3-pro-preview-thinking",
-                    "pages": [
-                      "api-reference/gemini/gemini-3-pro-preview-thinking/official/chat",
-                      "api-reference/gemini/gemini-3-pro-preview-thinking/official/image-to-text",
-                      "api-reference/gemini/gemini-3-pro-preview-thinking/official/file-analysis",
-                      "api-reference/gemini/gemini-3-pro-preview-thinking/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-3-pro-preview",
-                    "pages": [
-                      "api-reference/gemini/gemini-3-pro-preview/official/chat",
-                      "api-reference/gemini/gemini-3-pro-preview/official/image-to-text",
-                      "api-reference/gemini/gemini-3-pro-preview/official/file-analysis",
-                      "api-reference/gemini/gemini-3-pro-preview/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.5-pro",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.5-pro/official/chat",
-                      "api-reference/gemini/gemini-2.5-pro/official/image-to-text",
-                      "api-reference/gemini/gemini-2.5-pro/official/file-analysis",
-                      "api-reference/gemini/gemini-2.5-pro/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.5-flash",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.5-flash/official/chat",
-                      "api-reference/gemini/gemini-2.5-flash/official/image-to-text",
-                      "api-reference/gemini/gemini-2.5-flash/official/file-analysis",
-                      "api-reference/gemini/gemini-2.5-flash/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.5-flash-thinking",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.5-flash-thinking/official/chat",
-                      "api-reference/gemini/gemini-2.5-flash-thinking/official/image-to-text",
-                      "api-reference/gemini/gemini-2.5-flash-thinking/official/file-analysis",
-                      "api-reference/gemini/gemini-2.5-flash-thinking/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.5-flash-nothinking",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.5-flash-nothinking/official/chat",
-                      "api-reference/gemini/gemini-2.5-flash-nothinking/official/image-to-text",
-                      "api-reference/gemini/gemini-2.5-flash-nothinking/official/file-analysis",
-                      "api-reference/gemini/gemini-2.5-flash-nothinking/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.5-flash-image",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.5-flash-image/official/image-edit",
-                      "api-reference/gemini/gemini-2.5-flash-image/official/text-to-image"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.5-flash-lite",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.5-flash-lite/official/chat",
-                      "api-reference/gemini/gemini-2.5-flash-lite/official/image-to-text",
-                      "api-reference/gemini/gemini-2.5-flash-lite/official/file-analysis",
-                      "api-reference/gemini/gemini-2.5-flash-lite/official/web-search"
-                    ]
-                  },
-                  {
-                    "group": "gemini-2.0-flash",
-                    "pages": [
-                      "api-reference/gemini/gemini-2.0-flash/official/chat",
-                      "api-reference/gemini/gemini-2.0-flash/official/image-to-text",
-                      "api-reference/gemini/gemini-2.0-flash/official/file-analysis",
-                      "api-reference/gemini/gemini-2.0-flash/official/web-search"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "Claude",
-                "icon": "/images/claude.png",
-                "pages": [
-                  {
-                    "group": "claude-opus-4-8",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-8/text-to-text",
-                      "api-reference/claude/claude-opus-4-8/chat-async-result",
-                      "api-reference/claude/claude-opus-4-8/web-search",
-                      "api-reference/claude/claude-opus-4-8/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-7",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-7/text-to-text",
-                      "api-reference/claude/claude-opus-4-7/chat-async-result",
-                      "api-reference/claude/claude-opus-4-7/web-search",
-                      "api-reference/claude/claude-opus-4-7/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-6",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-6/text-to-text",
-                      "api-reference/claude/claude-opus-4-6/chat-async-result",
-                      "api-reference/claude/claude-opus-4-6/web-search",
-                      "api-reference/claude/claude-opus-4-6/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-6-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-6-thinking/text-to-text",
-                      "api-reference/claude/claude-opus-4-6-thinking/chat-async-result",
-                      "api-reference/claude/claude-opus-4-6-thinking/web-search",
-                      "api-reference/claude/claude-opus-4-6-thinking/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-5-20251101",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-5-20251101/official/text-to-text",
-                      "api-reference/claude/claude-opus-4-5-20251101/official/chat-async-result",
-                      "api-reference/claude/claude-opus-4-5-20251101/official/web-search",
-                      "api-reference/claude/claude-opus-4-5-20251101/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-5-20251101-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-5-20251101-thinking/official/text-to-text",
-                      "api-reference/claude/claude-opus-4-5-20251101-thinking/official/chat-async-result",
-                      "api-reference/claude/claude-opus-4-5-20251101-thinking/official/web-search",
-                      "api-reference/claude/claude-opus-4-5-20251101-thinking/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-1-20250805",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-1-20250805/official/text-to-text",
-                      "api-reference/claude/claude-opus-4-1-20250805/official/chat-async-result",
-                      "api-reference/claude/claude-opus-4-1-20250805/official/web-search",
-                      "api-reference/claude/claude-opus-4-1-20250805/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-opus-4-1-20250805-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-opus-4-1-20250805-thinking/official/text-to-text",
-                      "api-reference/claude/claude-opus-4-1-20250805-thinking/official/chat-async-result",
-                      "api-reference/claude/claude-opus-4-1-20250805-thinking/official/web-search",
-                      "api-reference/claude/claude-opus-4-1-20250805-thinking/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-sonnet-4-6",
-                    "pages": [
-                      "api-reference/claude/claude-sonnet-4-6/text-to-text",
-                      "api-reference/claude/claude-sonnet-4-6/chat-async-result",
-                      "api-reference/claude/claude-sonnet-4-6/web-search",
-                      "api-reference/claude/claude-sonnet-4-6/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-sonnet-4-6-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-sonnet-4-6-thinking/text-to-text",
-                      "api-reference/claude/claude-sonnet-4-6-thinking/chat-async-result",
-                      "api-reference/claude/claude-sonnet-4-6-thinking/web-search",
-                      "api-reference/claude/claude-sonnet-4-6-thinking/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-sonnet-4-5-20250929",
-                    "pages": [
-                      "api-reference/claude/claude-sonnet-4-5-20250929/text-to-text",
-                      "api-reference/claude/claude-sonnet-4-5-20250929/chat-async-result",
-                      "api-reference/claude/claude-sonnet-4-5-20250929/web-search",
-                      "api-reference/claude/claude-sonnet-4-5-20250929/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-sonnet-4-5-20250929-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-sonnet-4-5-20250929-thinking/text-to-text",
-                      "api-reference/claude/claude-sonnet-4-5-20250929-thinking/chat-async-result",
-                      "api-reference/claude/claude-sonnet-4-5-20250929-thinking/web-search",
-                      "api-reference/claude/claude-sonnet-4-5-20250929-thinking/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-sonnet-4-20250514",
-                    "pages": [
-                      "api-reference/claude/claude-sonnet-4-20250514/text-to-text",
-                      "api-reference/claude/claude-sonnet-4-20250514/chat-async-result",
-                      "api-reference/claude/claude-sonnet-4-20250514/web-search",
-                      "api-reference/claude/claude-sonnet-4-20250514/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-sonnet-4-20250514-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-sonnet-4-20250514-thinking/text-to-text",
-                      "api-reference/claude/claude-sonnet-4-20250514-thinking/chat-async-result",
-                      "api-reference/claude/claude-sonnet-4-20250514-thinking/web-search",
-                      "api-reference/claude/claude-sonnet-4-20250514-thinking/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-haiku-4-5-20251001",
-                    "pages": [
-                      "api-reference/claude/claude-haiku-4-5-20251001/official/text-to-text",
-                      "api-reference/claude/claude-haiku-4-5-20251001/official/chat-async-result",
-                      "api-reference/claude/claude-haiku-4-5-20251001/official/web-search",
-                      "api-reference/claude/claude-haiku-4-5-20251001/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-haiku-4-5-20251001-thinking",
-                    "pages": [
-                      "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/text-to-text",
-                      "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/chat-async-result",
-                      "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/web-search",
-                      "api-reference/claude/claude-haiku-4-5-20251001-thinking/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-3-5-sonnet-20241022",
-                    "pages": [
-                      "api-reference/claude/claude-3-5-sonnet-20241022/official/text-to-text",
-                      "api-reference/claude/claude-3-5-sonnet-20241022/official/chat-async-result",
-                      "api-reference/claude/claude-3-5-sonnet-20241022/official/web-search",
-                      "api-reference/claude/claude-3-5-sonnet-20241022/official/file-analysis"
-                    ]
-                  },
-                  {
-                    "group": "claude-3-5-sonnet-20240620",
-                    "pages": [
-                      "api-reference/claude/claude-3-5-sonnet-20240620/official/text-to-text",
-                      "api-reference/claude/claude-3-5-sonnet-20240620/official/chat-async-result",
-                      "api-reference/claude/claude-3-5-sonnet-20240620/official/web-search",
-                      "api-reference/claude/claude-3-5-sonnet-20240620/official/file-analysis"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "火山引擎",
-                "icon": "/images/doubao.png",
-                "pages": [
-                  {
-                    "group": "doubao-seedance-2-0",
-                    "pages": [
-                      "api-reference/byteDance/doubao-seedance-2-0/text-to-video",
-                      "api-reference/byteDance/doubao-seedance-2-0/query-task"
-                    ]
-                  },
-                  {
-                    "group": "doubao-seedance-2-0-fast",
-                    "pages": [
-                      "api-reference/byteDance/doubao-seedance-2-0-fast/text-to-video",
-                      "api-reference/byteDance/doubao-seedance-2-0-fast/query-task"
-                    ]
-                  },
-                  {
-                    "group": "doubao-seedance-2-0-fast-filter-off",
-                    "pages": [
-                      "api-reference/byteDance/doubao-seedance-2-0-fast-filter-off/text-to-video",
-                      "api-reference/byteDance/doubao-seedance-2-0-fast-filter-off/query-task"
-                    ]
-                  },
-                  {
-                    "group": "doubao-seedance-2-0-filter-off",
-                    "pages": [
-                      "api-reference/byteDance/doubao-seedance-2-0-filter-off/text-to-video",
-                      "api-reference/byteDance/doubao-seedance-2-0-filter-off/query-task"
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "kc",
+                "group": "How to use",
                 "icon": "rocket",
                 "pages": [
+                  "en/guides/claude-code",
+                  "en/guides/codex",
+                  "en/guides/cherry-studio",
+                  "en/guides/qwen3-coder",
+                  "en/guides/claude-code-vscode",
+                  "en/guides/vscode-cline",
+                  "en/guides/chatwise",
+                  "en/guides/chatbox",
+                  "en/guides/codebuddy"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API reference",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "API Reference",
+                "root": "en/api-reference/api-overview",
+                "icon": "code",
+                "pages": [
                   {
-                    "group": "kkcc",
+                    "group": "OpenAI",
+                    "icon": "/images/gpt.png",
                     "pages": [
-                      "api-reference/byteDance/kkcc/text-to-video",
-                      "api-reference/byteDance/kkcc/query-task",
-                      "api-reference/byteDance/kkcc/cancel-task"
+                      {
+                        "group": "gpt-6.3-astra",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-6.3-astra/chat",
+                          "en/api-reference/openAI/gpt-6.3-astra/chat-response",
+                          "en/api-reference/openAI/gpt-6.3-astra/file-analysis",
+                          "en/api-reference/openAI/gpt-6.3-astra/image-to-text",
+                          "en/api-reference/openAI/gpt-6.3-astra/image-to-text-response",
+                          "en/api-reference/openAI/gpt-6.3-astra/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.5-pro",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.5-pro/chat",
+                          "en/api-reference/openAI/gpt-5.5-pro/chat-response",
+                          "en/api-reference/openAI/gpt-5.5-pro/file-analysis",
+                          "en/api-reference/openAI/gpt-5.5-pro/image-to-text",
+                          "en/api-reference/openAI/gpt-5.5-pro/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.5-pro/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.5",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.5/chat",
+                          "en/api-reference/openAI/gpt-5.5/chat-response",
+                          "en/api-reference/openAI/gpt-5.5/file-analysis",
+                          "en/api-reference/openAI/gpt-5.5/image-to-text",
+                          "en/api-reference/openAI/gpt-5.5/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.5/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4-pro",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.4-pro/chat",
+                          "en/api-reference/openAI/gpt-5.4-pro/chat-response",
+                          "en/api-reference/openAI/gpt-5.4-pro/file-analysis",
+                          "en/api-reference/openAI/gpt-5.4-pro/image-to-text",
+                          "en/api-reference/openAI/gpt-5.4-pro/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.4-pro/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4-xhigh",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.4-xhigh/chat",
+                          "en/api-reference/openAI/gpt-5.4-xhigh/chat-response",
+                          "en/api-reference/openAI/gpt-5.4-xhigh/file-analysis",
+                          "en/api-reference/openAI/gpt-5.4-xhigh/image-to-text",
+                          "en/api-reference/openAI/gpt-5.4-xhigh/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.4-xhigh/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4-high",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.4-high/chat",
+                          "en/api-reference/openAI/gpt-5.4-high/chat-response",
+                          "en/api-reference/openAI/gpt-5.4-high/file-analysis",
+                          "en/api-reference/openAI/gpt-5.4-high/image-to-text",
+                          "en/api-reference/openAI/gpt-5.4-high/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.4-high/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.4",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.4/chat",
+                          "en/api-reference/openAI/gpt-5.4/chat-response",
+                          "en/api-reference/openAI/gpt-5.4/file-analysis",
+                          "en/api-reference/openAI/gpt-5.4/image-to-text",
+                          "en/api-reference/openAI/gpt-5.4/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.4/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.3-codex",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.3-codex/chat",
+                          "en/api-reference/openAI/gpt-5.3-codex/chat-response",
+                          "en/api-reference/openAI/gpt-5.3-codex/file-analysis",
+                          "en/api-reference/openAI/gpt-5.3-codex/image-to-text",
+                          "en/api-reference/openAI/gpt-5.3-codex/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.3-codex/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5.2-codex",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5.2-codex/chat",
+                          "en/api-reference/openAI/gpt-5.2-codex/chat-response",
+                          "en/api-reference/openAI/gpt-5.2-codex/file-analysis",
+                          "en/api-reference/openAI/gpt-5.2-codex/image-to-text",
+                          "en/api-reference/openAI/gpt-5.2-codex/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5.2-codex/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-image-2.6-sunburst",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-image-2.6-sunburst/image-edit",
+                          "en/api-reference/openAI/gpt-image-2.6-sunburst/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gpt-image-2",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-image-2/image-edit",
+                          "en/api-reference/openAI/gpt-image-2/text-to-image",
+                          "en/api-reference/openAI/gpt-image-2/text-to-image-sp",
+                          "en/api-reference/openAI/gpt-image-2/query-task-sp"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-chat-latest",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-chat-latest/official/chat",
+                          "en/api-reference/openAI/gpt-5-chat-latest/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-chat-latest/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-chat-latest/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-chat-latest/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-chat-latest/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-chat",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-chat/official/chat",
+                          "en/api-reference/openAI/gpt-5-chat/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-chat/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-chat/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-chat/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-chat/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-codex",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-codex/official/chat",
+                          "en/api-reference/openAI/gpt-5-codex/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-codex/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-codex/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-codex/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-codex/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5/official/chat",
+                          "en/api-reference/openAI/gpt-5/official/chat-response",
+                          "en/api-reference/openAI/gpt-5/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-2025-08-07",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-2025-08-07/official/chat",
+                          "en/api-reference/openAI/gpt-5-2025-08-07/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-2025-08-07/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-2025-08-07/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-2025-08-07/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-2025-08-07/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-mini",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-mini/official/chat",
+                          "en/api-reference/openAI/gpt-5-mini/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-mini/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-mini/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-mini/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-mini/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-mini-2025-08-07",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-mini-2025-08-07/official/chat",
+                          "en/api-reference/openAI/gpt-5-mini-2025-08-07/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-mini-2025-08-07/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-mini-2025-08-07/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-mini-2025-08-07/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-mini-2025-08-07/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-5-nano",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-5-nano/official/chat",
+                          "en/api-reference/openAI/gpt-5-nano/official/chat-response",
+                          "en/api-reference/openAI/gpt-5-nano/official/file-analysis",
+                          "en/api-reference/openAI/gpt-5-nano/official/image-to-text",
+                          "en/api-reference/openAI/gpt-5-nano/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-5-nano/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4.1/official/chat",
+                          "en/api-reference/openAI/gpt-4.1/official/chat-response",
+                          "en/api-reference/openAI/gpt-4.1/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4.1/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4.1/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4.1/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-2025-04-14",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4.1-2025-04-14/official/chat",
+                          "en/api-reference/openAI/gpt-4.1-2025-04-14/official/chat-response",
+                          "en/api-reference/openAI/gpt-4.1-2025-04-14/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4.1-2025-04-14/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4.1-2025-04-14/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4.1-2025-04-14/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-mini",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4.1-mini/official/chat",
+                          "en/api-reference/openAI/gpt-4.1-mini/official/chat-response",
+                          "en/api-reference/openAI/gpt-4.1-mini/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4.1-mini/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4.1-mini/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4.1-mini/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-mini-2025-04-14",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4.1-mini-2025-04-14/official/chat",
+                          "en/api-reference/openAI/gpt-4.1-mini-2025-04-14/official/chat-response",
+                          "en/api-reference/openAI/gpt-4.1-mini-2025-04-14/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4.1-mini-2025-04-14/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4.1-mini-2025-04-14/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4.1-mini-2025-04-14/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-nano",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4.1-nano/official/chat",
+                          "en/api-reference/openAI/gpt-4.1-nano/official/chat-response",
+                          "en/api-reference/openAI/gpt-4.1-nano/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4.1-nano/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4.1-nano/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4.1-nano/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4.1-nano-2025-04-14",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4.1-nano-2025-04-14/official/chat",
+                          "en/api-reference/openAI/gpt-4.1-nano-2025-04-14/official/chat-response",
+                          "en/api-reference/openAI/gpt-4.1-nano-2025-04-14/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4.1-nano-2025-04-14/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4.1-nano-2025-04-14/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4.1-nano-2025-04-14/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4o/official/chat",
+                          "en/api-reference/openAI/gpt-4o/official/chat-response",
+                          "en/api-reference/openAI/gpt-4o/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4o/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4o/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4o/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-2024-11-20",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4o-2024-11-20/official/chat",
+                          "en/api-reference/openAI/gpt-4o-2024-11-20/official/chat-response",
+                          "en/api-reference/openAI/gpt-4o-2024-11-20/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4o-2024-11-20/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4o-2024-11-20/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4o-2024-11-20/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-2024-08-06",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4o-2024-08-06/official/chat",
+                          "en/api-reference/openAI/gpt-4o-2024-08-06/official/chat-response",
+                          "en/api-reference/openAI/gpt-4o-2024-08-06/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4o-2024-08-06/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4o-2024-08-06/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4o-2024-08-06/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-2024-05-13",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4o-2024-05-13/official/chat",
+                          "en/api-reference/openAI/gpt-4o-2024-05-13/official/chat-response",
+                          "en/api-reference/openAI/gpt-4o-2024-05-13/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4o-2024-05-13/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4o-2024-05-13/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4o-2024-05-13/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-mini",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4o-mini/official/chat",
+                          "en/api-reference/openAI/gpt-4o-mini/official/chat-response",
+                          "en/api-reference/openAI/gpt-4o-mini/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4o-mini/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4o-mini/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4o-mini/official/web-search-response"
+                        ]
+                      },
+                      {
+                        "group": "gpt-4o-mini-2024-07-18",
+                        "pages": [
+                          "en/api-reference/openAI/gpt-4o-mini-2024-07-18/official/chat",
+                          "en/api-reference/openAI/gpt-4o-mini-2024-07-18/official/chat-response",
+                          "en/api-reference/openAI/gpt-4o-mini-2024-07-18/official/file-analysis",
+                          "en/api-reference/openAI/gpt-4o-mini-2024-07-18/official/image-to-text",
+                          "en/api-reference/openAI/gpt-4o-mini-2024-07-18/official/image-to-text-response",
+                          "en/api-reference/openAI/gpt-4o-mini-2024-07-18/official/web-search-response"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Gemini",
+                    "icon": "/images/gemini.png",
+                    "pages": [
+                      {
+                        "group": "gemini-3.1-pro-preview-customtools",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3.1-pro-preview-customtools/official/chat",
+                          "en/api-reference/gemini/gemini-3.1-pro-preview-customtools/official/image-to-text",
+                          "en/api-reference/gemini/gemini-3.1-pro-preview-customtools/official/file-analysis",
+                          "en/api-reference/gemini/gemini-3.1-pro-preview-customtools/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3.1-pro-preview",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3.1-pro-preview/official/chat",
+                          "en/api-reference/gemini/gemini-3.1-pro-preview/official/image-to-text",
+                          "en/api-reference/gemini/gemini-3.1-pro-preview/official/file-analysis",
+                          "en/api-reference/gemini/gemini-3.1-pro-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3.1-flash-lite-preview",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3.1-flash-lite-preview/official/chat",
+                          "en/api-reference/gemini/gemini-3.1-flash-lite-preview/official/image-to-text",
+                          "en/api-reference/gemini/gemini-3.1-flash-lite-preview/official/file-analysis",
+                          "en/api-reference/gemini/gemini-3.1-flash-lite-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3.1-flash-image-preview",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3.1-flash-image-preview/official/image-edit",
+                          "en/api-reference/gemini/gemini-3.1-flash-image-preview/official/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-flash-preview",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3-flash-preview/official/chat",
+                          "en/api-reference/gemini/gemini-3-flash-preview/official/image-to-text",
+                          "en/api-reference/gemini/gemini-3-flash-preview/official/file-analysis",
+                          "en/api-reference/gemini/gemini-3-flash-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-pro-image-preview",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3-pro-image-preview/official/image-edit",
+                          "en/api-reference/gemini/gemini-3-pro-image-preview/official/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-pro-preview-thinking",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3-pro-preview-thinking/official/chat",
+                          "en/api-reference/gemini/gemini-3-pro-preview-thinking/official/image-to-text",
+                          "en/api-reference/gemini/gemini-3-pro-preview-thinking/official/file-analysis",
+                          "en/api-reference/gemini/gemini-3-pro-preview-thinking/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-3-pro-preview",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-3-pro-preview/official/chat",
+                          "en/api-reference/gemini/gemini-3-pro-preview/official/image-to-text",
+                          "en/api-reference/gemini/gemini-3-pro-preview/official/file-analysis",
+                          "en/api-reference/gemini/gemini-3-pro-preview/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-pro",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.5-pro/official/chat",
+                          "en/api-reference/gemini/gemini-2.5-pro/official/image-to-text",
+                          "en/api-reference/gemini/gemini-2.5-pro/official/file-analysis",
+                          "en/api-reference/gemini/gemini-2.5-pro/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.5-flash/official/chat",
+                          "en/api-reference/gemini/gemini-2.5-flash/official/image-to-text",
+                          "en/api-reference/gemini/gemini-2.5-flash/official/file-analysis",
+                          "en/api-reference/gemini/gemini-2.5-flash/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-thinking",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.5-flash-thinking/official/chat",
+                          "en/api-reference/gemini/gemini-2.5-flash-thinking/official/image-to-text",
+                          "en/api-reference/gemini/gemini-2.5-flash-thinking/official/file-analysis",
+                          "en/api-reference/gemini/gemini-2.5-flash-thinking/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-nothinking",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.5-flash-nothinking/official/chat",
+                          "en/api-reference/gemini/gemini-2.5-flash-nothinking/official/image-to-text",
+                          "en/api-reference/gemini/gemini-2.5-flash-nothinking/official/file-analysis",
+                          "en/api-reference/gemini/gemini-2.5-flash-nothinking/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-image",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.5-flash-image/official/image-edit",
+                          "en/api-reference/gemini/gemini-2.5-flash-image/official/text-to-image"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.5-flash-lite",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.5-flash-lite/official/chat",
+                          "en/api-reference/gemini/gemini-2.5-flash-lite/official/image-to-text",
+                          "en/api-reference/gemini/gemini-2.5-flash-lite/official/file-analysis",
+                          "en/api-reference/gemini/gemini-2.5-flash-lite/official/web-search"
+                        ]
+                      },
+                      {
+                        "group": "gemini-2.0-flash",
+                        "pages": [
+                          "en/api-reference/gemini/gemini-2.0-flash/official/chat",
+                          "en/api-reference/gemini/gemini-2.0-flash/official/image-to-text",
+                          "en/api-reference/gemini/gemini-2.0-flash/official/file-analysis",
+                          "en/api-reference/gemini/gemini-2.0-flash/official/web-search"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Claude",
+                    "icon": "/images/claude.png",
+                    "pages": [
+                      {
+                        "group": "claude-opus-4-8",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-8/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-8/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-8/web-search",
+                          "en/api-reference/claude/claude-opus-4-8/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-7",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-7/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-7/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-7/web-search",
+                          "en/api-reference/claude/claude-opus-4-7/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-6",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-6/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-6/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-6/web-search",
+                          "en/api-reference/claude/claude-opus-4-6/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-6-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-6-thinking/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-6-thinking/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-6-thinking/web-search",
+                          "en/api-reference/claude/claude-opus-4-6-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-5-20251101",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-5-20251101/official/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-5-20251101/official/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-5-20251101/official/web-search",
+                          "en/api-reference/claude/claude-opus-4-5-20251101/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-5-20251101-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-5-20251101-thinking/official/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-5-20251101-thinking/official/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-5-20251101-thinking/official/web-search",
+                          "en/api-reference/claude/claude-opus-4-5-20251101-thinking/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-1-20250805",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-1-20250805/official/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-1-20250805/official/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-1-20250805/official/web-search",
+                          "en/api-reference/claude/claude-opus-4-1-20250805/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-opus-4-1-20250805-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-opus-4-1-20250805-thinking/official/text-to-text",
+                          "en/api-reference/claude/claude-opus-4-1-20250805-thinking/official/chat-async-result",
+                          "en/api-reference/claude/claude-opus-4-1-20250805-thinking/official/web-search",
+                          "en/api-reference/claude/claude-opus-4-1-20250805-thinking/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-6",
+                        "pages": [
+                          "en/api-reference/claude/claude-sonnet-4-6/text-to-text",
+                          "en/api-reference/claude/claude-sonnet-4-6/chat-async-result",
+                          "en/api-reference/claude/claude-sonnet-4-6/web-search",
+                          "en/api-reference/claude/claude-sonnet-4-6/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-6-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-sonnet-4-6-thinking/text-to-text",
+                          "en/api-reference/claude/claude-sonnet-4-6-thinking/chat-async-result",
+                          "en/api-reference/claude/claude-sonnet-4-6-thinking/web-search",
+                          "en/api-reference/claude/claude-sonnet-4-6-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-5-20250929",
+                        "pages": [
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929/text-to-text",
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929/chat-async-result",
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929/web-search",
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-5-20250929-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929-thinking/text-to-text",
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929-thinking/chat-async-result",
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929-thinking/web-search",
+                          "en/api-reference/claude/claude-sonnet-4-5-20250929-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-20250514",
+                        "pages": [
+                          "en/api-reference/claude/claude-sonnet-4-20250514/text-to-text",
+                          "en/api-reference/claude/claude-sonnet-4-20250514/chat-async-result",
+                          "en/api-reference/claude/claude-sonnet-4-20250514/web-search",
+                          "en/api-reference/claude/claude-sonnet-4-20250514/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-sonnet-4-20250514-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-sonnet-4-20250514-thinking/text-to-text",
+                          "en/api-reference/claude/claude-sonnet-4-20250514-thinking/chat-async-result",
+                          "en/api-reference/claude/claude-sonnet-4-20250514-thinking/web-search",
+                          "en/api-reference/claude/claude-sonnet-4-20250514-thinking/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-haiku-4-5-20251001",
+                        "pages": [
+                          "en/api-reference/claude/claude-haiku-4-5-20251001/official/text-to-text",
+                          "en/api-reference/claude/claude-haiku-4-5-20251001/official/chat-async-result",
+                          "en/api-reference/claude/claude-haiku-4-5-20251001/official/web-search",
+                          "en/api-reference/claude/claude-haiku-4-5-20251001/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-haiku-4-5-20251001-thinking",
+                        "pages": [
+                          "en/api-reference/claude/claude-haiku-4-5-20251001-thinking/official/text-to-text",
+                          "en/api-reference/claude/claude-haiku-4-5-20251001-thinking/official/chat-async-result",
+                          "en/api-reference/claude/claude-haiku-4-5-20251001-thinking/official/web-search",
+                          "en/api-reference/claude/claude-haiku-4-5-20251001-thinking/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-3-5-sonnet-20241022",
+                        "pages": [
+                          "en/api-reference/claude/claude-3-5-sonnet-20241022/official/text-to-text",
+                          "en/api-reference/claude/claude-3-5-sonnet-20241022/official/chat-async-result",
+                          "en/api-reference/claude/claude-3-5-sonnet-20241022/official/web-search",
+                          "en/api-reference/claude/claude-3-5-sonnet-20241022/official/file-analysis"
+                        ]
+                      },
+                      {
+                        "group": "claude-3-5-sonnet-20240620",
+                        "pages": [
+                          "en/api-reference/claude/claude-3-5-sonnet-20240620/official/text-to-text",
+                          "en/api-reference/claude/claude-3-5-sonnet-20240620/official/chat-async-result",
+                          "en/api-reference/claude/claude-3-5-sonnet-20240620/official/web-search",
+                          "en/api-reference/claude/claude-3-5-sonnet-20240620/official/file-analysis"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "火山引擎",
+                    "icon": "/images/doubao.png",
+                    "pages": [
+                      {
+                        "group": "doubao-seedance-2-0",
+                        "pages": [
+                          "en/api-reference/byteDance/doubao-seedance-2-0/text-to-video",
+                          "en/api-reference/byteDance/doubao-seedance-2-0/query-task"
+                        ]
+                      },
+                      {
+                        "group": "doubao-seedance-2-0-fast",
+                        "pages": [
+                          "en/api-reference/byteDance/doubao-seedance-2-0-fast/text-to-video",
+                          "en/api-reference/byteDance/doubao-seedance-2-0-fast/query-task"
+                        ]
+                      },
+                      {
+                        "group": "doubao-seedance-2-0-fast-filter-off",
+                        "pages": [
+                          "en/api-reference/byteDance/doubao-seedance-2-0-fast-filter-off/text-to-video",
+                          "en/api-reference/byteDance/doubao-seedance-2-0-fast-filter-off/query-task"
+                        ]
+                      },
+                      {
+                        "group": "doubao-seedance-2-0-filter-off",
+                        "pages": [
+                          "en/api-reference/byteDance/doubao-seedance-2-0-filter-off/text-to-video",
+                          "en/api-reference/byteDance/doubao-seedance-2-0-filter-off/query-task"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "kc",
+                    "icon": "rocket",
+                    "pages": [
+                      {
+                        "group": "kkcc",
+                        "pages": [
+                          "en/api-reference/byteDance/kkcc/text-to-video",
+                          "en/api-reference/byteDance/kkcc/query-task",
+                          "en/api-reference/byteDance/kkcc/cancel-task"
+                        ]
+                      }
                     ]
                   }
                 ]

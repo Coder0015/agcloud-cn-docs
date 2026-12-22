@@ -1,4 +1,4 @@
-export const ClaudeChatResponse = ({ successJson, title = "Sync Chat Response", streaming = false, groupId = "" }) => {
+export const ClaudeChatResponse = ({ successJson, title = "同步对话响应", streaming = false, groupId = "" }) => {
   const prefix = groupId ? `[${groupId}] ` : "";
   const error400 = `{
     "type": "error",
@@ -56,28 +56,28 @@ export const ClaudeChatResponse = ({ successJson, title = "Sync Chat Response", 
       <h3>{title}</h3>
 
       <CodeGroup>
-        <CodeBlock language={streaming ? "text" : "json"} filename={streaming ? `${prefix}200 - Success (SSE)` : `${prefix}200 - Success`}>
+        <CodeBlock language={streaming ? "text" : "json"} filename={streaming ? `${prefix}200 - 流式响应 (SSE)` : `${prefix}200 - 成功`}>
           {successJson}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}400 - Bad Request`}>
+        <CodeBlock language="json" filename={`${prefix}400 - 请求错误`}>
           {error400}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}401 - Unauthorized`}>
+        <CodeBlock language="json" filename={`${prefix}401 - 未授权`}>
           {error401}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}402 - Insufficient Balance`}>
+        <CodeBlock language="json" filename={`${prefix}402 - 余额不足`}>
           {error402}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}403 - Quota Exceeded`}>
+        <CodeBlock language="json" filename={`${prefix}403 - 超出配额`}>
           {error403}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}404 - Invalid URL`}>
+        <CodeBlock language="json" filename={`${prefix}404 - 无效 URL`}>
           {error404}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}429 - Too Many Requests`}>
+        <CodeBlock language="json" filename={`${prefix}429 - 请求过于频繁`}>
           {error429}
         </CodeBlock>
-        <CodeBlock language="json" filename={`${prefix}500 - Internal Server Error`}>
+        <CodeBlock language="json" filename={`${prefix}500 - 内部服务器错误`}>
           {error500}
         </CodeBlock>
       </CodeGroup>

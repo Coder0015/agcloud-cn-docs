@@ -1,64 +1,64 @@
 ---
 title: "Chatbox AI"
 icon: "bird"
-description: "Chatbox AI, Your Ultimate AI Copilot on any device."
+description: "Chatbox AI：适用于各种设备的全能 AI 助手"
 ---
 
-## What is Chatbox AI
+## 什么是 Chatbox AI {#what-is-chatbox-ai}
 
-Chatbox AI is a cross-platform desktop client that connects your AGCloud account and personal API keys to a unified interface. Conversations, history, and generated assets live on your device, while quick switches between GPT, Claude, Gemini, and other providers keep your workflow fluid.
+Chatbox AI 是一款跨平台桌面客户端，可将你的 AGCloud 账号和个人 API Key 接入统一的界面。对话、历史记录和生成的资源均存储在你的设备上，同时你可以在 GPT、Claude、Gemini 等不同提供商之间快速切换，让工作流程保持流畅。
 
-## Features
+## 功能特性 {#features}
 
 <CardGroup cols={2}>
-  <Card title="Chat with Documents & Images" color="#16A34A" icon="images">
-    Upload PDFs, slides, screenshots, or snippets and Chatbox extracts the context to answer follow-up questions instantly.
+  <Card title="与文档和图像对话" color="#16A34A" icon="images">
+    上传 PDF、幻灯片、截图或文本片段，Chatbox 会提取其中的上下文，立即回答后续问题。
   </Card>
-  <Card title="Code Magic: Generate & Preview" color="#0F766E" icon="laptop-code">
-    Generate runnable snippets, review diffs, and preview UI ideas without leaving your workspace.
+  <Card title="代码魔法：生成与预览" color="#0F766E" icon="laptop-code">
+    无需离开工作区，即可生成可运行的代码片段、审查代码差异并预览 UI 创意。
   </Card>
-  <Card title="Real-Time Web Search & Browsing" color="#2563EB" icon="search">
-    Trigger live search when you need up-to-date facts or references and keep citations collected in one place.
+  <Card title="实时网页搜索与浏览" color="#2563EB" icon="search">
+    在需要最新事实或参考资料时发起实时搜索，并将引用集中保存在一处。
   </Card>
-  <Card title="Visualized Insights with AI Charts" color="#9333EA" icon="monitor-waveform">
-    Turn raw tables or prompts into clean charts so stakeholders grasp trends at a glance.
+  <Card title="借助 AI 图表呈现可视化洞察" color="#9333EA" icon="monitor-waveform">
+    将原始表格或提示词转换为简洁清晰的图表，让相关人员一眼掌握趋势。
   </Card>
-  <Card title="AI-Powered Image Creation" color="#DB2777" icon="wand">
-    Produce illustrations, UI mockups, and marketing assets using built-in image generation models.
+  <Card title="AI 驱动的图像创作" color="#DB2777" icon="wand">
+    使用内置的图像生成模型制作插画、UI 原型图和营销素材。
   </Card>
-  <Card title="LaTeX & Markdown Rendering" color="#F97316" icon="book-bible">
-    Render equations and formatted documents inline to simplify collaboration with researchers and engineers.
+  <Card title="LaTeX 与 Markdown 渲染" color="#F97316" icon="book-bible">
+    内联渲染公式和格式化文档，简化与研究人员及工程师的协作。
   </Card>
 </CardGroup>
 
-## Step 1: Installation
-- Download the latest desktop release for macOS, Windows, or Linux from https://chatboxai.app.
-- Install the application following your OS prompt, then launch Chatbox AI and sign in with your AGCloud credentials.
-- (Optional) Open **Settings → General** to set the default download folder for transcripts and assets before you start chatting.
+## 第 1 步：安装 {#step-1-installation}
+- 从 https://chatboxai.app 下载适用于 macOS、Windows 或 Linux 的最新桌面版。
+- 按照操作系统提示安装应用，然后启动 Chatbox AI 并使用你的 AGCloud 账号凭据登录。
+- （可选）开始聊天前，打开 **设置 → 通用**，设置对话记录和资源的默认下载文件夹。
 
-## Step 2: Add AGCloud Configuration
-Some Claude models are not fully compatible with the OpenAI-format endpoints, which can cause slow or stalled responses. When connecting to Claude, switch to the dedicated `Anthropic` provider so the correct API schema is used.
+## 第 2 步：添加 AGCloud 配置 {#step-2-add-agcloud-configuration}
+部分 Claude 模型与 OpenAI 格式的端点并不完全兼容，可能导致响应缓慢或停滞。连接 Claude 时，请切换到专用的 `Anthropic` 提供商，以确保使用正确的 API 协议格式。
 
-**2.1 Configure OpenAI and Google Providers**
+**2.1 配置 OpenAI 和 Google 提供商**
 
 <img src="/images/chatbox/step-1.png" style={{ width: "100%", height: "auto"}} />
 
-**Add Models**
+**添加模型**
 <img src="/images/chatbox/step-2.png" style={{ width: "100%", height: "auto"}} />
 
-**2.2 Configure Anthropic Provider**
-- Repeat the first bullet from 2.1 to open **Settings → Providers** and choose `Anthropic`.
-- Replace the **API Host** with `https://api.suanliwadi.com/v1` so requests are routed through AGCloud.
+**2.2 配置 Anthropic 提供商**
+- 按照 2.1 中的首个步骤，打开 **设置 → 提供商** 并选择 `Anthropic`。
+- 将 **API 主机** 替换为 `https://api.suanliwadi.com/v1`，使请求经由 AGCloud 路由。
 <img src="/images/chatbox/claude.png" style={{ width: "100%", height: "auto"}} />
 
 
-## Step 3: Start Chat
-- Choose a model from the top selector or the command palette shortcut `⌘/Ctrl + K`.
-- Drag documents or images into the message box to enable context-aware answers.
-- Use the sidebar history to pin important conversations so they sync across devices.
+## 第 3 步：开始聊天 {#step-3-start-chat}
+- 从顶部选择器中选择模型，或使用命令面板快捷键 `⌘/Ctrl + K`。
+- 将文档或图像拖入消息框，即可获得结合上下文的回答。
+- 通过侧边栏的历史记录置顶重要对话，以便这些对话在各设备间同步。
 <img src="/images/chatbox/step-3.png" style={{ width: "100%", height: "auto"}} />
 
-## Step 4: Manage Data
-- Export transcripts via the **⋯** menu in each conversation; choose JSON or Markdown for downstream tools.
-- Toggle **Local Cache Only** in **Settings → Privacy** if you need to keep all assets on-device.
-- Set up scheduled backups by linking a folder to cloud storage (iCloud, OneDrive, etc.) so your prompts and attachments remain safe.
+## 第 4 步：管理数据 {#step-4-manage-data}
+- 通过每个对话中的 **⋯** 菜单导出对话记录；可选择 JSON 或 Markdown 格式供下游工具使用。
+- 如需将所有资源保存在设备本地，请在 **设置 → 隐私** 中开启 **仅使用本地缓存**。
+- 将文件夹关联到云存储（iCloud、OneDrive 等）以设置定时备份，确保提示词和附件安全无虞。

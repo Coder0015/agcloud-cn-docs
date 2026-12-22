@@ -1,0 +1,25 @@
+---
+title: "Text to Video"
+api: "POST /api/v3/contents/generations/tasks"
+description: ""
+mode: "wide"
+---
+
+import AuthorizationHeader from "/en/snippets/authorization-header.mdx"
+import { TextToVideoOfficialRequest } from "/en/snippets/byteDance/text-to-video-official.jsx"
+import { ByteDanceChatResponse } from '/en/snippets/byteDance/chat-response.jsx'
+import { TextToVideoParams } from '/en/snippets/byteDance/text-to-video-params.jsx'
+
+<AuthorizationHeader />
+
+<TextToVideoOfficialRequest model="doubao-seedance-2-0-fast"/>
+
+<ByteDanceChatResponse successJson={`{
+        "id": "xxxxx"
+}`}/>
+
+<Note>
+Task status will be: `queued`, `pending`(`running`), `success`(`succeeded`), `failed`, `expired`, `cancelled`
+</Note>
+
+<TextToVideoParams model="doubao-seedance-2-0-fast" />
