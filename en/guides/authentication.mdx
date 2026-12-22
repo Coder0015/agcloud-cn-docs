@@ -10,7 +10,7 @@ AGCloud API uses Bearer token authentication. All API requests must include your
 
 ### Get Your API Key
 
-1. Sign up for a AGCloud account at [**Dashboard**](https://developer.suanliwadi.com)
+1. Sign up for an AGCloud account at [**Dashboard**](https://developer.suanliwadi.com)
 2. Navigate to the API Keys section in your Dashboard
 3. Generate a new API key
 4. Copy and securely store your API key
@@ -47,7 +47,7 @@ curl https://api.suanliwadi.com/v1/messages \
 
 </CodeGroup>
 
-## Envitonment Variables
+## Environment Variables
 
 ### Recommended Setup
 
@@ -130,7 +130,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 </CodeGroup>
 
 <Note>
-  Important! Remember add `.env` to your `.gitignore` file to prevent accidentally committing secrets.
+  Important! Remember to add `.env` to your `.gitignore` file to prevent accidentally committing secrets.
 </Note>
 
 ## Authentication Errors
@@ -231,9 +231,9 @@ The server encountered an unexpected condition that prevented it from fulfilling
     Regularly rotate your API keys to minimize security risks. Generate new keys and update your applications before revoking old ones.
   </Accordion>
   <Accordion icon="code-pull-request-closed" title="Use Different Keys for Different Environments">
-    Use sepatate API Keys for development, staging, and production environments.
+    Use separate API Keys for development, staging, and production environments.
   </Accordion>
-  <Accordion icon="monitor-waveform" title="Monitor API KeyUsage">
+  <Accordion icon="monitor-waveform" title="Monitor API Key Usage">
     Regularly check your API usage in dashboard to detect any on rasks.
   </Accordion>
   <Accordion icon="hourglass-start" title="Implement Rate Limiting">
