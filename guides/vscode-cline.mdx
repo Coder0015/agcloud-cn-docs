@@ -1,12 +1,12 @@
 ---
 title: "VS Code - Cline AI"
 icon: "basketball"
-description: "在 Visual Studio Code 中使用 AGCloud 模型配置 Cline AI 编程助手。"
+description: "在 Visual Studio Code 中使用 TobToken 模型配置 Cline AI 编程助手。"
 ---
 
 ## 什么是 Cline AI？ {#what-is-cline-ai}
 
-Cline AI 是一款开源的 Visual Studio Code 扩展，它将大语言模型与“解释器”工作流程相结合。它可以读取你的工作区、起草代码修改、在集成终端中执行任务，并在应用更改前请求确认。搭配 AGCloud 模型使用时，它就像一位安全可靠的编程助手，始终在你的本地编辑器中工作。
+Cline AI 是一款开源的 Visual Studio Code 扩展，它将大语言模型与“解释器”工作流程相结合。它可以读取你的工作区、起草代码修改、在集成终端中执行任务，并在应用更改前请求确认。搭配 TobToken 模型使用时，它就像一位安全可靠的编程助手，始终在你的本地编辑器中工作。
 
 ## 功能特性 {#features}
 
@@ -29,8 +29,8 @@ Cline AI 是一款开源的 Visual Studio Code 扩展，它将大语言模型与
 
 - Visual Studio Code 1.85 或更高版本
 - Node.js 18+（Cline CLI 辅助工具所需）
-- 一个拥有可用 API Key 的 [**AGCloud**](https://developer.tobtoken.com/) 账号
-- Visual Studio Code 能够联网访问 AGCloud 端点
+- 一个拥有可用 API Key 的 [**TobToken**](https://developer.tobtoken.com/) 账号
+- Visual Studio Code 能够联网访问 TobToken 端点
 
 ## 第 1 步：安装 Cline 扩展 {#step-1-install-the-cline-extension}
 
@@ -47,7 +47,7 @@ Cline AI 是一款开源的 Visual Studio Code 扩展，它将大语言模型与
 2. 打开命令面板（`Ctrl+Shift+P` / `Cmd+Shift+P`），选择 `Cline: Initialize`。
 3. 选择 `OpenAI Compatible` API 提供商。
 4. 在 Base URL 中输入 `https://api.tobtoken.com/v1`。
-5. 粘贴你在 [**AGCloud 控制台**](https://developer.tobtoken.com) 生成的 **API Key**。
+5. 粘贴你在 [**TobToken 控制台**](https://developer.tobtoken.com) 生成的 **API Key**。
 6. 输入你想使用的 `Model ID`。所有可用模型请见 `https://api.tobtoken.com/v1/models`
 
 <Note>需要更多模型？请浏览 https://api.tobtoken.com/v1/models 中的模型目录，并相应更新 `model` 字段。</Note>

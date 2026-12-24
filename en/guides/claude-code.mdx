@@ -8,11 +8,11 @@ icon: "laptop-code"
 > [**Claude Code**](https://docs.anthropic.com/en/docs/claude-code) is a terminal-based AI development assistant created by Anthropic. It enables developers to accelerate coding workflows by using natural language to generate code, troubleshoot issues, refactor existing implementations, and perform a wide range of engineering tasks directly from the command line.
 
 <Note>
-  AGCloud provides a fully Anthropic-compatible API endpoint. Claude Code will display model names like `claude-sonnet-4-6`, but the actual model running behind the scenes is your chosen model (e.g., GLM-5, Kimi-K2.5, etc.).
+  TobToken provides a fully Anthropic-compatible API endpoint. Claude Code will display model names like `claude-sonnet-4-6`, but the actual model running behind the scenes is your chosen model (e.g., GLM-5, Kimi-K2.5, etc.).
 </Note>
 
 <Tip>
-  With **AGCloud**, you can use **160+ AI models** from top providers (Claude, OpenAI, Gemini, GLM, Kimi, MiniMax, DeepSeek, and more) directly in Claude Code — all with a single API key and **no code changes** required.
+  With **TobToken**, you can use **160+ AI models** from top providers (Claude, OpenAI, Gemini, GLM, Kimi, MiniMax, DeepSeek, and more) directly in Claude Code — all with a single API key and **no code changes** required.
 </Tip>
 
 ## Two Ways to Use Claude Code
@@ -48,7 +48,7 @@ claude
   During your first run, Claude Code will prompt you to log in to your Anthropic account. You can **skip this step**.
 </Note>
 
-## Step 2: Configure AGCloud API
+## Step 2: Configure TobToken API
 
 ### Quick Jump: 
   - [macOS/Linux(Ubuntu) configuration](#macos-linux-setup) 
@@ -149,7 +149,7 @@ On Windows the config file lives at `C:\\Users\\<USERNAME>\\.claude\\settings.js
 
 ## Step 3: Choose Your Model
 
-By default, Claude Code maps its internal model tiers to specific models. With AGCloud, you can customize which model powers each tier.
+By default, Claude Code maps its internal model tiers to specific models. With TobToken, you can customize which model powers each tier.
 
 ### Default Model Mapping
 
@@ -200,12 +200,12 @@ You can now use natural language to interact with your codebase:
 ```
 
 <Note>
-  Claude Code will show model names like `claude-sonnet-4-20250514` in the UI, but the actual model running is your configured AGCloud model (e.g., GLM-5, Kimi-K2.5, etc.). This is expected behavior.
+  Claude Code will show model names like `claude-sonnet-4-20250514` in the UI, but the actual model running is your configured TobToken model (e.g., GLM-5, Kimi-K2.5, etc.). This is expected behavior.
 </Note>
 
 ## Available Models
 
-Below are the recommended coding models provided by AGCloud:
+Below are the recommended coding models provided by TobToken:
 
 | **Model Name**  | **Use For**                               | **Speed**  |
 | :-------------- |  :---------------------------------------- | :--------- |
@@ -214,7 +214,7 @@ Below are the recommended coding models provided by AGCloud:
 | `claude-haiku-4-5-20251001`   |  Quick completions, lightweight tasks      | 🌟🌟🌟🌟 |
 
 <Tip>
-  AGCloud supports **160+ models**. You can use any model from the [**model list**](https://api.tobtoken.com/v1/models) as long as it supports the chat completions API.
+  TobToken supports **160+ models**. You can use any model from the [**model list**](https://api.tobtoken.com/v1/models) as long as it supports the chat completions API.
 </Tip>
 
 ## FAQ
@@ -230,7 +230,7 @@ claude
 
 ### 2. Why does the UI still show “Claude” model names?
 
-This behavior is intentional. Claude Code relies on Anthropic’s native model identifiers internally. AGCloud functions as a passthrough layer—it accepts requests using Claude model names and forwards them to the model you’ve configured. The underlying capabilities remain the same; only the displayed model name changes.
+This behavior is intentional. Claude Code relies on Anthropic’s native model identifiers internally. TobToken functions as a passthrough layer—it accepts requests using Claude model names and forwards them to the model you’ve configured. The underlying capabilities remain the same; only the displayed model name changes.
 
 ### 3. Manual config changes not taking effect?
 
@@ -258,7 +258,7 @@ npm update -g @anthropic-ai/claude-code
 
 If you encounter connection errors:
 
-1. Verify your API key is valid: visit **AGCloud** [Dashboard](https://developer.tobtoken.com/)
+1. Verify your API key is valid: visit **TobToken** [Dashboard](https://developer.tobtoken.com/)
 2. Check that `ANTHROPIC_BASE_URL` is set to `https://api.tobtoken.com` (no trailing slash)
 3. Test connectivity:
 
@@ -271,7 +271,7 @@ curl https://api.tobtoken.com/v1/messages \
 
 ## Resources Links
 
-- **AGCloud Dashboard**: [**developer.tobtoken.com**](https://developer.tobtoken.com)
+- **TobToken Dashboard**: [**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Claude Code Official Docs**: [**docs.anthropic.com/claude-code**](https://docs.anthropic.com/en/docs/claude-code)
 - **VS Code Claude Code Docs**: [**code.claude.com/docs/en/vs-code**](https://code.claude.com/docs/en/vs-code#extension-settings)
 - **Node.js Download**: [**nodejs.org**](http://nodejs.org)

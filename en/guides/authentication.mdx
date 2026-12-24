@@ -6,11 +6,11 @@ description: "Learn how to authenticate your API requests"
 
 ## API Key Authentication
 
-AGCloud API uses Bearer token authentication. All API requests must include your API key in the Authorization header.
+TobToken API uses Bearer token authentication. All API requests must include your API key in the Authorization header.
 
 ### Get Your API Key
 
-1. Sign up for a AGCloud account at [**Dashboard**](https://developer.tobtoken.com)
+1. Sign up for a TobToken account at [**Dashboard**](https://developer.tobtoken.com)
 2. Navigate to the API Keys section in your Dashboard
 3. Generate a new API key
 4. Copy and securely store your API key
@@ -56,17 +56,17 @@ Store your `API key` in environment variables instead of hardcoding it:
 <CodeGroup>
 
 ```shellscript Linux/macOS
-export AGCLOUD_API_KEY="<YOUR_API_KEY>"
+export TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript Windows PowerShell
-$env:AGCLOUD_API_KEY="<YOUR_API_KEY>"
+$env:TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript .env File
-AGCLOUD_API_KEY=<YOUR_API_KEY>
+TOBTOKEN_API_KEY=<YOUR_API_KEY>
 ```
 
 </CodeGroup>
@@ -83,21 +83,21 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-api_key = os.getenv("AGCLOUD_API_KEY")
+api_key = os.getenv("TOBTOKEN_API_KEY")
 ```
 
 
 ```javascript Node.js
 // Install dotenv
 require('dotenv').config();
-const apiKey = process.env.AGCLOUD_API_KEY;
+const apiKey = process.env.TOBTOKEN_API_KEY;
 ```
 
 ```go Go
 // Install godotenv
 // https://github.com/joho/godotenv
 import "os"
-var apiKey = os.Getenv("AGCLOUD_API_KEY")
+var apiKey = os.Getenv("TOBTOKEN_API_KEY")
 ```
 
 ```java Java
@@ -106,7 +106,7 @@ var apiKey = os.Getenv("AGCLOUD_API_KEY")
 import io.github.cdimascio.dotenv.Dotenv;
 
 Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
-String apiKey = dotenv.get("AGCLOUD_API_KEY");
+String apiKey = dotenv.get("TOBTOKEN_API_KEY");
 ```
 
 ```php PHP
@@ -115,7 +115,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
-$apiKey = $_ENV['AGCLOUD_API_KEY'] ?? null;
+$apiKey = $_ENV['TOBTOKEN_API_KEY'] ?? null;
 ```
 
 ```csharp C#
@@ -124,7 +124,7 @@ using System;
 using DotNetEnv;
 
 Env.Load();
-var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
+var apiKey = Environment.GetEnvironmentVariable("TOBTOKEN_API_KEY");
 ```
 
 </CodeGroup>
@@ -271,4 +271,4 @@ If you’re experiencing authentication issues:
 - Check that your API key is correctly formatted
 - Verify your key hasn’t been revoked
 - Ensure you’re using the correct API endpoint
-- Contact AGCloud support through the [customer dashboard](https://developer.tobtoken.com) for help.
+- Contact TobToken support through the [customer dashboard](https://developer.tobtoken.com) for help.

@@ -1,12 +1,12 @@
 ---
 title: "VS Code - Cline AI"
 icon: "basketball"
-description: "Set up the Cline AI coding assistant in Visual Studio Code with AGCloud models."
+description: "Set up the Cline AI coding assistant in Visual Studio Code with TobToken models."
 ---
 
 ## What is Cline AI?
 
-Cline AI is an open-source Visual Studio Code extension that pairs large language models with an “interpreter” workflow. It can read your workspace, draft code edits, run tasks in the integrated terminal, and ask for confirmation before applying changes. When paired with AGCloud models, it gives you a secure copilot that stays inside your local editor.
+Cline AI is an open-source Visual Studio Code extension that pairs large language models with an “interpreter” workflow. It can read your workspace, draft code edits, run tasks in the integrated terminal, and ask for confirmation before applying changes. When paired with TobToken models, it gives you a secure copilot that stays inside your local editor.
 
 ## Features
 
@@ -29,8 +29,8 @@ Cline AI is an open-source Visual Studio Code extension that pairs large languag
 
 - Visual Studio Code 1.85 or later
 - Node.js 18+ (required for the Cline CLI helper)
-- An [**AGCloud**](https://developer.tobtoken.com/) account with an active API key
-- Internet access from Visual Studio Code to reach AGCloud endpoints
+- An [**TobToken**](https://developer.tobtoken.com/) account with an active API key
+- Internet access from Visual Studio Code to reach TobToken endpoints
 
 ## Step 1: Install the Cline Extension
 
@@ -47,7 +47,7 @@ Cline AI is an open-source Visual Studio Code extension that pairs large languag
 2. Launch the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and select `Cline: Initialize`.
 3. Select `OpenAI Compatible` API Provider.
 4. Input `https://api.tobtoken.com/v1` to Base URL.
-5. Paste your **API Key** where generated in [**AGCloud Dashboard**](https://developer.tobtoken.com).
+5. Paste your **API Key** where generated in [**TobToken Dashboard**](https://developer.tobtoken.com).
 6. Input `Model ID` you want to use. See all models in `https://api.tobtoken.com/v1/models`
 
 <Note>Need additional models? Browse the catalog at https://api.tobtoken.com/v1/models and update the `model` field accordingly.</Note>

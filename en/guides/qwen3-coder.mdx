@@ -1,17 +1,17 @@
 ---
 title: "Qwen3 Coder"
 icon: "person-walking"
-description: "Learn how to install, configure, and use Qwen3 Coder with AGCloud API"
+description: "Learn how to install, configure, and use Qwen3 Coder with TobToken API"
 ---
 
-Use AGCloud models in Qwen3 Coder — a terminal-based AI coding assistant powered by Qwen.
+Use TobToken models in Qwen3 Coder — a terminal-based AI coding assistant powered by Qwen.
 
 ## What is Qwen3 Coder?
 
 > [**Qwen3 Coder**](https://qwenlm.github.io/qwen-code-docs/zh/users/overview/) is a terminal-based AI coding assistant built on Qwen models. It enables developers to write, debug, and refactor code using natural language directly from the command line. Qwen3 Coder supports multiple AI providers through OpenAI-compatible, Anthropic, and Gemini API formats.
 
 <Tip>
-  With **AGCloud**, you can use **160\+ AI models** from top providers (GLM, Kimi, MiniMax, DeepSeek, and more) directly in Qwen3 Coder — all with a single API key.
+  With **TobToken**, you can use **160\+ AI models** from top providers (GLM, Kimi, MiniMax, DeepSeek, and more) directly in Qwen3 Coder — all with a single API key.
 </Tip>
 
 ## Step 1: Install Qwen3 Coder
@@ -32,7 +32,7 @@ Verify the installation:
 qwen --version # e.g., 0.13.0
 ```
 
-## Step 2: Configure AGCloud API
+## Step 2: Configure TobToken API
 
 Qwen3 Coder supports multiple API providers. Choose one or more based on the models you want to use.
 
@@ -210,7 +210,7 @@ Add the following content to `settings.json`:
 ```
 
 <Note>
-  Since AGCloud provides an OpenAI-compatible API format, Gemini models should also be placed under the `openai` provider section in the configuration.
+  Since TobToken provides an OpenAI-compatible API format, Gemini models should also be placed under the `openai` provider section in the configuration.
 </Note>
 
 ## Step 4: Start Using Qwen3 Coder
@@ -240,7 +240,7 @@ You can use natural language to interact with your codebase:
 
 ## Available Models
 
-Below are the recommended models available through AGCloud:
+Below are the recommended models available through TobToken:
 
 | **Model Name** | **Provider** | **API Format** | **Use For** |
 | :-- | :-- | :-- | :-- |
@@ -254,7 +254,7 @@ Below are the recommended models available through AGCloud:
 | `qwen3-235b` | Qwen | OpenAI | Multilingual, reasoning |
 
 <Tip>
-  AGCloud supports **160\+ models**. You can browse all available models at [**https://api.tobtoken.com/v1/models**](https://api.tobtoken.com/v1/models).
+  TobToken supports **160\+ models**. You can browse all available models at [**https://api.tobtoken.com/v1/models**](https://api.tobtoken.com/v1/models).
 </Tip>
 
 ## FAQ
@@ -267,7 +267,7 @@ You can select a different model within Qwen3 Coder's interactive interface, or 
 
 If you encounter connection errors:
 
-1. Verify your API key is valid at the [AGCloud Dashboard](https://developer.tobtoken.com/)
+1. Verify your API key is valid at the [TobToken Dashboard](https://developer.tobtoken.com/)
 2. Make sure the `BASE_URL` is set correctly (no trailing slash)
 3. Test connectivity:
 
@@ -288,6 +288,6 @@ nvm use 22
 
 ## Resource Links
 
-- **AGCloud Dashboard**: [**developer.tobtoken.com**](https://developer.tobtoken.com)
+- **TobToken Dashboard**: [**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Node.js Download**: [**nodejs.org**](https://nodejs.org)
 - **Qwen3 Document**: [**qwen-code-docs**](https://qwenlm.github.io/qwen-code-docs/)

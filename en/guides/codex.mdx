@@ -12,7 +12,7 @@ Installation, configuration and usage guide - Support for direct API connection 
 <Note>
   **📖 Contents Covered:**
 
-  This guide explains how to install and set up the [**OpenAI Codex CLI**](https://openai.com/index/openai-codex/) using the [**AGCloud Aggregation API**](https://developer.tobtoken.com), enabling direct usage in China without the need for a proxy. It supports Windows, Linux, and macOS, and can be integrated with third-party IDEs like VS Code.
+  This guide explains how to install and set up the [**OpenAI Codex CLI**](https://openai.com/index/openai-codex/) using the [**TobToken Aggregation API**](https://developer.tobtoken.com), enabling direct usage in China without the need for a proxy. It supports Windows, Linux, and macOS, and can be integrated with third-party IDEs like VS Code.
 </Note>
 
 ## 1. Codex CLI Introduction and System Requirements
@@ -122,7 +122,7 @@ After restarting, follow the Ubuntu installation steps above to complete Codex C
 ### 1. Get You API Key
 
 <Tip>
-  \*\*Recommended: Use AGCloud Aggregation API (Direct Connection in China)\*\*Visit [**https://developer.tobtoken.com**](https://developer.tobtoken.com) to get API Key
+  \*\*Recommended: Use TobToken Aggregation API (Direct Connection in China)\*\*Visit [**https://developer.tobtoken.com**](https://developer.tobtoken.com) to get API Key
 
   - ✅ Direct connection in China, no proxy needed
   - ✅ Supports multiple OpenAI models
@@ -190,16 +190,16 @@ $env:CODEX_BACKUP_MODEL = "gpt-4.1"
 
 #### Configure Models in config.toml
 
-On Windows, the Codex CLI config file lives at `C:\Users\<USERNAME>\.codex\config.toml`. Use it to persist your model choices and AGCloud endpoint:
+On Windows, the Codex CLI config file lives at `C:\Users\<USERNAME>\.codex\config.toml`. Use it to persist your model choices and TobToken endpoint:
 
 ```toml
 model = "gpt-5-codex"
-model_provider = "agcloud"
+model_provider = "tobtoken"
 temperature = 0.7
 max_tokens = 2000
 model_reasoning_effort = "medium"
 
-[model_providers.agcloud]
+[model_providers.tobtoken]
 name = "OpenAI Compatible"
 base_url = "https://api.tobtoken.com/v1"
 env_key = "OPEN_API_KEY"
@@ -222,7 +222,7 @@ Official configuration documentation:[**Codex Configuration Documentation**](htt
 
   - `model`: Model name to use (e.g., gpt-4, gpt-3.5-turbo, etc.)
   - `model_provider`: Model provider configuration
-  - `base_url`: API base address (using AGCloud Aggregation API)
+  - `base_url`: API base address (using TobToken Aggregation API)
   - `env_key`: Environment variable name
   - `wire_api`: API type (chat or completions)
 </Note>
@@ -231,12 +231,12 @@ Official configuration documentation:[**Codex Configuration Documentation**](htt
 
 ```toml
 model = "gpt-5-codex"
-model_provider = "agcloud"
+model_provider = "tobtoken"
 temperature = 0.7
 max_tokens = 2000
 model_reasoning_effort = "medium"
 
-[model_providers.agcloud]
+[model_providers.tobtoken]
 name = "OpenAI Compatible"
 base_url = "https://api.tobtoken.com/v1"
 env_key = "OPEN_API_KEY"
@@ -400,7 +400,7 @@ nvm use 22
 
 - Confirm API Key is configured correctly
 - Check if `base_url` configuration is correct
-- Use [**AGCloud**](https://api.tobtoken.com) to ensure direct connection in China
+- Use [**TobToken**](https://api.tobtoken.com) to ensure direct connection in China
 - Verify network connection: `curl https://api.tobtoken.com/v1/models`
 
 **4. Invalid API Key**
@@ -543,7 +543,7 @@ alias cdx-doc="codex --mode documentation"
 
 **9.2 Third-Party Resources**
 
-- [**AGCloud - Direct Connection API Service in China**](https://api.tobtoken.com/)
+- [**TobToken - Direct Connection API Service in China**](https://api.tobtoken.com/)
 - [**Node.js Official Website**](https://nodejs.org/)
 - [**Windows WSL Documentation**](https://learn.microsoft.com/en-us/windows/wsl/)
 - [**Visual Studio Code**](https://code.visualstudio.com/)
@@ -555,7 +555,7 @@ alias cdx-doc="codex --mode documentation"
 
   - ✅ Understood basic concepts and features of OpenAI Codex CLI
   - ✅ Installed Codex CLI on Linux/macOS/Windows systems
-  - ✅ Configured AGCloud Aggregation API (direct connection in China)
+  - ✅ Configured TobToken Aggregation API (direct connection in China)
   - ✅ Mastered basic usage methods and common commands
   - ✅ Understood IDE integration methods
   - ✅ Learned troubleshooting and problem solving
@@ -573,4 +573,4 @@ If you encounter problems during use:
 - Refer to [**Official Documentation**](https://platform.openai.com/docs)
 - © 2025 OpenAI Codex CLI Tutorial | Complete Installation Configuration Guide
 - Thank you for using Codex CLI - Let AI be your programming assistant
-- Recommended to use [**AGCloud**](https://api.tobtoken.com) for stable direct connection API service in China
+- Recommended to use [**TobToken**](https://api.tobtoken.com) for stable direct connection API service in China

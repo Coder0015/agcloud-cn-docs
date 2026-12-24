@@ -6,11 +6,11 @@ description: "了解如何对你的 API 请求进行身份验证"
 
 ## API Key 身份验证 {#api-key-authentication}
 
-AGCloud API 使用 Bearer 令牌进行身份验证。所有 API 请求都必须在 Authorization 请求头中包含你的 API Key。
+TobToken API 使用 Bearer 令牌进行身份验证。所有 API 请求都必须在 Authorization 请求头中包含你的 API Key。
 
 ### 获取 API Key {#get-your-api-key}
 
-1. 在 [**控制台**](https://developer.tobtoken.com) 注册 AGCloud 账号
+1. 在 [**控制台**](https://developer.tobtoken.com) 注册 TobToken 账号
 2. 在控制台中前往 **API 密钥** 区域
 3. 生成一个新的 API Key
 4. 复制并妥善保管你的 API Key
@@ -56,17 +56,17 @@ curl https://api.tobtoken.com/v1/messages \
 <CodeGroup>
 
 ```shellscript Linux/macOS
-export AGCLOUD_API_KEY="<YOUR_API_KEY>"
+export TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript Windows PowerShell
-$env:AGCLOUD_API_KEY="<YOUR_API_KEY>"
+$env:TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript .env 文件
-AGCLOUD_API_KEY=<YOUR_API_KEY>
+TOBTOKEN_API_KEY=<YOUR_API_KEY>
 ```
 
 </CodeGroup>
@@ -83,21 +83,21 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-api_key = os.getenv("AGCLOUD_API_KEY")
+api_key = os.getenv("TOBTOKEN_API_KEY")
 ```
 
 
 ```javascript Node.js
 // Install dotenv
 require('dotenv').config();
-const apiKey = process.env.AGCLOUD_API_KEY;
+const apiKey = process.env.TOBTOKEN_API_KEY;
 ```
 
 ```go Go
 // Install godotenv
 // https://github.com/joho/godotenv
 import "os"
-var apiKey = os.Getenv("AGCLOUD_API_KEY")
+var apiKey = os.Getenv("TOBTOKEN_API_KEY")
 ```
 
 ```java Java
@@ -106,7 +106,7 @@ var apiKey = os.Getenv("AGCLOUD_API_KEY")
 import io.github.cdimascio.dotenv.Dotenv;
 
 Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
-String apiKey = dotenv.get("AGCLOUD_API_KEY");
+String apiKey = dotenv.get("TOBTOKEN_API_KEY");
 ```
 
 ```php PHP
@@ -115,7 +115,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
-$apiKey = $_ENV['AGCLOUD_API_KEY'] ?? null;
+$apiKey = $_ENV['TOBTOKEN_API_KEY'] ?? null;
 ```
 
 ```csharp C#
@@ -124,7 +124,7 @@ using System;
 using DotNetEnv;
 
 Env.Load();
-var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
+var apiKey = Environment.GetEnvironmentVariable("TOBTOKEN_API_KEY");
 ```
 
 </CodeGroup>
@@ -271,4 +271,4 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 - 检查 API Key 格式是否正确
 - 确认你的密钥尚未被撤销
 - 确保你使用的是正确的 API 端点
-- 通过[客户控制台](https://developer.tobtoken.com)联系 AGCloud 支持团队以获取帮助。
+- 通过[客户控制台](https://developer.tobtoken.com)联系 TobToken 支持团队以获取帮助。
