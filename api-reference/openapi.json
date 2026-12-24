@@ -10,7 +10,7 @@
   },
   "servers": [
     {
-      "url": "https://api.suanliwadi.com"
+      "url": "https://api.tobtoken.com"
     }
   ],
   "security": [

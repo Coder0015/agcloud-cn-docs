@@ -63,7 +63,7 @@ claude
 </Note>
 
 ```shellscript
-export ANTHROPIC_BASE_URL=https://api.suanliwadi.com
+export ANTHROPIC_BASE_URL=https://api.tobtoken.com
 export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS='1'
 export ANTHROPIC_AUTH_TOKEN=<YOUR_API_KEY>
 export ANTHROPIC_MODEL='claude-sonnet-4-6'
@@ -87,7 +87,7 @@ source ~/.zshrc
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
@@ -106,7 +106,7 @@ source ~/.zshrc
 </Note>
 
 ```powershell
-$env:ANTHROPIC_BASE_URL = "https://api.suanliwadi.com"
+$env:ANTHROPIC_BASE_URL = "https://api.tobtoken.com"
 $env:CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = "1"
 $env:ANTHROPIC_AUTH_TOKEN = "<YOUR_API_KEY>"
 $env:ANTHROPIC_MODEL = "claude-sonnet-4-6"
@@ -129,7 +129,7 @@ $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-6"
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
@@ -169,7 +169,7 @@ $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-6"
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6",
@@ -214,7 +214,7 @@ claude
 | `claude-haiku-4-5-20251001`   |  快速补全、轻量任务      | 🌟🌟🌟🌟 |
 
 <Tip>
-  AGCloud 支持 **160 多款模型**。只要模型支持 Chat Completions API，你就可以使用[**模型列表**](https://api.suanliwadi.com/v1/models)中的任意模型。
+  AGCloud 支持 **160 多款模型**。只要模型支持 Chat Completions API，你就可以使用[**模型列表**](https://api.tobtoken.com/v1/models)中的任意模型。
 </Tip>
 
 ## 常见问题 {#faq}
@@ -258,12 +258,12 @@ npm update -g @anthropic-ai/claude-code
 
 如果遇到连接错误：
 
-1. 确认 API Key 有效：访问 **AGCloud** [控制台](https://developer.suanliwadi.com/)
-2. 检查 `ANTHROPIC_BASE_URL` 是否设置为 `https://api.suanliwadi.com`（末尾不要带斜杠）
+1. 确认 API Key 有效：访问 **AGCloud** [控制台](https://developer.tobtoken.com/)
+2. 检查 `ANTHROPIC_BASE_URL` 是否设置为 `https://api.tobtoken.com`（末尾不要带斜杠）
 3. 测试连通性：
 
 ```shellscript
-curl https://api.suanliwadi.com/v1/messages \
+curl https://api.tobtoken.com/v1/messages \
   -H "Authorization: Bearer <YOUR_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{"model":"claude-sonnet-4-6","max_tokens":20,"messages":[{"role":"user","content":"Hi"}]}'
@@ -271,7 +271,7 @@ curl https://api.suanliwadi.com/v1/messages \
 
 ## 相关资源链接 {#resources-links}
 
-- **AGCloud 控制台**：[**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **AGCloud 控制台**：[**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Claude Code 官方文档**：[**docs.anthropic.com/claude-code**](https://docs.anthropic.com/en/docs/claude-code)
 - **VS Code Claude Code 文档**：[**code.claude.com/docs/en/vs-code**](https://code.claude.com/docs/en/vs-code#extension-settings)
 - **Node.js 下载**：[**nodejs.org**](http://nodejs.org)

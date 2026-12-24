@@ -63,7 +63,7 @@ claude
 </Note>
 
 ```shellscript
-export ANTHROPIC_BASE_URL=https://api.suanliwadi.com
+export ANTHROPIC_BASE_URL=https://api.tobtoken.com
 export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS='1'
 export ANTHROPIC_AUTH_TOKEN=<YOUR_API_KEY>
 export ANTHROPIC_MODEL='claude-sonnet-4-6'
@@ -87,7 +87,7 @@ On macOS/Linux, Claude Code stores its config in `~/.claude/settings.json`. Use 
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
@@ -106,7 +106,7 @@ On macOS/Linux, Claude Code stores its config in `~/.claude/settings.json`. Use 
 </Note>
 
 ```powershell
-$env:ANTHROPIC_BASE_URL = "https://api.suanliwadi.com"
+$env:ANTHROPIC_BASE_URL = "https://api.tobtoken.com"
 $env:CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = "1"
 $env:ANTHROPIC_AUTH_TOKEN = "<YOUR_API_KEY>"
 $env:ANTHROPIC_MODEL = "claude-sonnet-4-6"
@@ -129,7 +129,7 @@ On Windows the config file lives at `C:\\Users\\<USERNAME>\\.claude\\settings.js
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
@@ -169,7 +169,7 @@ Add the following to `~/.claude/settings.json`:
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6",
@@ -214,7 +214,7 @@ Below are the recommended coding models provided by AGCloud:
 | `claude-haiku-4-5-20251001`   |  Quick completions, lightweight tasks      | 🌟🌟🌟🌟 |
 
 <Tip>
-  AGCloud supports **160+ models**. You can use any model from the [**model list**](https://api.suanliwadi.com/v1/models) as long as it supports the chat completions API.
+  AGCloud supports **160+ models**. You can use any model from the [**model list**](https://api.tobtoken.com/v1/models) as long as it supports the chat completions API.
 </Tip>
 
 ## FAQ
@@ -258,12 +258,12 @@ npm update -g @anthropic-ai/claude-code
 
 If you encounter connection errors:
 
-1. Verify your API key is valid: visit **AGCloud** [Dashboard](https://developer.suanliwadi.com/)
-2. Check that `ANTHROPIC_BASE_URL` is set to `https://api.suanliwadi.com` (no trailing slash)
+1. Verify your API key is valid: visit **AGCloud** [Dashboard](https://developer.tobtoken.com/)
+2. Check that `ANTHROPIC_BASE_URL` is set to `https://api.tobtoken.com` (no trailing slash)
 3. Test connectivity:
 
 ```shellscript
-curl https://api.suanliwadi.com/v1/messages \
+curl https://api.tobtoken.com/v1/messages \
   -H "Authorization: Bearer <YOUR_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{"model":"claude-sonnet-4-6","max_tokens":20,"messages":[{"role":"user","content":"Hi"}]}'
@@ -271,7 +271,7 @@ curl https://api.suanliwadi.com/v1/messages \
 
 ## Resources Links
 
-- **AGCloud Dashboard**: [**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **AGCloud Dashboard**: [**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Claude Code Official Docs**: [**docs.anthropic.com/claude-code**](https://docs.anthropic.com/en/docs/claude-code)
 - **VS Code Claude Code Docs**: [**code.claude.com/docs/en/vs-code**](https://code.claude.com/docs/en/vs-code#extension-settings)
 - **Node.js Download**: [**nodejs.org**](http://nodejs.org)

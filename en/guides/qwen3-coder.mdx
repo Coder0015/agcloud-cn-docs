@@ -43,11 +43,11 @@ Qwen3 Coder supports multiple API providers. Choose one or more based on the mod
 ```shellscript Linux/macOS
 # OpenAI-compatible provider (supports GLM, Kimi, DeepSeek, etc.)
 export OPEN_API_KEY="<YOUR_API_KEY>"
-export OPEN_BASE_URL="https://api.suanliwadi.com/v1"
+export OPEN_BASE_URL="https://api.tobtoken.com/v1"
 
 # Anthropic-compatible provider
 export ANTHROPIC_API_KEY="<YOUR_API_KEY>"
-export ANTHROPIC_BASE_URL="https://api.suanliwadi.com"
+export ANTHROPIC_BASE_URL="https://api.tobtoken.com"
 
 # Gemini-compatible provider
 export GEMINI_API_KEY="<YOUR_API_KEY>"
@@ -57,10 +57,10 @@ qwen
 
 ```shellscript Windows (PowerShell)
 $env:OPEN_API_KEY = "<YOUR_API_KEY>"
-$env:OPEN_BASE_URL = "https://api.suanliwadi.com/v1"
+$env:OPEN_BASE_URL = "https://api.tobtoken.com/v1"
 
 $env:ANTHROPIC_API_KEY = "<YOUR_API_KEY>"
-$env:ANTHROPIC_BASE_URL = "https://api.suanliwadi.com"
+$env:ANTHROPIC_BASE_URL = "https://api.tobtoken.com"
 
 $env:GEMINI_API_KEY = "<YOUR_API_KEY>"
 
@@ -91,9 +91,9 @@ Add the following lines:
 
 ```shellscript
 export OPEN_API_KEY="<YOUR_API_KEY>"
-export OPEN_BASE_URL="https://api.suanliwadi.com/v1"
+export OPEN_BASE_URL="https://api.tobtoken.com/v1"
 export ANTHROPIC_API_KEY="<YOUR_API_KEY>"
-export ANTHROPIC_BASE_URL="https://api.suanliwadi.com"
+export ANTHROPIC_BASE_URL="https://api.tobtoken.com"
 ```
 
 Apply the changes:
@@ -110,9 +110,9 @@ source ~/.bashrc
 
 ```shellscript
 [System.Environment]::SetEnvironmentVariable("OPEN_API_KEY", "<YOUR_API_KEY>", "User")
-[System.Environment]::SetEnvironmentVariable("OPEN_BASE_URL", "https://api.suanliwadi.com/v1", "User")
+[System.Environment]::SetEnvironmentVariable("OPEN_BASE_URL", "https://api.tobtoken.com/v1", "User")
 [System.Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "<YOUR_API_KEY>", "User")
-[System.Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://api.suanliwadi.com", "User")
+[System.Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://api.tobtoken.com", "User")
 ```
 
 <Warning>
@@ -158,19 +158,19 @@ Add the following content to `settings.json`:
         "id": "gpt-4o",
         "name": "GPT-4o",
         "envKey": "OPEN_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com/v1"
+        "baseUrl": "https://api.tobtoken.com/v1"
       },
       {
         "id": "gpt-4o-mini",
         "name": "GPT-4o Mini",
         "envKey": "OPEN_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com/v1"
+        "baseUrl": "https://api.tobtoken.com/v1"
       },
       {
         "id": "gemini-2.5-flash",
         "name": "Gemini 2.5 Flash",
         "envKey": "GEMINI_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com/v1"
+        "baseUrl": "https://api.tobtoken.com/v1"
       }
     ],
     "anthropic": [
@@ -178,13 +178,13 @@ Add the following content to `settings.json`:
         "id": "claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "envKey": "ANTHROPIC_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com"
+        "baseUrl": "https://api.tobtoken.com"
       },
       {
         "id": "claude-opus-4-6",
         "name": "Claude Opus 4.6",
         "envKey": "ANTHROPIC_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com",
+        "baseUrl": "https://api.tobtoken.com",
         "generationConfig": {
           "timeout": 120000,
           "maxRetries": 3,
@@ -254,7 +254,7 @@ Below are the recommended models available through AGCloud:
 | `qwen3-235b` | Qwen | OpenAI | Multilingual, reasoning |
 
 <Tip>
-  AGCloud supports **160\+ models**. You can browse all available models at [**https://api.suanliwadi.com/v1/models**](https://api.suanliwadi.com/v1/models).
+  AGCloud supports **160\+ models**. You can browse all available models at [**https://api.tobtoken.com/v1/models**](https://api.tobtoken.com/v1/models).
 </Tip>
 
 ## FAQ
@@ -267,12 +267,12 @@ You can select a different model within Qwen3 Coder's interactive interface, or 
 
 If you encounter connection errors:
 
-1. Verify your API key is valid at the [AGCloud Dashboard](https://developer.suanliwadi.com/)
+1. Verify your API key is valid at the [AGCloud Dashboard](https://developer.tobtoken.com/)
 2. Make sure the `BASE_URL` is set correctly (no trailing slash)
 3. Test connectivity:
 
 ```shellscript
-curl https://api.suanliwadi.com/v1/models \
+curl https://api.tobtoken.com/v1/models \
   -H "Authorization: Bearer <YOUR_API_KEY>"
 ```
 
@@ -288,6 +288,6 @@ nvm use 22
 
 ## Resource Links
 
-- **AGCloud Dashboard**: [**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **AGCloud Dashboard**: [**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Node.js Download**: [**nodejs.org**](https://nodejs.org)
 - **Qwen3 Document**: [**qwen-code-docs**](https://qwenlm.github.io/qwen-code-docs/)

@@ -1,5 +1,5 @@
 export const QueryAndCancelTask = ({ taskId, path }) => {
-  const baseUrl = `https://api.suanliwadi.com/v1/video-tasks/${path}`
+  const baseUrl = `https://api.tobtoken.com/v1/video-tasks/${path}`
 
   const curlExample = `curl -X POST '${baseUrl}' \\
 -H 'Content-Type: application/json' \\

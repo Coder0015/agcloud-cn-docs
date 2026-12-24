@@ -1,6 +1,6 @@
 export const OpenAIWebSearch = ({ model = "gpt-4.1", toolType = "web_search_preview" }) => {
   const curlExample = `curl --request POST \\
-  --url https://api.suanliwadi.com/v1/responses \\
+  --url https://api.tobtoken.com/v1/responses \\
   --header 'Authorization: Bearer <YOUR_API_KEY>' \\
   --header 'Content-Type: application/json' \\
   --data '{
@@ -25,7 +25,7 @@ export const OpenAIWebSearch = ({ model = "gpt-4.1", toolType = "web_search_prev
 
   const pythonExample = `import requests
 
-url = "https://api.suanliwadi.com/v1/responses"
+url = "https://api.tobtoken.com/v1/responses"
 
 payload = {
     "model": "${model}",
@@ -56,7 +56,7 @@ response = requests.post(url, json=payload, headers=headers)
 
 print(response.json())`;
 
-  const jsExample = `const response = await fetch('https://api.suanliwadi.com/v1/responses', {
+  const jsExample = `const response = await fetch('https://api.tobtoken.com/v1/responses', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer <YOUR_API_KEY>',
@@ -96,7 +96,7 @@ import (
 )
 
 func main() {
-\turl := "https://api.suanliwadi.com/v1/responses"
+\turl := "https://api.tobtoken.com/v1/responses"
 
 \tpayload := strings.NewReader(\`{
 \t\t"model": "${model}",
@@ -135,7 +135,7 @@ String body = """
 """;
 
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://api.suanliwadi.com/v1/responses"))
+    .uri(URI.create("https://api.tobtoken.com/v1/responses"))
     .header("Authorization", "Bearer <YOUR_API_KEY>")
     .header("Content-Type", "application/json")
     .POST(HttpRequest.BodyPublishers.ofString(body))
@@ -164,7 +164,7 @@ $payload = json_encode([
 ]);
 
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/v1/responses",
+    CURLOPT_URL => "https://api.tobtoken.com/v1/responses",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => $payload,
@@ -195,7 +195,7 @@ var payload = @"{
     ]
 }";
 
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.suanliwadi.com/v1/responses");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.tobtoken.com/v1/responses");
 request.Headers.Add("Authorization", "Bearer <YOUR_API_KEY>");
 request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 

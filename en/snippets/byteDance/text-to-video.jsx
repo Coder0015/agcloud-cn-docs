@@ -1,5 +1,5 @@
 export const TextToVideoRequest = ({ model }) => {
-  const url = "https://api.suanliwadi.com/v1/video-tasks"
+  const url = "https://api.tobtoken.com/v1/video-tasks"
 
   const curlExample = `curl -X POST '${url}' \\
 -H 'Content-Type: application/json' \\

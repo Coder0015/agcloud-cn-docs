@@ -24,7 +24,7 @@
           "primary": {
             "type": "button",
             "label": "控制台",
-            "href": "https://developer.suanliwadi.com"
+            "href": "https://developer.tobtoken.com"
           }
         },
         "tabs": [
@@ -1523,7 +1523,7 @@
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://developer.suanliwadi.com"
+      "href": "https://developer.tobtoken.com"
     }
   },
   "contextual": {

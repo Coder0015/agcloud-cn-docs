@@ -1,6 +1,6 @@
 export const GeminiChatOfficialRequest = ({ model = "gemini-2.5-flash" }) => {
   const curlExample = `curl --request POST \\
-  --url https://api.suanliwadi.com/v1beta/models/${model}:generateContent \\
+  --url https://api.tobtoken.com/v1beta/models/${model}:generateContent \\
   --header 'Authorization: Bearer <YOUR_API_KEY>' \\
   --header 'Content-Type: application/json' \\
   --data '{
@@ -24,7 +24,7 @@ export const GeminiChatOfficialRequest = ({ model = "gemini-2.5-flash" }) => {
 
   const pythonExample = `import requests
 
-url = "https://api.suanliwadi.com/v1beta/models/${model}:generateContent"
+url = "https://api.tobtoken.com/v1beta/models/${model}:generateContent"
 
 payload = {
     "contents": [
@@ -54,7 +54,7 @@ response = requests.post(url, json=payload, headers=headers)
 
 print(response.json())`;
 
-  const jsExample = `const response = await fetch('https://api.suanliwadi.com/v1beta/models/${model}:generateContent', {
+  const jsExample = `const response = await fetch('https://api.tobtoken.com/v1beta/models/${model}:generateContent', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer <YOUR_API_KEY>',
@@ -93,7 +93,7 @@ import (
 )
 
 func main() {
-\turl := "https://api.suanliwadi.com/v1beta/models/${model}:generateContent"
+\turl := "https://api.tobtoken.com/v1beta/models/${model}:generateContent"
 
 \tpayload := strings.NewReader("{\\"contents\\": [{\\"role\\": \\"user\\", \\"parts\\": [{\\"text\\": \\"who are you?\\"}]}], \\"generationConfig\\": {\\"thinkingConfig\\": {\\"includeThoughts\\": true, \\"thinkingBudget\\": 1000}}}")
 
@@ -132,7 +132,7 @@ String body = """
 """;
 
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://api.suanliwadi.com/v1beta/models/${model}:generateContent"))
+    .uri(URI.create("https://api.tobtoken.com/v1beta/models/${model}:generateContent"))
     .header("Authorization", "Bearer <YOUR_API_KEY>")
     .header("Content-Type", "application/json")
     .POST(HttpRequest.BodyPublishers.ofString(body))
@@ -163,7 +163,7 @@ $payload = json_encode([
 ]);
 
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/v1beta/models/${model}:generateContent",
+    CURLOPT_URL => "https://api.tobtoken.com/v1beta/models/${model}:generateContent",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => $payload,
@@ -198,7 +198,7 @@ var payload = @"{
     }
 }";
 
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.suanliwadi.com/v1beta/models/${model}:generateContent");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.tobtoken.com/v1beta/models/${model}:generateContent");
 request.Headers.Add("Authorization", "Bearer <YOUR_API_KEY>");
 request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 
