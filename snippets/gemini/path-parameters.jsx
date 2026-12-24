@@ -2,7 +2,7 @@ export const PathParameters = ({ model = "gemini-2.0-flash" }) => {
   return (
     <>
       <h2>路径参数</h2>
-      <p>端点：<code>{"https://api.suanliwadi.com/v1beta/models/{model}:{action}"}</code></p>
+      <p>端点：<code>{"https://api.tobtoken.com/v1beta/models/{model}:{action}"}</code></p>
 
       <table>
         <thead>

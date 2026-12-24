@@ -1,6 +1,6 @@
 export const ClaudeChat = ({ model = "claude-haiku-4-5-20251001" }) => {
   const curlExample = `curl --request POST \\
-  --url https://api.suanliwadi.com/v1/messages \\
+  --url https://api.tobtoken.com/v1/messages \\
   --header 'Authorization: Bearer <YOUR_API_KEY>' \\
   --header 'Content-Type: application/json' \\
   --data '{
@@ -16,7 +16,7 @@ export const ClaudeChat = ({ model = "claude-haiku-4-5-20251001" }) => {
 
   const pythonExample = `import requests
 
-url = "https://api.suanliwadi.com/v1/messages"
+url = "https://api.tobtoken.com/v1/messages"
 
 payload = {
     "model": "${model}",
@@ -56,7 +56,7 @@ print(response.text)`;
   })
 };
 
-fetch('https://api.suanliwadi.com/v1/messages', options)
+fetch('https://api.tobtoken.com/v1/messages', options)
   .then(res => res.json())
   .then(res => console.log(res))
   .catch(err => console.error(err));`;
@@ -72,7 +72,7 @@ import (
 )
 
 func main() {
-\turl := "https://api.suanliwadi.com/v1/messages"
+\turl := "https://api.tobtoken.com/v1/messages"
 
 \tpayload := strings.NewReader("{\\"model\\": \\"claude-haiku-4-5-20251001\\", \\"max_tokens\\": 1024, \\"messages\\": [{\\"role\\": \\"user\\", \\"content\\": [{ \\"type\\": \\"text\\", \\"text\\": \\"who are you?\\"}]}]}")
 
@@ -108,7 +108,7 @@ String body = """
 """;
 
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://api.suanliwadi.com/v1/messages"))
+    .uri(URI.create("https://api.tobtoken.com/v1/messages"))
     .header("Authorization", "Bearer <YOUR_API_KEY>")
     .header("Content-Type", "application/json")
     .POST(HttpRequest.BodyPublishers.ofString(body))
@@ -135,7 +135,7 @@ $payload = json_encode([
 ]);
 
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/v1/messages",
+    CURLOPT_URL => "https://api.tobtoken.com/v1/messages",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => $payload,
@@ -172,7 +172,7 @@ var payload = @"{
     ]
 }";
 
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.suanliwadi.com/v1/messages");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.tobtoken.com/v1/messages");
 request.Headers.Add("Authorization", "Bearer <YOUR_API_KEY>");
 request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 

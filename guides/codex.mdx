@@ -12,7 +12,7 @@ icon: "message-code"
 <Note>
   **📖 本指南涵盖以下内容：**
 
-  本指南介绍如何使用 [**OpenAI Codex CLI**](https://openai.com/index/openai-codex/) 搭配 [**AGCloud 聚合 API**](https://developer.suanliwadi.com) 完成安装和配置，让你无需代理即可在中国境内直接使用。它支持 Windows、Linux 和 macOS，并可与 VS Code 等第三方 IDE 集成。
+  本指南介绍如何使用 [**OpenAI Codex CLI**](https://openai.com/index/openai-codex/) 搭配 [**TobToken 聚合 API**](https://developer.tobtoken.com) 完成安装和配置，让你无需代理即可在中国境内直接使用。它支持 Windows、Linux 和 macOS，并可与 VS Code 等第三方 IDE 集成。
 </Note>
 
 ## 1. Codex CLI 简介与系统要求 {#1-codex-cli-introduction-and-system-requirements}
@@ -122,7 +122,7 @@ wsl --install
 ### 1. 获取 API Key {#1-get-you-api-key}
 
 <Tip>
-  **推荐：使用 AGCloud 聚合 API（中国境内直连）**，访问 [**https://developer.suanliwadi.com**](https://developer.suanliwadi.com) 获取 API Key
+  **推荐：使用 TobToken 聚合 API（中国境内直连）**，访问 [**https://developer.tobtoken.com**](https://developer.tobtoken.com) 获取 API Key
 
   - ✅ 在中国境内直连，无需代理
   - ✅ 支持多款 OpenAI 模型
@@ -190,18 +190,18 @@ $env:CODEX_BACKUP_MODEL = "gpt-4.1"
 
 #### 在 config.toml 中配置模型 {#configure-models-in-configtoml}
 
-在 Windows 上，Codex CLI 的配置文件位于 `C:\Users\<USERNAME>\.codex\config.toml`。你可以通过它持久保存模型选择和 AGCloud 端点配置：
+在 Windows 上，Codex CLI 的配置文件位于 `C:\Users\<USERNAME>\.codex\config.toml`。你可以通过它持久保存模型选择和 TobToken 端点配置：
 
 ```toml
 model = "gpt-5-codex"
-model_provider = "agcloud"
+model_provider = "tobtoken"
 temperature = 0.7
 max_tokens = 2000
 model_reasoning_effort = "medium"
 
-[model_providers.agcloud]
+[model_providers.tobtoken]
 name = "OpenAI Compatible"
-base_url = "https://api.suanliwadi.com/v1"
+base_url = "https://api.tobtoken.com/v1"
 env_key = "OPEN_API_KEY"
 
 wire_api = "responses"
@@ -222,7 +222,7 @@ wire_api = "responses"
 
   - `model`：要使用的模型名称（例如 gpt-4、gpt-3.5-turbo 等）
   - `model_provider`：模型提供商配置
-  - `base_url`：API 基础地址（使用 AGCloud 聚合 API）
+  - `base_url`：API 基础地址（使用 TobToken 聚合 API）
   - `env_key`：环境变量名称
   - `wire_api`：API 类型（chat 或 completions）
 </Note>
@@ -231,14 +231,14 @@ wire_api = "responses"
 
 ```toml
 model = "gpt-5-codex"
-model_provider = "agcloud"
+model_provider = "tobtoken"
 temperature = 0.7
 max_tokens = 2000
 model_reasoning_effort = "medium"
 
-[model_providers.agcloud]
+[model_providers.tobtoken]
 name = "OpenAI Compatible"
-base_url = "https://api.suanliwadi.com/v1"
+base_url = "https://api.tobtoken.com/v1"
 env_key = "OPEN_API_KEY"
 
 wire_api = "responses"
@@ -400,8 +400,8 @@ nvm use 22
 
 - 确认 API Key 配置正确
 - 检查 `base_url` 配置是否正确
-- 使用 [**AGCloud**](https://api.suanliwadi.com) 确保在中国境内直连
-- 验证网络连接：`curl https://api.suanliwadi.com/v1/models`
+- 使用 [**TobToken**](https://api.tobtoken.com) 确保在中国境内直连
+- 验证网络连接：`curl https://api.tobtoken.com/v1/models`
 
 **4. API Key 无效**
 
@@ -428,7 +428,7 @@ codex --help
   出现意外状态 404 Not Found：模型配置缺失。
 </Warning>
 
-**解决方案：**访问 **https://api.suanliwadi.com/v1/models**，查看返回的模型列表中是否包含你选择的模型。然后执行：
+**解决方案：**访问 **https://api.tobtoken.com/v1/models**，查看返回的模型列表中是否包含你选择的模型。然后执行：
 
 ```shellscript
 # Select specific model in terminal
@@ -543,7 +543,7 @@ alias cdx-doc="codex --mode documentation"
 
 **9.2 第三方资源**
 
-- [**AGCloud——中国境内直连 API 服务**](https://api.suanliwadi.com/)
+- [**TobToken——中国境内直连 API 服务**](https://api.tobtoken.com/)
 - [**Node.js 官方网站**](https://nodejs.org/)
 - [**Windows WSL 文档**](https://learn.microsoft.com/en-us/windows/wsl/)
 - [**Visual Studio Code**](https://code.visualstudio.com/)
@@ -555,7 +555,7 @@ alias cdx-doc="codex --mode documentation"
 
   - ✅ 了解了 OpenAI Codex CLI 的基本概念和功能
   - ✅ 在 Linux/macOS/Windows 系统上安装了 Codex CLI
-  - ✅ 配置了 AGCloud 聚合 API（中国境内直连）
+  - ✅ 配置了 TobToken 聚合 API（中国境内直连）
   - ✅ 掌握了基本使用方法和常用命令
   - ✅ 了解了 IDE 集成方式
   - ✅ 学会了故障排查和问题解决方法
@@ -573,4 +573,4 @@ alias cdx-doc="codex --mode documentation"
 - 参阅 [**官方文档**](https://platform.openai.com/docs)
 - © 2025 OpenAI Codex CLI 教程 | 完整安装配置指南
 - 感谢你使用 Codex CLI - 让 AI 成为你的编程助手
-- 推荐使用 [**AGCloud**](https://api.suanliwadi.com)，在中国境内享受稳定的 API 直连服务
+- 推荐使用 [**TobToken**](https://api.tobtoken.com)，在中国境内享受稳定的 API 直连服务

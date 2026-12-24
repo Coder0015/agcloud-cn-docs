@@ -1,5 +1,5 @@
 export const ByteDanceChatRequest = ({model}) => {
-    const curlExample = `curl -X POST 'https://api.suanliwadi.com/v1/chat/completions' \\
+    const curlExample = `curl -X POST 'https://api.tobtoken.com/v1/chat/completions' \\
 -H 'Content-Type: application/json' \\
 -H 'Authorization: Bearer <YOUR_API_KEY>' \\
 -d ' {
@@ -15,7 +15,7 @@ export const ByteDanceChatRequest = ({model}) => {
 
     const pythonExample = `import requests
 
-url = "https://api.suanliwadi.com/v1/chat/completions"
+url = "https://api.tobtoken.com/v1/chat/completions"
 
 payload = {
     "model": "${model}",
@@ -36,7 +36,7 @@ response = requests.post(url, json=payload, headers=headers)
 
 print(response.json())`
 
-    const jsExample = `const response = await fetch('https://api.suanliwadi.com/v1/chat/completions', {
+    const jsExample = `const response = await fetch('https://api.tobtoken.com/v1/chat/completions', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer <YOUR_API_KEY>',
@@ -66,7 +66,7 @@ import (
 )
 
 func main() {
-\turl := "https://api.suanliwadi.com/v1/chat/completions"
+\turl := "https://api.tobtoken.com/v1/chat/completions"
 
 \tpayload := strings.NewReader(\`{
 \t  "model": "${model}",
@@ -107,7 +107,7 @@ String body = """
 """;
 
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://api.suanliwadi.com/v1/chat/completions"))
+    .uri(URI.create("https://api.tobtoken.com/v1/chat/completions"))
     .header("Authorization", "Bearer <YOUR_API_KEY>")
     .header("Content-Type", "application/json")
     .POST(HttpRequest.BodyPublishers.ofString(body))
@@ -131,7 +131,7 @@ $payload = json_encode([
 ]);
 
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/v1/chat/completions",
+    CURLOPT_URL => "https://api.tobtoken.com/v1/chat/completions",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => $payload,
@@ -161,7 +161,7 @@ var payload = @"{
     ""max_tokens"": 1024
 }";
 
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.suanliwadi.com/v1/chat/completions");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.tobtoken.com/v1/chat/completions");
 request.Headers.Add("Authorization", "Bearer <YOUR_API_KEY>");
 request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 

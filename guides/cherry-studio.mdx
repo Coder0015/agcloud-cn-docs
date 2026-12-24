@@ -33,7 +33,7 @@ Cherry Studio 是一款适用于 Windows、macOS 和 Linux 的跨平台 AI 聊�
 ## 第 1 步：安装 {#step-1-installation}
 下载 Cherry Studio：https://www.cherry-ai.com/download
 
-## 第 2 步：添加 AGCloud 提供商配置 {#step-2-add-agcloud-provider-configuration}
+## 第 2 步：添加 TobToken 提供商配置 {#step-2-add-tobtoken-provider-configuration}
 
 ### 2.1 配置 OpenAI 和 Google 提供商 {#21-configure-openai-and-google-providers}
 部分 Claude 模型不支持 OpenAI 兼容格式，因此请按第 2.2 节所述，为它们使用专用的 Anthropic 连接器。对于兼容 OpenAI 的提供商，请按以下步骤操作。
@@ -43,18 +43,18 @@ Cherry Studio 是一款适用于 Windows、macOS 和 Linux 的跨平台 AI 聊�
 
 **2.1.2 添加提供商**
 <img src="/images/cherry-studio/step-2.png" alt="" style={{ height: "auto", width: "70%"}}/>
-- 点击 **＋** 按钮，为连接器命名（例如“AGCloud OpenAI”），然后粘贴你的 AGCloud API Key。如有提示，请确认默认的 Base URL。
+- 点击 **＋** 按钮，为连接器命名（例如“TobToken OpenAI”），然后粘贴你的 TobToken API Key。如有提示，请确认默认的 Base URL。
 
 **2.1.3 添加模型 ID**
 <img src="/images/cherry-studio/step-3.png" alt="" style={{ height: "auto", width: "70%"}}/>
-- 在 **模型管理 → 添加模型** 中，输入 AGCloud 发布的准确模型标识符（例如 `gpt-5-chat-latest`），然后点击 **保存**。
+- 在 **模型管理 → 添加模型** 中，输入 TobToken 发布的准确模型标识符（例如 `gpt-5-chat-latest`），然后点击 **保存**。
 
 ### 2.2 配置 Anthropic 提供商 {#22-configure-anthropic-provider}
 除首次创建提供商外，其余步骤与第 2.1 节相同。
 <img src="/images/cherry-studio/claude.png" alt="" style={{ height: "auto", width: "100%" }}/>
 
 
-<Tip>你可以访问 https://api.suanliwadi.com/v1/models 查看所有可用模型，以便指定已有模型。</Tip>
+<Tip>你可以访问 https://api.tobtoken.com/v1/models 查看所有可用模型，以便指定已有模型。</Tip>
 
 ## 第 3 步：开始聊天 {#step-3-start-chat}
 

@@ -8,11 +8,11 @@ icon: "laptop-code"
 > [**Claude Code**](https://docs.anthropic.com/en/docs/claude-code) 是 Anthropic 打造的基于终端的 AI 开发助手。它让开发者能够使用自然语言生成代码、排查问题、重构现有实现，并直接在命令行中完成各类工程任务，从而加速编码工作流程。
 
 <Note>
-  AGCloud 提供完全兼容 Anthropic 的 API 端点。Claude Code 会显示类似 `claude-sonnet-4-6` 的模型名称，但背后实际运行的是你所选择的模型（例如 GLM-5、Kimi-K2.5 等）。
+  TobToken 提供完全兼容 Anthropic 的 API 端点。Claude Code 会显示类似 `claude-sonnet-4-6` 的模型名称，但背后实际运行的是你所选择的模型（例如 GLM-5、Kimi-K2.5 等）。
 </Note>
 
 <Tip>
-  借助 **AGCloud**，你可以直接在 Claude Code 中使用来自顶尖提供商的 **160 多款 AI 模型**（Claude、OpenAI、Gemini、GLM、Kimi、MiniMax、DeepSeek 等）——只需一个 API Key，**无需修改代码**。
+  借助 **TobToken**，你可以直接在 Claude Code 中使用来自顶尖提供商的 **160 多款 AI 模型**（Claude、OpenAI、Gemini、GLM、Kimi、MiniMax、DeepSeek 等）——只需一个 API Key，**无需修改代码**。
 </Tip>
 
 ## 使用 Claude Code 的两种方式 {#two-ways-to-use-claude-code}
@@ -48,7 +48,7 @@ claude
   首次运行时，Claude Code 会提示你登录 Anthropic 账号。你可以**跳过此步骤**。
 </Note>
 
-## 第 2 步：配置 AGCloud API {#step-2-configure-agcloud-api}
+## 第 2 步：配置 TobToken API {#step-2-configure-tobtoken-api}
 
 ### 快速跳转： {#quick-jump}
   - [macOS/Linux（Ubuntu）配置](#macos-linux-setup)
@@ -63,7 +63,7 @@ claude
 </Note>
 
 ```shellscript
-export ANTHROPIC_BASE_URL=https://api.suanliwadi.com
+export ANTHROPIC_BASE_URL=https://api.tobtoken.com
 export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS='1'
 export ANTHROPIC_AUTH_TOKEN=<YOUR_API_KEY>
 export ANTHROPIC_MODEL='claude-sonnet-4-6'
@@ -87,7 +87,7 @@ source ~/.zshrc
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
@@ -106,7 +106,7 @@ source ~/.zshrc
 </Note>
 
 ```powershell
-$env:ANTHROPIC_BASE_URL = "https://api.suanliwadi.com"
+$env:ANTHROPIC_BASE_URL = "https://api.tobtoken.com"
 $env:CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = "1"
 $env:ANTHROPIC_AUTH_TOKEN = "<YOUR_API_KEY>"
 $env:ANTHROPIC_MODEL = "claude-sonnet-4-6"
@@ -129,7 +129,7 @@ $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-6"
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
@@ -149,7 +149,7 @@ $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-6"
 
 ## 第 3 步：选择模型 {#step-3-choose-your-model}
 
-默认情况下，Claude Code 会将其内部模型层级映射到特定模型。借助 AGCloud，你可以自定义每个层级所使用的模型。
+默认情况下，Claude Code 会将其内部模型层级映射到特定模型。借助 TobToken，你可以自定义每个层级所使用的模型。
 
 ### 默认模型映射 {#default-model-mapping}
 
@@ -169,7 +169,7 @@ $env:ANTHROPIC_DEFAULT_OPUS_MODEL = "claude-opus-4-6"
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.suanliwadi.com",
+    "ANTHROPIC_BASE_URL": "https://api.tobtoken.com",
     "ANTHROPIC_AUTH_TOKEN": "<YOUR_API_KEY>",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6",
@@ -200,12 +200,12 @@ claude
 ```
 
 <Note>
-  Claude Code 会在界面中显示类似 `claude-sonnet-4-20250514` 的模型名称，但实际运行的是你所配置的 AGCloud 模型（例如 GLM-5、Kimi-K2.5 等）。这是预期行为。
+  Claude Code 会在界面中显示类似 `claude-sonnet-4-20250514` 的模型名称，但实际运行的是你所配置的 TobToken 模型（例如 GLM-5、Kimi-K2.5 等）。这是预期行为。
 </Note>
 
 ## 可用模型 {#available-models}
 
-以下是 AGCloud 推荐的编程模型：
+以下是 TobToken 推荐的编程模型：
 
 | **模型名称**  | **适用场景**                               | **速度**  |
 | :-------------- |  :---------------------------------------- | :--------- |
@@ -214,7 +214,7 @@ claude
 | `claude-haiku-4-5-20251001`   |  快速补全、轻量任务      | 🌟🌟🌟🌟 |
 
 <Tip>
-  AGCloud 支持 **160 多款模型**。只要模型支持 Chat Completions API，你就可以使用[**模型列表**](https://api.suanliwadi.com/v1/models)中的任意模型。
+  TobToken 支持 **160 多款模型**。只要模型支持 Chat Completions API，你就可以使用[**模型列表**](https://api.tobtoken.com/v1/models)中的任意模型。
 </Tip>
 
 ## 常见问题 {#faq}
@@ -230,7 +230,7 @@ claude
 
 ### 2. 为什么界面仍显示“Claude”模型名称？ {#2-why-does-the-ui-still-show-claude-model-names}
 
-这一行为是有意设计的。Claude Code 内部依赖 Anthropic 原生的模型标识符。AGCloud 充当透传层——它接收使用 Claude 模型名称的请求，并将其转发给你所配置的模型。底层能力保持不变，改变的只是显示的模型名称。
+这一行为是有意设计的。Claude Code 内部依赖 Anthropic 原生的模型标识符。TobToken 充当透传层——它接收使用 Claude 模型名称的请求，并将其转发给你所配置的模型。底层能力保持不变，改变的只是显示的模型名称。
 
 ### 3. 手动修改的配置未生效？ {#3-manual-config-changes-not-taking-effect}
 
@@ -258,12 +258,12 @@ npm update -g @anthropic-ai/claude-code
 
 如果遇到连接错误：
 
-1. 确认 API Key 有效：访问 **AGCloud** [控制台](https://developer.suanliwadi.com/)
-2. 检查 `ANTHROPIC_BASE_URL` 是否设置为 `https://api.suanliwadi.com`（末尾不要带斜杠）
+1. 确认 API Key 有效：访问 **TobToken** [控制台](https://developer.tobtoken.com/)
+2. 检查 `ANTHROPIC_BASE_URL` 是否设置为 `https://api.tobtoken.com`（末尾不要带斜杠）
 3. 测试连通性：
 
 ```shellscript
-curl https://api.suanliwadi.com/v1/messages \
+curl https://api.tobtoken.com/v1/messages \
   -H "Authorization: Bearer <YOUR_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{"model":"claude-sonnet-4-6","max_tokens":20,"messages":[{"role":"user","content":"Hi"}]}'
@@ -271,7 +271,7 @@ curl https://api.suanliwadi.com/v1/messages \
 
 ## 相关资源链接 {#resources-links}
 
-- **AGCloud 控制台**：[**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **TobToken 控制台**：[**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Claude Code 官方文档**：[**docs.anthropic.com/claude-code**](https://docs.anthropic.com/en/docs/claude-code)
 - **VS Code Claude Code 文档**：[**code.claude.com/docs/en/vs-code**](https://code.claude.com/docs/en/vs-code#extension-settings)
 - **Node.js 下载**：[**nodejs.org**](http://nodejs.org)

@@ -2,7 +2,7 @@ export const PathParameters = ({ model = "gemini-2.0-flash" }) => {
   return (
     <>
       <h2>Path Parameters</h2>
-      <p>Endpoint: <code>{"https://api.suanliwadi.com/v1beta/models/{model}:{action}"}</code></p>
+      <p>Endpoint: <code>{"https://api.tobtoken.com/v1beta/models/{model}:{action}"}</code></p>
 
       <table>
         <thead>

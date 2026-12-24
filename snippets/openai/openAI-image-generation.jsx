@@ -1,5 +1,5 @@
 export const OpenAIImageGeneration = ({ model }) => {
-    const curlExample = `curl --location 'https://api.suanliwadi.com/sp/v1/images/generations' \\
+    const curlExample = `curl --location 'https://api.tobtoken.com/sp/v1/images/generations' \\
 --header 'Authorization: Bearer <YOUR_API_KEY>' \\
 --header 'Content-Type: application/json' \\
 --header 'Idempotency-Key: img-20260922-001' \\
@@ -14,7 +14,7 @@ export const OpenAIImageGeneration = ({ model }) => {
 import requests
 
 api_key = "<YOUR_API_KEY>"
-base_url = "https://api.suanliwadi.com"
+base_url = "https://api.tobtoken.com"
 
 create_response = requests.post(
     f"{base_url}/sp/v1/images/generations",
@@ -36,7 +36,7 @@ print(create_response.json())`
     const jsExample = `const { randomUUID } = require("node:crypto");
 
 const apiKey = "<YOUR_API_KEY>";
-const baseUrl = "https://api.suanliwadi.com";
+const baseUrl = "https://api.tobtoken.com";
 
 async function main() {
   const createResponse = await fetch(\`\${baseUrl}/sp/v1/images/generations\`, {
@@ -71,7 +71,7 @@ import (
 
 func main() {
 \tapiKey := "<YOUR_API_KEY>"
-\tbaseURL := "https://api.suanliwadi.com"
+\tbaseURL := "https://api.tobtoken.com"
 
 \tbody, _ := json.Marshal(map[string]any{
 \t\t"model":  "${model}",
@@ -100,7 +100,7 @@ func main() {
 
 OkHttpClient client = new OkHttpClient();
 String apiKey = "<YOUR_API_KEY>";
-String baseUrl = "https://api.suanliwadi.com";
+String baseUrl = "https://api.tobtoken.com";
 
 RequestBody body = RequestBody.create("""
 {
@@ -129,7 +129,7 @@ $apiKey = "<YOUR_API_KEY>";
 
 $curl = curl_init();
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/sp/v1/images/generations",
+    CURLOPT_URL => "https://api.tobtoken.com/sp/v1/images/generations",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => json_encode([
@@ -167,14 +167,14 @@ var json = """
 """;
 
 var response = await client.PostAsync(
-    "https://api.suanliwadi.com/sp/v1/images/generations",
+    "https://api.tobtoken.com/sp/v1/images/generations",
     new StringContent(json, Encoding.UTF8, "application/json")
 );
 
 var content = await response.Content.ReadAsStringAsync();
 Console.WriteLine(content);`
 
-    const imageToImageCurlExample = `curl --location 'https://api.suanliwadi.com/sp/v1/images/generations' \\
+    const imageToImageCurlExample = `curl --location 'https://api.tobtoken.com/sp/v1/images/generations' \\
 --header 'Authorization: Bearer <YOUR_API_KEY>' \\
 --header 'Content-Type: application/json' \\
 --header 'Idempotency-Key: img-20260922-002' \\
@@ -193,7 +193,7 @@ Console.WriteLine(content);`
 import requests
 
 api_key = "<YOUR_API_KEY>"
-base_url = "https://api.suanliwadi.com"
+base_url = "https://api.tobtoken.com"
 
 create_response = requests.post(
     f"{base_url}/sp/v1/images/generations",
@@ -219,7 +219,7 @@ print(create_response.json())`
     const imageToImageJsExample = `const { randomUUID } = require("node:crypto");
 
 const apiKey = "<YOUR_API_KEY>";
-const baseUrl = "https://api.suanliwadi.com";
+const baseUrl = "https://api.tobtoken.com";
 
 async function main() {
   const createResponse = await fetch(\`\${baseUrl}/sp/v1/images/generations\`, {
@@ -258,7 +258,7 @@ import (
 
 func main() {
 \tapiKey := "<YOUR_API_KEY>"
-\tbaseURL := "https://api.suanliwadi.com"
+\tbaseURL := "https://api.tobtoken.com"
 
 \tbody, _ := json.Marshal(map[string]any{
 \t\t"model":          "${model}",
@@ -291,7 +291,7 @@ func main() {
 
 OkHttpClient client = new OkHttpClient();
 String apiKey = "<YOUR_API_KEY>";
-String baseUrl = "https://api.suanliwadi.com";
+String baseUrl = "https://api.tobtoken.com";
 
 RequestBody body = RequestBody.create("""
 {
@@ -324,7 +324,7 @@ $apiKey = "<YOUR_API_KEY>";
 
 $curl = curl_init();
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/sp/v1/images/generations",
+    CURLOPT_URL => "https://api.tobtoken.com/sp/v1/images/generations",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => json_encode([
@@ -370,7 +370,7 @@ var json = """
 """;
 
 var response = await client.PostAsync(
-    "https://api.suanliwadi.com/sp/v1/images/generations",
+    "https://api.tobtoken.com/sp/v1/images/generations",
     new StringContent(json, Encoding.UTF8, "application/json")
 );
 

@@ -6,11 +6,11 @@ description: "了解如何对你的 API 请求进行身份验证"
 
 ## API Key 身份验证 {#api-key-authentication}
 
-AGCloud API 使用 Bearer 令牌进行身份验证。所有 API 请求都必须在 Authorization 请求头中包含你的 API Key。
+TobToken API 使用 Bearer 令牌进行身份验证。所有 API 请求都必须在 Authorization 请求头中包含你的 API Key。
 
 ### 获取 API Key {#get-your-api-key}
 
-1. 在 [**控制台**](https://developer.suanliwadi.com) 注册 AGCloud 账号
+1. 在 [**控制台**](https://developer.tobtoken.com) 注册 TobToken 账号
 2. 在控制台中前往 **API 密钥** 区域
 3. 生成一个新的 API Key
 4. 复制并妥善保管你的 API Key
@@ -31,7 +31,7 @@ AGCloud API 使用 Bearer 令牌进行身份验证。所有 API 请求都必须�
 <CodeGroup>
 
 ```shellscript cURL
-curl https://api.suanliwadi.com/v1/messages \
+curl https://api.tobtoken.com/v1/messages \
   -H "Authorization: Bearer <YOUR_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -56,17 +56,17 @@ curl https://api.suanliwadi.com/v1/messages \
 <CodeGroup>
 
 ```shellscript Linux/macOS
-export AGCLOUD_API_KEY="<YOUR_API_KEY>"
+export TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript Windows PowerShell
-$env:AGCLOUD_API_KEY="<YOUR_API_KEY>"
+$env:TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript .env 文件
-AGCLOUD_API_KEY=<YOUR_API_KEY>
+TOBTOKEN_API_KEY=<YOUR_API_KEY>
 ```
 
 </CodeGroup>
@@ -83,21 +83,21 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-api_key = os.getenv("AGCLOUD_API_KEY")
+api_key = os.getenv("TOBTOKEN_API_KEY")
 ```
 
 
 ```javascript Node.js
 // Install dotenv
 require('dotenv').config();
-const apiKey = process.env.AGCLOUD_API_KEY;
+const apiKey = process.env.TOBTOKEN_API_KEY;
 ```
 
 ```go Go
 // Install godotenv
 // https://github.com/joho/godotenv
 import "os"
-var apiKey = os.Getenv("AGCLOUD_API_KEY")
+var apiKey = os.Getenv("TOBTOKEN_API_KEY")
 ```
 
 ```java Java
@@ -106,7 +106,7 @@ var apiKey = os.Getenv("AGCLOUD_API_KEY")
 import io.github.cdimascio.dotenv.Dotenv;
 
 Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
-String apiKey = dotenv.get("AGCLOUD_API_KEY");
+String apiKey = dotenv.get("TOBTOKEN_API_KEY");
 ```
 
 ```php PHP
@@ -115,7 +115,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
-$apiKey = $_ENV['AGCLOUD_API_KEY'] ?? null;
+$apiKey = $_ENV['TOBTOKEN_API_KEY'] ?? null;
 ```
 
 ```csharp C#
@@ -124,7 +124,7 @@ using System;
 using DotNetEnv;
 
 Env.Load();
-var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
+var apiKey = Environment.GetEnvironmentVariable("TOBTOKEN_API_KEY");
 ```
 
 </CodeGroup>
@@ -166,7 +166,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 </ParamField>
 
 <ParamField query="402 余额不足" type="error">
-  你的账号余额不足以处理此请求。API 调用按 Token 用量计费，当前余额无法支付本次调用费用。请先在[**控制台**](https://developer.suanliwadi.com)为账号充值，再继续使用服务。
+  你的账号余额不足以处理此请求。API 调用按 Token 用量计费，当前余额无法支付本次调用费用。请先在[**控制台**](https://developer.tobtoken.com)为账号充值，再继续使用服务。
 
   ```json
   {
@@ -180,7 +180,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 </ParamField>
 
 <ParamField query="403 权限不足" type="error">
-  你的账号已超出分配的使用配额。根据你的套餐，这可能是每日、每月或总用量限制。请在[**控制台**](https://developer.suanliwadi.com)中查看当前配额和用量，或联系支持团队升级套餐。
+  你的账号已超出分配的使用配额。根据你的套餐，这可能是每日、每月或总用量限制。请在[**控制台**](https://developer.tobtoken.com)中查看当前配额和用量，或联系支持团队升级套餐。
 
   ```json
   {
@@ -245,7 +245,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 
 ### 生成新密钥 {#generating-new-keys}
 
-1. 登录你的[**控制台**](https://developer.suanliwadi.com)
+1. 登录你的[**控制台**](https://developer.tobtoken.com)
 2. 前往 **API 密钥**
 3. 点击 **生成新密钥**
 4. 为密钥起一个能清楚表明用途的名称
@@ -255,7 +255,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 
 如果你怀疑 API Key 已泄露：
 
-1. 前往你的[**控制台**](https://developer.suanliwadi.com)
+1. 前往你的[**控制台**](https://developer.tobtoken.com)
 2. 在 **API 密钥** 区域找到已泄露的密钥
 3. 点击 **撤销**
 4. 生成新密钥并更新你的应用
@@ -271,4 +271,4 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 - 检查 API Key 格式是否正确
 - 确认你的密钥尚未被撤销
 - 确保你使用的是正确的 API 端点
-- 通过[客户控制台](https://developer.suanliwadi.com)联系 AGCloud 支持团队以获取帮助。
+- 通过[客户控制台](https://developer.tobtoken.com)联系 TobToken 支持团队以获取帮助。

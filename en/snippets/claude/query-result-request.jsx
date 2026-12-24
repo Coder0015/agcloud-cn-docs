@@ -1,12 +1,12 @@
 export const QueryResultRequest = () => {
   const curlExample = `curl --request GET \\
-  --url https://api.suanliwadi.com/v1/tasks/{task_id} \\
+  --url https://api.tobtoken.com/v1/tasks/{task_id} \\
   --header 'Authorization: Bearer <YOUR_API_KEY>'`;
 
   const pythonExample = `import requests
 
 task_id = "f8b30625-e38d-4950-8e13-76b72cfcb965"
-url = f"https://api.suanliwadi.com/v1/tasks/{task_id}"
+url = f"https://api.tobtoken.com/v1/tasks/{task_id}"
 
 headers = {
     "Authorization": "Bearer <YOUR_API_KEY>"
@@ -25,7 +25,7 @@ const options = {
   }
 };
 
-fetch(\`https://api.suanliwadi.com/v1/tasks/\${taskId}\`, options)
+fetch(\`https://api.tobtoken.com/v1/tasks/\${taskId}\`, options)
   .then(res => res.json())
   .then(res => console.log(res))
   .catch(err => console.error(err));`;
@@ -40,7 +40,7 @@ import (
 
 func main() {
 \ttaskId := "f8b30625-e38d-4950-8e13-76b72cfcb965"
-\turl := "https://api.suanliwadi.com/v1/tasks/" + taskId
+\turl := "https://api.tobtoken.com/v1/tasks/" + taskId
 
 \treq, _ := http.NewRequest("GET", url, nil)
 
@@ -54,7 +54,7 @@ func main() {
 \tfmt.Println(string(body))
 }`;
 
-  const javaExample = `HttpResponse<String> response = Unirest.get("https://api.suanliwadi.com/v1/tasks/f8b30625-e38d-4950-8e13-76b72cfcb965")
+  const javaExample = `HttpResponse<String> response = Unirest.get("https://api.tobtoken.com/v1/tasks/f8b30625-e38d-4950-8e13-76b72cfcb965")
   .header("Authorization", "Bearer <YOUR_API_KEY>")
   .asString();
 
@@ -67,7 +67,7 @@ $taskId = "f8b30625-e38d-4950-8e13-76b72cfcb965";
 $curl = curl_init();
 
 curl_setopt_array($curl, [
-  CURLOPT_URL => "https://api.suanliwadi.com/v1/tasks/" . $taskId,
+  CURLOPT_URL => "https://api.tobtoken.com/v1/tasks/" . $taskId,
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_ENCODING => "",
   CURLOPT_MAXREDIRS => 10,
@@ -93,7 +93,7 @@ if ($err) {
   const csharpExample = `using RestSharp;
 
 var taskId = "f8b30625-e38d-4950-8e13-76b72cfcb965";
-var options = new RestClientOptions($"https://api.suanliwadi.com/v1/tasks/{taskId}");
+var options = new RestClientOptions($"https://api.tobtoken.com/v1/tasks/{taskId}");
 var client = new RestClient(options);
 var request = new RestRequest("");
 request.AddHeader("Authorization", "Bearer <YOUR_API_KEY>");

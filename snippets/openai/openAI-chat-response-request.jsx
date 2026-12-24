@@ -1,6 +1,6 @@
 export const OpenAIChatResponseRequest = ({ model = "gpt-5.1", path = "/v1/responses" }) => {
   const curlExample = `curl --request POST \\
-  --url https://api.suanliwadi.com${path} \\
+  --url https://api.tobtoken.com${path} \\
   --header 'Authorization: Bearer <YOUR_API_KEY>' \\
   --header 'Content-Type: application/json' \\
   --data '{
@@ -20,7 +20,7 @@ export const OpenAIChatResponseRequest = ({ model = "gpt-5.1", path = "/v1/respo
 
   const pythonExample = `import requests
 
-url = "https://api.suanliwadi.com${path}"
+url = "https://api.tobtoken.com${path}"
 
 payload = {
     "model": "${model}",
@@ -46,7 +46,7 @@ response = requests.post(url, json=payload, headers=headers)
 
 print(response.json())`;
 
-  const jsExample = `const response = await fetch('https://api.suanliwadi.com${path}', {
+  const jsExample = `const response = await fetch('https://api.tobtoken.com${path}', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer <YOUR_API_KEY>',
@@ -81,7 +81,7 @@ import (
 )
 
 func main() {
-\turl := "https://api.suanliwadi.com${path}"
+\turl := "https://api.tobtoken.com${path}"
 
 \tpayload := strings.NewReader("{\\"model\\": \\"${model}\\", \\"input\\": [{\\"role\\": \\"user\\", \\"content\\": [{\\"type\\": \\"input_text\\", \\"text\\": \\"Hello\\"}]}]}")
 
@@ -115,7 +115,7 @@ String body = """
 """;
 
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://api.suanliwadi.com${path}"))
+    .uri(URI.create("https://api.tobtoken.com${path}"))
     .header("Authorization", "Bearer <YOUR_API_KEY>")
     .header("Content-Type", "application/json")
     .POST(HttpRequest.BodyPublishers.ofString(body))
@@ -141,7 +141,7 @@ $payload = json_encode([
 ]);
 
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com${path}",
+    CURLOPT_URL => "https://api.tobtoken.com${path}",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => $payload,
@@ -171,7 +171,7 @@ var payload = @"{
     ]
 }";
 
-var request = new HttpRequestMessage(HttpMethod.Post, "https://api.suanliwadi.com${path}");
+var request = new HttpRequestMessage(HttpMethod.Post, "https://api.tobtoken.com${path}");
 request.Headers.Add("Authorization", "Bearer <YOUR_API_KEY>");
 request.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 

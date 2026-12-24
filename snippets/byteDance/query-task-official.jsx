@@ -1,5 +1,5 @@
 export const QueryTaskOfficial = ({ taskId }) => {
-  const baseUrl = `https://api.suanliwadi.com/api/v3/contents/generations/tasks/${taskId}`
+  const baseUrl = `https://api.tobtoken.com/api/v3/contents/generations/tasks/${taskId}`
 
   const curlExample = `curl -X GET '${baseUrl}' \\
 -H 'Content-Type: application/json' \\

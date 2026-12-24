@@ -1,5 +1,5 @@
 export const OpenAIImageEdit = ({model}) => {
-    const curlExample = `curl --location 'https://api.suanliwadi.com/v1/images/edits' \\
+    const curlExample = `curl --location 'https://api.tobtoken.com/v1/images/edits' \\
 --header 'Authorization: Bearer <YOUR_API_KEY>' \\
 --form 'model="${model}"' \\
 --form 'image[]=@"/path/to/file"' \\
@@ -7,7 +7,7 @@ export const OpenAIImageEdit = ({model}) => {
 
     const pythonExample = `import requests
 
-url = "https://api.suanliwadi.com/v1/images/edits"
+url = "https://api.tobtoken.com/v1/images/edits"
 
 with open("/path/to/file", "rb") as image_file:
     files = {"image[]": image_file}
@@ -27,7 +27,7 @@ form.append("model", "${model}");
 form.append("image[]", fs.createReadStream("/path/to/file"));
 form.append("prompt", "put a red hat on the role's head");
 
-const response = await fetch("https://api.suanliwadi.com/v1/images/edits", {
+const response = await fetch("https://api.tobtoken.com/v1/images/edits", {
   method: "POST",
   headers: {
     Authorization: "Bearer <YOUR_API_KEY>",
@@ -64,7 +64,7 @@ func main() {
 \tio.Copy(part, file)
 \twriter.Close()
 
-\treq, _ := http.NewRequest("POST", "https://api.suanliwadi.com/v1/images/edits", &buf)
+\treq, _ := http.NewRequest("POST", "https://api.tobtoken.com/v1/images/edits", &buf)
 \treq.Header.Set("Authorization", "Bearer <YOUR_API_KEY>")
 \treq.Header.Set("Content-Type", writer.FormDataContentType())
 
@@ -88,7 +88,7 @@ RequestBody body = new MultipartBody.Builder()
     .build();
 
 Request request = new Request.Builder()
-    .url("https://api.suanliwadi.com/v1/images/edits")
+    .url("https://api.tobtoken.com/v1/images/edits")
     .header("Authorization", "Bearer <YOUR_API_KEY>")
     .post(body)
     .build();
@@ -102,7 +102,7 @@ try (Response response = client.newCall(request).execute()) {
 $curl = curl_init();
 
 curl_setopt_array($curl, [
-    CURLOPT_URL => "https://api.suanliwadi.com/v1/images/edits",
+    CURLOPT_URL => "https://api.tobtoken.com/v1/images/edits",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CUSTOMREQUEST => "POST",
     CURLOPT_POSTFIELDS => [
@@ -132,7 +132,7 @@ form.Add(new StringContent("put a red hat on the role's head"), "prompt");
 var fileBytes = await File.ReadAllBytesAsync("/path/to/file");
 form.Add(new ByteArrayContent(fileBytes), "image[]", "file");
 
-var response = await client.PostAsync("https://api.suanliwadi.com/v1/images/edits", form);
+var response = await client.PostAsync("https://api.tobtoken.com/v1/images/edits", form);
 var content = await response.Content.ReadAsStringAsync();
 Console.WriteLine(content);`
 

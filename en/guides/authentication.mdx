@@ -6,11 +6,11 @@ description: "Learn how to authenticate your API requests"
 
 ## API Key Authentication
 
-AGCloud API uses Bearer token authentication. All API requests must include your API key in the Authorization header.
+TobToken API uses Bearer token authentication. All API requests must include your API key in the Authorization header.
 
 ### Get Your API Key
 
-1. Sign up for an AGCloud account at [**Dashboard**](https://developer.suanliwadi.com)
+1. Sign up for a TobToken account at [**Dashboard**](https://developer.tobtoken.com)
 2. Navigate to the API Keys section in your Dashboard
 3. Generate a new API key
 4. Copy and securely store your API key
@@ -31,7 +31,7 @@ Include your API key in the `Authorization` header with the `Bearer` prefix:
 <CodeGroup>
 
 ```shellscript cURL
-curl https://api.suanliwadi.com/v1/messages \
+curl https://api.tobtoken.com/v1/messages \
   -H "Authorization: Bearer <YOUR_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -56,17 +56,17 @@ Store your `API key` in environment variables instead of hardcoding it:
 <CodeGroup>
 
 ```shellscript Linux/macOS
-export AGCLOUD_API_KEY="<YOUR_API_KEY>"
+export TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript Windows PowerShell
-$env:AGCLOUD_API_KEY="<YOUR_API_KEY>"
+$env:TOBTOKEN_API_KEY="<YOUR_API_KEY>"
 ```
 
 
 ```shellscript .env File
-AGCLOUD_API_KEY=<YOUR_API_KEY>
+TOBTOKEN_API_KEY=<YOUR_API_KEY>
 ```
 
 </CodeGroup>
@@ -83,21 +83,21 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-api_key = os.getenv("AGCLOUD_API_KEY")
+api_key = os.getenv("TOBTOKEN_API_KEY")
 ```
 
 
 ```javascript Node.js
 // Install dotenv
 require('dotenv').config();
-const apiKey = process.env.AGCLOUD_API_KEY;
+const apiKey = process.env.TOBTOKEN_API_KEY;
 ```
 
 ```go Go
 // Install godotenv
 // https://github.com/joho/godotenv
 import "os"
-var apiKey = os.Getenv("AGCLOUD_API_KEY")
+var apiKey = os.Getenv("TOBTOKEN_API_KEY")
 ```
 
 ```java Java
@@ -106,7 +106,7 @@ var apiKey = os.Getenv("AGCLOUD_API_KEY")
 import io.github.cdimascio.dotenv.Dotenv;
 
 Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
-String apiKey = dotenv.get("AGCLOUD_API_KEY");
+String apiKey = dotenv.get("TOBTOKEN_API_KEY");
 ```
 
 ```php PHP
@@ -115,7 +115,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->safeLoad();
-$apiKey = $_ENV['AGCLOUD_API_KEY'] ?? null;
+$apiKey = $_ENV['TOBTOKEN_API_KEY'] ?? null;
 ```
 
 ```csharp C#
@@ -124,7 +124,7 @@ using System;
 using DotNetEnv;
 
 Env.Load();
-var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
+var apiKey = Environment.GetEnvironmentVariable("TOBTOKEN_API_KEY");
 ```
 
 </CodeGroup>
@@ -166,7 +166,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 </ParamField>
 
 <ParamField query="402 Insufficient Balance" type="error">
-  Your account balance is not enough to process this request. API calls are charged based on token usage, and your current balance cannot cover the cost. Please top up your account at the [**Dashboard**](https://developer.suanliwadi.com) before continuing to use the service.
+  Your account balance is not enough to process this request. API calls are charged based on token usage, and your current balance cannot cover the cost. Please top up your account at the [**Dashboard**](https://developer.tobtoken.com) before continuing to use the service.
 
   ```json
   {
@@ -180,7 +180,7 @@ var apiKey = Environment.GetEnvironmentVariable("AGCLOUD_API_KEY");
 </ParamField>
 
 <ParamField query="403 Permission Denied" type="error">
-  Your account has exceeded its allocated usage quota. This may be a daily, monthly, or total usage limit depending on your plan. Please check your current quota and usage in the [**Dashboard**](https://developer.suanliwadi.com), or contact support to upgrade your plan.
+  Your account has exceeded its allocated usage quota. This may be a daily, monthly, or total usage limit depending on your plan. Please check your current quota and usage in the [**Dashboard**](https://developer.tobtoken.com), or contact support to upgrade your plan.
 
   ```json
   {
@@ -245,7 +245,7 @@ The server encountered an unexpected condition that prevented it from fulfilling
 
 ### Generating New Keys
 
-1. Log in to your [**Dashboard**](https://developer.suanliwadi.com)
+1. Log in to your [**Dashboard**](https://developer.tobtoken.com)
 2. Navigate to **API Keys**
 3. Click **Generate New Key**
 4. Give your key a descriptive name
@@ -255,7 +255,7 @@ The server encountered an unexpected condition that prevented it from fulfilling
 
 If you suspect your API key has been compromised:
 
-1. Go to your [**Dashboard**](https://developer.suanliwadi.com)
+1. Go to your [**Dashboard**](https://developer.tobtoken.com)
 2. Find the compromised key in the API Keys section
 3. Click **Revoke**
 4. Generate a new key and update your applications
@@ -271,4 +271,4 @@ If you’re experiencing authentication issues:
 - Check that your API key is correctly formatted
 - Verify your key hasn’t been revoked
 - Ensure you’re using the correct API endpoint
-- Contact AGCloud support through the [customer dashboard](https://developer.suanliwadi.com) for help.
+- Contact TobToken support through the [customer dashboard](https://developer.tobtoken.com) for help.

@@ -1,17 +1,17 @@
 ---
 title: "Qwen3 Coder"
 icon: "person-walking"
-description: "了解如何结合 AGCloud API 安装、配置和使用 Qwen3 Coder"
+description: "了解如何结合 TobToken API 安装、配置和使用 Qwen3 Coder"
 ---
 
-在 Qwen3 Coder 中使用 AGCloud 模型——这是一款由 Qwen 驱动的终端 AI 编程助手。
+在 Qwen3 Coder 中使用 TobToken 模型——这是一款由 Qwen 驱动的终端 AI 编程助手。
 
 ## 什么是 Qwen3 Coder？ {#what-is-qwen3-coder}
 
 > [**Qwen3 Coder**](https://qwenlm.github.io/qwen-code-docs/zh/users/overview/) 是一款基于 Qwen 模型构建的终端 AI 编程助手。它让开发者能够直接在命令行中使用自然语言编写、调试和重构代码。Qwen3 Coder 支持多种 AI 提供商，兼容 OpenAI、Anthropic 和 Gemini 的 API 格式。
 
 <Tip>
-  借助 **AGCloud**，你可以直接在 Qwen3 Coder 中使用来自顶尖提供商的 **160\+ 多款 AI 模型**（GLM、Kimi、MiniMax、DeepSeek 等）——只需一个 API Key。
+  借助 **TobToken**，你可以直接在 Qwen3 Coder 中使用来自顶尖提供商的 **160\+ 多款 AI 模型**（GLM、Kimi、MiniMax、DeepSeek 等）——只需一个 API Key。
 </Tip>
 
 ## 第 1 步：安装 Qwen3 Coder {#step-1-install-qwen3-coder}
@@ -32,7 +32,7 @@ npm install -g @qwen-code/qwen-code
 qwen --version # e.g., 0.13.0
 ```
 
-## 第 2 步：配置 AGCloud API {#step-2-configure-agcloud-api}
+## 第 2 步：配置 TobToken API {#step-2-configure-tobtoken-api}
 
 Qwen3 Coder 支持多种 API 提供商。请根据你想使用的模型选择一个或多个提供商。
 
@@ -43,11 +43,11 @@ Qwen3 Coder 支持多种 API 提供商。请根据你想使用的模型选择一
 ```shellscript Linux/macOS
 # OpenAI-compatible provider (supports GLM, Kimi, DeepSeek, etc.)
 export OPEN_API_KEY="<YOUR_API_KEY>"
-export OPEN_BASE_URL="https://api.suanliwadi.com/v1"
+export OPEN_BASE_URL="https://api.tobtoken.com/v1"
 
 # Anthropic-compatible provider
 export ANTHROPIC_API_KEY="<YOUR_API_KEY>"
-export ANTHROPIC_BASE_URL="https://api.suanliwadi.com"
+export ANTHROPIC_BASE_URL="https://api.tobtoken.com"
 
 # Gemini-compatible provider
 export GEMINI_API_KEY="<YOUR_API_KEY>"
@@ -57,10 +57,10 @@ qwen
 
 ```shellscript Windows (PowerShell)
 $env:OPEN_API_KEY = "<YOUR_API_KEY>"
-$env:OPEN_BASE_URL = "https://api.suanliwadi.com/v1"
+$env:OPEN_BASE_URL = "https://api.tobtoken.com/v1"
 
 $env:ANTHROPIC_API_KEY = "<YOUR_API_KEY>"
-$env:ANTHROPIC_BASE_URL = "https://api.suanliwadi.com"
+$env:ANTHROPIC_BASE_URL = "https://api.tobtoken.com"
 
 $env:GEMINI_API_KEY = "<YOUR_API_KEY>"
 
@@ -91,9 +91,9 @@ nano ~/.bashrc
 
 ```shellscript
 export OPEN_API_KEY="<YOUR_API_KEY>"
-export OPEN_BASE_URL="https://api.suanliwadi.com/v1"
+export OPEN_BASE_URL="https://api.tobtoken.com/v1"
 export ANTHROPIC_API_KEY="<YOUR_API_KEY>"
-export ANTHROPIC_BASE_URL="https://api.suanliwadi.com"
+export ANTHROPIC_BASE_URL="https://api.tobtoken.com"
 ```
 
 应用更改：
@@ -110,9 +110,9 @@ source ~/.bashrc
 
 ```shellscript
 [System.Environment]::SetEnvironmentVariable("OPEN_API_KEY", "<YOUR_API_KEY>", "User")
-[System.Environment]::SetEnvironmentVariable("OPEN_BASE_URL", "https://api.suanliwadi.com/v1", "User")
+[System.Environment]::SetEnvironmentVariable("OPEN_BASE_URL", "https://api.tobtoken.com/v1", "User")
 [System.Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "<YOUR_API_KEY>", "User")
-[System.Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://api.suanliwadi.com", "User")
+[System.Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://api.tobtoken.com", "User")
 ```
 
 <Warning>
@@ -158,19 +158,19 @@ notepad "$env:USERPROFILE\.qwen\settings.json"
         "id": "gpt-4o",
         "name": "GPT-4o",
         "envKey": "OPEN_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com/v1"
+        "baseUrl": "https://api.tobtoken.com/v1"
       },
       {
         "id": "gpt-4o-mini",
         "name": "GPT-4o Mini",
         "envKey": "OPEN_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com/v1"
+        "baseUrl": "https://api.tobtoken.com/v1"
       },
       {
         "id": "gemini-2.5-flash",
         "name": "Gemini 2.5 Flash",
         "envKey": "GEMINI_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com/v1"
+        "baseUrl": "https://api.tobtoken.com/v1"
       }
     ],
     "anthropic": [
@@ -178,13 +178,13 @@ notepad "$env:USERPROFILE\.qwen\settings.json"
         "id": "claude-sonnet-4-6",
         "name": "Claude Sonnet 4.6",
         "envKey": "ANTHROPIC_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com"
+        "baseUrl": "https://api.tobtoken.com"
       },
       {
         "id": "claude-opus-4-6",
         "name": "Claude Opus 4.6",
         "envKey": "ANTHROPIC_API_KEY",
-        "baseUrl": "https://api.suanliwadi.com",
+        "baseUrl": "https://api.tobtoken.com",
         "generationConfig": {
           "timeout": 120000,
           "maxRetries": 3,
@@ -210,7 +210,7 @@ notepad "$env:USERPROFILE\.qwen\settings.json"
 ```
 
 <Note>
-  由于 AGCloud 提供兼容 OpenAI 的 API 格式，Gemini 模型也应放在配置中的 `openai` 提供商部分。
+  由于 TobToken 提供兼容 OpenAI 的 API 格式，Gemini 模型也应放在配置中的 `openai` 提供商部分。
 </Note>
 
 ## 第 4 步：开始使用 Qwen3 Coder {#step-4-start-using-qwen3-coder}
@@ -240,7 +240,7 @@ qwen
 
 ## 可用模型 {#available-models}
 
-以下是通过 AGCloud 可用的推荐模型：
+以下是通过 TobToken 可用的推荐模型：
 
 | **模型名称** | **提供商** | **API 格式** | **适用场景** |
 | :-- | :-- | :-- | :-- |
@@ -254,7 +254,7 @@ qwen
 | `qwen3-235b` | Qwen | OpenAI | 多语言处理、推理 |
 
 <Tip>
-  AGCloud 支持 **160\+ 款模型**。你可以在 [**https://api.suanliwadi.com/v1/models**](https://api.suanliwadi.com/v1/models) 浏览所有可用模型。
+  TobToken 支持 **160\+ 款模型**。你可以在 [**https://api.tobtoken.com/v1/models**](https://api.tobtoken.com/v1/models) 浏览所有可用模型。
 </Tip>
 
 ## 常见问题 {#faq}
@@ -267,12 +267,12 @@ qwen
 
 如果遇到连接错误：
 
-1. 前往 [AGCloud 控制台](https://developer.suanliwadi.com/) 确认你的 API Key 有效
+1. 前往 [TobToken 控制台](https://developer.tobtoken.com/) 确认你的 API Key 有效
 2. 确保 `BASE_URL` 设置正确（末尾不带斜杠）
 3. 测试连通性：
 
 ```shellscript
-curl https://api.suanliwadi.com/v1/models \
+curl https://api.tobtoken.com/v1/models \
   -H "Authorization: Bearer <YOUR_API_KEY>"
 ```
 
@@ -288,6 +288,6 @@ nvm use 22
 
 ## 相关资源链接 {#resource-links}
 
-- **AGCloud 控制台**：[**developer.suanliwadi.com**](https://developer.suanliwadi.com)
+- **TobToken 控制台**：[**developer.tobtoken.com**](https://developer.tobtoken.com)
 - **Node.js 下载**：[**nodejs.org**](https://nodejs.org)
 - **Qwen3 文档**：[**qwen-code-docs**](https://qwenlm.github.io/qwen-code-docs/)
